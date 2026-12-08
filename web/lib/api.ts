@@ -1,11 +1,30 @@
 import type {
+  AiClickImport,
   AuthLoginResponse,
   AuthMeResponse,
   Business,
   BusinessCreateInput,
   BusinessUpdateInput,
+  GscConnection,
+  GscConnectResponse,
+  GscMetricsSummary,
   IntegrationsStatusResponse,
+  ProbeSchedule,
+  PromptPanel,
+  PromptPanelItem,
+  QueryClassification,
   TenantSummary,
+  AuditRun,
+  CalibrationDatasetSummary,
+  CalibrationEvaluation,
+  CostSummary,
+  ExtractedClaim,
+  PublicScorecard,
+  Scorecard,
+  ShareLink,
+  ShareOfAnswersReport,
+  TechnicalAudit,
+  TechnicalFinding,
 } from "@/types/api";
 
 const API_BASE =
@@ -92,4 +111,318 @@ export const apiClient = {
 
   getIntegrationsStatus: (tenantId: string) =>
     request<IntegrationsStatusResponse>("/api/integrations/status", { tenantId }),
+
+  // Phase 1 Milestone A: GSC, RE2 Labels, AI Clicks
+  connectGsc: (tenantId: string, businessId: string, mode: "auto" | "oauth" | "mock" = "auto") =>
+    request<GscConnectResponse>("/v1/integrations/gsc/connect", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ business_id: businessId, mode }),
+    }),
+  listGscConnections: (tenantId: string, businessId?: string) => {
+    const qs = businessId ? `?business_id=${encodeURIComponent(businessId)}` : "";
+    return request<GscConnection[]>(`/v1/integrations/gsc/connections${qs}`, { tenantId });
+  },
+  selectGscProperty: (tenantId: string, connectionId: string, propertyUri: string) =>
+    request<GscConnection>(`/v1/integrations/gsc/${connectionId}/property`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ property_uri: propertyUri }),
+    }),
+  syncGsc: (tenantId: string, connectionId: string) =>
+    request<GscConnection>(`/v1/integrations/gsc/${connectionId}/sync`, {
+      method: "POST",
+      tenantId,
+    }),
+  getGscMetrics: (tenantId: string, connectionId: string) =>
+    request<GscMetricsSummary>(`/v1/integrations/gsc/${connectionId}/metrics`, { tenantId }),
+
+  classifyQueries: (
+    tenantId: string,
+    businessId: string,
+    queries: string[],
+    excludingRegex?: string
+  ) =>
+    request<QueryClassification[]>("/v1/labels/classify", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({
+        business_id: businessId,
+        queries,
+        excluding_regex: excludingRegex || null,
+      }),
+    }),
+  listClassifications: (tenantId: string, businessId: string) =>
+    request<QueryClassification[]>(
+      `/v1/labels/classifications?business_id=${encodeURIComponent(businessId)}`,
+      { tenantId }
+    ),
+  reviewClassification: (
+    tenantId: string,
+    classificationId: string,
+    labels: string[],
+    excludedByBrand: boolean
+  ) =>
+    request<QueryClassification>(`/v1/labels/classifications/${classificationId}`, {
+      method: "PATCH",
+      tenantId,
+      body: JSON.stringify({ labels, excluded_by_brand: excludedByBrand }),
+    }),
+
+  importAiClicksCsv: (
+    tenantId: string,
+    payload: {
+      business_id: string;
+      filename: string;
+      csv_content: string;
+      import_version: string;
+      column_mapping: Record<string, string>;
+    }
+  ) =>
+    request<AiClickImport>("/v1/ai-clicks/import", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  listAiClickImports: (tenantId: string, businessId: string) =>
+    request<AiClickImport[]>(
+      `/v1/ai-clicks/imports?business_id=${encodeURIComponent(businessId)}`,
+      { tenantId }
+    ),
+
+  // Phase 1 Milestone B: Prompt Panels & Probe Scheduler
+  createPromptPanel: (
+    tenantId: string,
+    businessId: string,
+    reportingPeriod: string,
+    panelName?: string
+  ) =>
+    request<PromptPanel>(`/v1/businesses/${businessId}/prompt-panels`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ reporting_period: reportingPeriod, panel_name: panelName || null }),
+    }),
+  listPromptPanels: (tenantId: string, businessId: string) =>
+    request<PromptPanel[]>(`/v1/businesses/${businessId}/prompt-panels`, { tenantId }),
+  updatePromptItem: (
+    tenantId: string,
+    panelId: string,
+    itemId: string,
+    data: { prompt_text?: string; prompt_type?: string; journey_stage?: string }
+  ) =>
+    request<PromptPanelItem>(`/v1/prompt-panels/${panelId}/items/${itemId}`, {
+      method: "PATCH",
+      tenantId,
+      body: JSON.stringify(data),
+    }),
+  freezePromptPanel: (tenantId: string, panelId: string) =>
+    request<PromptPanel>(`/v1/prompt-panels/${panelId}/freeze`, {
+      method: "POST",
+      tenantId,
+    }),
+  newPromptPanelVersion: (tenantId: string, panelId: string) =>
+    request<PromptPanel>(`/v1/prompt-panels/${panelId}/new-version`, {
+      method: "POST",
+      tenantId,
+    }),
+
+  launchAudit: (
+    tenantId: string,
+    payload: {
+      business_id: string;
+      panel_id: string;
+      providers: string[];
+      repeated_runs: number;
+      execution_mode: "live" | "mock";
+      budget_limit_minor?: number | null;
+      run_async?: boolean;
+    }
+  ) =>
+    request<AuditRun>("/v1/audits", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  getAudit: (tenantId: string, auditId: string) =>
+    request<AuditRun>(`/v1/audits/${auditId}`, { tenantId }),
+  listBusinessAudits: (tenantId: string, businessId: string) =>
+    request<AuditRun[]>(`/v1/businesses/${businessId}/audits`, { tenantId }),
+
+  createProbeSchedule: (
+    tenantId: string,
+    payload: {
+      business_id: string;
+      panel_id: string;
+      name: string;
+      providers: string[];
+      frequency: string;
+      interval_hours?: number | null;
+      repeated_runs: number;
+      timezone: string;
+      execution_mode: "live" | "mock";
+      monthly_budget_minor?: number | null;
+      enabled: boolean;
+    }
+  ) =>
+    request<ProbeSchedule>("/v1/probe-schedules", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  listProbeSchedules: (tenantId: string, businessId?: string) => {
+    const qs = businessId ? `?business_id=${encodeURIComponent(businessId)}` : "";
+    return request<ProbeSchedule[]>(`/v1/probe-schedules${qs}`, { tenantId });
+  },
+  updateProbeSchedule: (
+    tenantId: string,
+    scheduleId: string,
+    payload: { enabled?: boolean; frequency?: string }
+  ) =>
+    request<ProbeSchedule>(`/v1/probe-schedules/${scheduleId}`, {
+      method: "PATCH",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  cancelProbeSchedule: (tenantId: string, scheduleId: string) =>
+    request<ProbeSchedule>(`/v1/probe-schedules/${scheduleId}`, {
+      method: "DELETE",
+      tenantId,
+    }),
+  runProbeScheduleNow: (tenantId: string, scheduleId: string) =>
+    request<AuditRun>(`/v1/probe-schedules/${scheduleId}/run-now`, {
+      method: "POST",
+      tenantId,
+    }),
+
+  // Phase 1 Milestone C: Claims & Consumer Calibration
+  extractAuditClaims: (tenantId: string, auditId: string) =>
+    request<ExtractedClaim[]>(`/v1/audits/${auditId}/extract-claims`, {
+      method: "POST",
+      tenantId,
+    }),
+  listClaims: (
+    tenantId: string,
+    filters?: { auditId?: string; provider?: string; brandRole?: string }
+  ) => {
+    const params = new URLSearchParams();
+    if (filters?.auditId) params.set("audit_id", filters.auditId);
+    if (filters?.provider) params.set("provider", filters.provider);
+    if (filters?.brandRole) params.set("brand_role", filters.brandRole);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return request<ExtractedClaim[]>(`/v1/claims${qs}`, { tenantId });
+  },
+  adjudicateClaim: (
+    tenantId: string,
+    claimId: string,
+    payload: {
+      target_brand_mentioned: boolean;
+      brand_role: string;
+      competitor_mentions: string[];
+      services_claimed: string[];
+      commercial_claims: string[];
+      factual_claims: string[];
+    }
+  ) =>
+    request<ExtractedClaim>(`/v1/claims/${claimId}/adjudicate`, {
+      method: "PATCH",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  loadSampleCalibration: (tenantId: string) =>
+    request<CalibrationDatasetSummary>("/v1/calibration/datasets/load-sample", {
+      method: "POST",
+      tenantId,
+    }),
+  listCalibrationDatasets: (tenantId: string) =>
+    request<CalibrationDatasetSummary[]>("/v1/calibration/datasets", { tenantId }),
+  getCalibrationEvaluation: (tenantId: string, datasetId: string) =>
+    request<CalibrationEvaluation>(`/v1/calibration/datasets/${datasetId}`, { tenantId }),
+
+  // Phase 1 Milestone D: Technical Audit & Share-of-Answers
+  launchTechnicalAudit: (
+    tenantId: string,
+    payload: { business_id: string; website_url?: string | null; max_pages?: number }
+  ) =>
+    request<TechnicalAudit>("/v1/technical-audits", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  listTechnicalAudits: (tenantId: string, businessId?: string) => {
+    const qs = businessId ? `?business_id=${encodeURIComponent(businessId)}` : "";
+    return request<TechnicalAudit[]>(`/v1/technical-audits${qs}`, { tenantId });
+  },
+  getTechnicalAudit: (tenantId: string, auditId: string) =>
+    request<TechnicalAudit>(`/v1/technical-audits/${auditId}`, { tenantId }),
+  listFindings: (tenantId: string, filters?: { state?: string; businessId?: string }) => {
+    const params = new URLSearchParams();
+    if (filters?.state) params.set("state", filters.state);
+    if (filters?.businessId) params.set("business_id", filters.businessId);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return request<TechnicalFinding[]>(`/v1/findings${qs}`, { tenantId });
+  },
+  updateFindingState: (tenantId: string, findingId: string, state: "open" | "resolved" | "dismissed") =>
+    request<TechnicalFinding>(`/v1/findings/${findingId}`, {
+      method: "PATCH",
+      tenantId,
+      body: JSON.stringify({ state }),
+    }),
+  computeShareOfAnswers: (
+    tenantId: string,
+    payload: { business_id: string; audit_run_id?: string | null; reporting_period?: string | null }
+  ) =>
+    request<ShareOfAnswersReport>("/v1/share-of-answers", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  listShareOfAnswers: (tenantId: string, businessId?: string) => {
+    const qs = businessId ? `?business_id=${encodeURIComponent(businessId)}` : "";
+    return request<ShareOfAnswersReport[]>(`/v1/share-of-answers${qs}`, { tenantId });
+  },
+
+  // Phase 1 Milestone E: Scorecards, Share Links, Costs
+  generateScorecard: (
+    tenantId: string,
+    payload: { business_id: string; audit_run_id?: string | null; reporting_period?: string | null }
+  ) =>
+    request<Scorecard>("/v1/scorecards", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  listScorecards: (tenantId: string, businessId?: string) => {
+    const qs = businessId ? `?business_id=${encodeURIComponent(businessId)}` : "";
+    return request<Scorecard[]>(`/v1/scorecards${qs}`, { tenantId });
+  },
+  getScorecardPdfUrl: (scorecardId: string) =>
+    `${API_BASE}/v1/scorecards/${scorecardId}?format=pdf`,
+  createShareLink: (tenantId: string, scorecardId: string, expiresInHours = 72) =>
+    request<ShareLink>("/v1/share-links", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ scorecard_id: scorecardId, expires_in_hours: expiresInHours }),
+    }),
+  listShareLinks: (tenantId: string, scorecardId?: string) => {
+    const qs = scorecardId ? `?scorecard_id=${encodeURIComponent(scorecardId)}` : "";
+    return request<ShareLink[]>(`/v1/share-links${qs}`, { tenantId });
+  },
+  revokeShareLink: (tenantId: string, shareLinkId: string) =>
+    request<ShareLink>(`/v1/share-links/${shareLinkId}`, {
+      method: "DELETE",
+      tenantId,
+    }),
+  getPublicSharedScorecard: (token: string) =>
+    request<PublicScorecard>(`/v1/public/share/${encodeURIComponent(token)}`),
+  getCosts: (
+    tenantId: string,
+    filters?: { businessId?: string; provider?: string; model?: string }
+  ) => {
+    const params = new URLSearchParams();
+    if (filters?.businessId) params.set("business_id", filters.businessId);
+    if (filters?.provider) params.set("provider", filters.provider);
+    if (filters?.model) params.set("model", filters.model);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return request<CostSummary>(`/v1/costs${qs}`, { tenantId });
+  },
 };

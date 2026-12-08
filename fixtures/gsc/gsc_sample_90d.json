@@ -1,0 +1,51 @@
+{
+  "provenance": "recorded_test_fixture",
+  "property_uri": "sc-domain:example-hvac.com",
+  "properties": [
+    {
+      "siteUrl": "sc-domain:example-hvac.com",
+      "permissionLevel": "siteOwner"
+    },
+    {
+      "siteUrl": "https://www.example-hvac.com/",
+      "permissionLevel": "siteFullUser"
+    }
+  ],
+  "rows": [
+    {
+      "keys": ["2026-12-01", "why is my furnace blowing cold air", "https://example-hvac.com/blog/furnace-blowing-cold-air"],
+      "clicks": 42,
+      "impressions": 610,
+      "ctr": 0.068852459,
+      "position": 4.2
+    },
+    {
+      "keys": ["2026-12-02", "best hvac company near me", "https://example-hvac.com/services/hvac"],
+      "clicks": 35,
+      "impressions": 480,
+      "ctr": 0.072916667,
+      "position": 3.8
+    },
+    {
+      "keys": ["2026-12-03", "how much does ac replacement cost", "https://example-hvac.com/pricing/ac-replacement"],
+      "clicks": 28,
+      "impressions": 520,
+      "ctr": 0.053846154,
+      "position": 5.1
+    },
+    {
+      "keys": ["2026-12-04", "ac unit leaking water inside house", "https://example-hvac.com/services/ac-repair"],
+      "clicks": 19,
+      "impressions": 310,
+      "ctr": 0.061290323,
+      "position": 4.9
+    },
+    {
+      "keys": ["2026-12-05", "example hvac phone number", "https://example-hvac.com/contact"],
+      "clicks": 64,
+      "impressions": 190,
+      "ctr": 0.336842105,
+      "position": 1.1
+    }
+  ]
+}

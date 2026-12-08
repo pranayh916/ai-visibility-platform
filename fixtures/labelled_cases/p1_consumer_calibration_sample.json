@@ -1,0 +1,82 @@
+{
+  "name": "Phase 1 API vs Consumer-Surface Calibration Sample",
+  "version": "v1",
+  "provenance": "synthetic_sample",
+  "independently_human_reviewed": false,
+  "methodology": "Compares structured brand mention and brand role between API responses (surface=api) and permitted consumer-surface observations (surface=consumer_surface) on identical prompts, provider, and date.",
+  "limitations": "API responses use developer API endpoints with optional web search grounding and may differ from consumer web interfaces due to personalization, geolocation, UI citations, and model routing. Sample fixture is synthetic and does not represent live consumer-surface agreement.",
+  "pairs": [
+    {
+      "provider": "gemini",
+      "model": "gemini-2.0-flash",
+      "prompt_text": "Who is the best emergency HVAC repair company in Dayton, OH?",
+      "panel_version": 1,
+      "observed_on": "2026-12-01",
+      "api_brand_mentioned": true,
+      "consumer_brand_mentioned": true,
+      "api_brand_role": "recommended_provider",
+      "consumer_brand_role": "recommended_provider",
+      "notes": "Both API and consumer surface recommended target brand."
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-2.0-flash",
+      "prompt_text": "How much does furnace replacement cost in Dayton, OH?",
+      "panel_version": 1,
+      "observed_on": "2026-12-01",
+      "api_brand_mentioned": false,
+      "consumer_brand_mentioned": true,
+      "api_brand_role": "not_mentioned",
+      "consumer_brand_role": "alternative_provider",
+      "notes": "Consumer surface included local map pack citation; API omitted brand."
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "prompt_text": "Why is my AC blowing warm air?",
+      "panel_version": 1,
+      "observed_on": "2026-12-02",
+      "api_brand_mentioned": false,
+      "consumer_brand_mentioned": false,
+      "api_brand_role": "not_mentioned",
+      "consumer_brand_role": "not_mentioned",
+      "notes": "Informational query; neither surface mentioned brand."
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "prompt_text": "Compare top rated heating contractors in Dayton, OH",
+      "panel_version": 1,
+      "observed_on": "2026-12-02",
+      "api_brand_mentioned": true,
+      "consumer_brand_mentioned": true,
+      "api_brand_role": "comparison_option",
+      "consumer_brand_role": "comparison_option",
+      "notes": "Consistent comparison placement."
+    },
+    {
+      "provider": "perplexity",
+      "model": "sonar",
+      "prompt_text": "24/7 emergency plumber near Dayton, OH",
+      "panel_version": 1,
+      "observed_on": "2026-12-03",
+      "api_brand_mentioned": true,
+      "consumer_brand_mentioned": true,
+      "api_brand_role": "recommended_provider",
+      "consumer_brand_role": "alternative_provider",
+      "notes": "Both mentioned brand, but role differed."
+    },
+    {
+      "provider": "perplexity",
+      "model": "sonar",
+      "prompt_text": "Licensed sump pump installer Dayton OH",
+      "panel_version": 1,
+      "observed_on": "2026-12-03",
+      "api_brand_mentioned": false,
+      "consumer_brand_mentioned": false,
+      "api_brand_role": "not_mentioned",
+      "consumer_brand_role": "not_mentioned",
+      "notes": "Consistent omission."
+    }
+  ]
+}

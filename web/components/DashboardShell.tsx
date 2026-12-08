@@ -9,6 +9,12 @@ const NAV_ITEMS = [
   { href: "/", label: "Overview" },
   { href: "/businesses", label: "Businesses" },
   { href: "/integrations", label: "Integrations" },
+  { href: "/claims", label: "Claims" },
+  { href: "/calibration", label: "Calibration" },
+  { href: "/technical", label: "Technical Audit" },
+  { href: "/share-of-answers", label: "Share of Answers" },
+  { href: "/scorecards", label: "Scorecards" },
+  { href: "/costs", label: "Cost Meter" },
   { href: "/settings", label: "Settings" },
 ];
 

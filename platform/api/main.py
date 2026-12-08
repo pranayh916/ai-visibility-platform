@@ -6,7 +6,19 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.middleware.security import SecurityAndCorrelationMiddleware
-from api.routers import auth, businesses, health, integrations, jobs, tenants
+from api.routers import (
+    auth,
+    businesses,
+    health,
+    integrations,
+    jobs,
+    tenants,
+    v1_audits,
+    v1_claims_calibration,
+    v1_integrations,
+    v1_scorecards_sharing_costs,
+    v1_technical_soa,
+)
 from core.config import get_settings
 from core.logging import configure_logging
 from core.telemetry import configure_telemetry
@@ -38,6 +50,11 @@ def create_app() -> FastAPI:
     app.include_router(businesses.router)
     app.include_router(integrations.router)
     app.include_router(jobs.router)
+    app.include_router(v1_integrations.router)
+    app.include_router(v1_audits.router)
+    app.include_router(v1_claims_calibration.router)
+    app.include_router(v1_technical_soa.router)
+    app.include_router(v1_scorecards_sharing_costs.router)
     return app
 
 

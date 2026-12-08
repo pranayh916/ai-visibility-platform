@@ -52,6 +52,12 @@ class Settings(BaseSettings):
     session_secret_key: SecretStr = SecretStr("dev-only-insecure-change-me-at-least-32-chars")
     session_cookie_secure: bool = False
 
+    # Google Search Console OAuth & Token Encryption (P1-01)
+    google_oauth_client_id: str = ""
+    google_oauth_client_secret: SecretStr = SecretStr("")
+    google_oauth_redirect_uri: str = "http://localhost:8000/v1/integrations/gsc/callback"
+    integration_token_encryption_key: SecretStr = SecretStr("")
+
     # Object storage (S3-compatible or local dev fallback)
     storage_backend: Literal["local", "s3"] = "local"
     local_storage_path: str = ".local_storage"
@@ -111,6 +117,12 @@ class Settings(BaseSettings):
 
     def has_perplexity_key(self) -> bool:
         return bool(self.perplexity_api_key.get_secret_value().strip())
+
+    def has_google_oauth_config(self) -> bool:
+        return bool(
+            self.google_oauth_client_id.strip()
+            and self.google_oauth_client_secret.get_secret_value().strip()
+        )
 
 
 @lru_cache
