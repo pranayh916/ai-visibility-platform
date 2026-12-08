@@ -13,7 +13,11 @@ def create_celery_app() -> Celery:
         "ai_visibility_platform",
         broker=settings.celery_broker_url,
         backend=settings.celery_result_backend,
-        include=["workers.tasks.outbox_tasks"],
+        include=[
+            "workers.tasks.outbox_tasks",
+            "workers.tasks.gsc_tasks",
+            "workers.tasks.probe_tasks",
+        ],
     )
     app.conf.update(
         task_serializer="json",

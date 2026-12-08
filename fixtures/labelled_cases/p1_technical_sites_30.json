@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0.0",
+  "provenance": "synthetic_generated_test_fixture",
+  "total_sites": 30,
+  "sites": [
+    {
+      "site_id": "P1-SITE-01",
+      "url": "https://site-01.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: *\nAllow: /\n",
+      "html": "<html><head><title>Site OK</title><meta name='description' content='ok'><meta name='viewport' content='width=device-width'><script type='application/ld+json'>{\"@type\":\"LocalBusiness\"}</script></head><body><h1>HVAC</h1><h2>How much does repair cost?</h2></body></html>",
+      "expected": {
+        "google_extended_policy": "allowed",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-02",
+      "url": "https://site-02.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Google-Extended\nDisallow: /\n",
+      "html": "<html><head><title>GE Blocked</title></head><body><h1>HVAC</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "blocked",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-03",
+      "url": "https://site-03.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: OAI-SearchBot\nDisallow: /\n",
+      "html": "<html><head><title>Bad LD</title><script type='application/ld+json'>{bad json</script></head><body><h1>Plumbing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": true,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-04",
+      "url": "https://site-04.example.com",
+      "robots_status": 404,
+      "robots_txt": "",
+      "html": "<html><head><title>No Robots</title><script type='application/ld+json'>{\"@type\":\"FAQPage\"}</script></head><body><h1>Service</h1><h3>Why is AC leaking?</h3></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-05",
+      "url": "https://site-05.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: PerplexityBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n",
+      "html": "<html><head><title>Bots Blocked</title></head><body><h1>Roofing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-06",
+      "url": "https://site-06.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: *\nAllow: /\n",
+      "html": "<html><head><title>Site OK</title><meta name='description' content='ok'><meta name='viewport' content='width=device-width'><script type='application/ld+json'>{\"@type\":\"LocalBusiness\"}</script></head><body><h1>HVAC</h1><h2>How much does repair cost?</h2></body></html>",
+      "expected": {
+        "google_extended_policy": "allowed",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-07",
+      "url": "https://site-07.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Google-Extended\nDisallow: /\n",
+      "html": "<html><head><title>GE Blocked</title></head><body><h1>HVAC</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "blocked",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-08",
+      "url": "https://site-08.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: OAI-SearchBot\nDisallow: /\n",
+      "html": "<html><head><title>Bad LD</title><script type='application/ld+json'>{bad json</script></head><body><h1>Plumbing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": true,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-09",
+      "url": "https://site-09.example.com",
+      "robots_status": 404,
+      "robots_txt": "",
+      "html": "<html><head><title>No Robots</title><script type='application/ld+json'>{\"@type\":\"FAQPage\"}</script></head><body><h1>Service</h1><h3>Why is AC leaking?</h3></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-10",
+      "url": "https://site-10.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: PerplexityBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n",
+      "html": "<html><head><title>Bots Blocked</title></head><body><h1>Roofing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-11",
+      "url": "https://site-11.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: *\nAllow: /\n",
+      "html": "<html><head><title>Site OK</title><meta name='description' content='ok'><meta name='viewport' content='width=device-width'><script type='application/ld+json'>{\"@type\":\"LocalBusiness\"}</script></head><body><h1>HVAC</h1><h2>How much does repair cost?</h2></body></html>",
+      "expected": {
+        "google_extended_policy": "allowed",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-12",
+      "url": "https://site-12.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Google-Extended\nDisallow: /\n",
+      "html": "<html><head><title>GE Blocked</title></head><body><h1>HVAC</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "blocked",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-13",
+      "url": "https://site-13.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: OAI-SearchBot\nDisallow: /\n",
+      "html": "<html><head><title>Bad LD</title><script type='application/ld+json'>{bad json</script></head><body><h1>Plumbing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": true,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-14",
+      "url": "https://site-14.example.com",
+      "robots_status": 404,
+      "robots_txt": "",
+      "html": "<html><head><title>No Robots</title><script type='application/ld+json'>{\"@type\":\"FAQPage\"}</script></head><body><h1>Service</h1><h3>Why is AC leaking?</h3></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-15",
+      "url": "https://site-15.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: PerplexityBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n",
+      "html": "<html><head><title>Bots Blocked</title></head><body><h1>Roofing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-16",
+      "url": "https://site-16.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: *\nAllow: /\n",
+      "html": "<html><head><title>Site OK</title><meta name='description' content='ok'><meta name='viewport' content='width=device-width'><script type='application/ld+json'>{\"@type\":\"LocalBusiness\"}</script></head><body><h1>HVAC</h1><h2>How much does repair cost?</h2></body></html>",
+      "expected": {
+        "google_extended_policy": "allowed",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-17",
+      "url": "https://site-17.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Google-Extended\nDisallow: /\n",
+      "html": "<html><head><title>GE Blocked</title></head><body><h1>HVAC</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "blocked",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-18",
+      "url": "https://site-18.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: OAI-SearchBot\nDisallow: /\n",
+      "html": "<html><head><title>Bad LD</title><script type='application/ld+json'>{bad json</script></head><body><h1>Plumbing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": true,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-19",
+      "url": "https://site-19.example.com",
+      "robots_status": 404,
+      "robots_txt": "",
+      "html": "<html><head><title>No Robots</title><script type='application/ld+json'>{\"@type\":\"FAQPage\"}</script></head><body><h1>Service</h1><h3>Why is AC leaking?</h3></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-20",
+      "url": "https://site-20.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: PerplexityBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n",
+      "html": "<html><head><title>Bots Blocked</title></head><body><h1>Roofing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-21",
+      "url": "https://site-21.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: *\nAllow: /\n",
+      "html": "<html><head><title>Site OK</title><meta name='description' content='ok'><meta name='viewport' content='width=device-width'><script type='application/ld+json'>{\"@type\":\"LocalBusiness\"}</script></head><body><h1>HVAC</h1><h2>How much does repair cost?</h2></body></html>",
+      "expected": {
+        "google_extended_policy": "allowed",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-22",
+      "url": "https://site-22.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Google-Extended\nDisallow: /\n",
+      "html": "<html><head><title>GE Blocked</title></head><body><h1>HVAC</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "blocked",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-23",
+      "url": "https://site-23.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: OAI-SearchBot\nDisallow: /\n",
+      "html": "<html><head><title>Bad LD</title><script type='application/ld+json'>{bad json</script></head><body><h1>Plumbing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": true,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-24",
+      "url": "https://site-24.example.com",
+      "robots_status": 404,
+      "robots_txt": "",
+      "html": "<html><head><title>No Robots</title><script type='application/ld+json'>{\"@type\":\"FAQPage\"}</script></head><body><h1>Service</h1><h3>Why is AC leaking?</h3></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-25",
+      "url": "https://site-25.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: PerplexityBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n",
+      "html": "<html><head><title>Bots Blocked</title></head><body><h1>Roofing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-26",
+      "url": "https://site-26.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: *\nAllow: /\n",
+      "html": "<html><head><title>Site OK</title><meta name='description' content='ok'><meta name='viewport' content='width=device-width'><script type='application/ld+json'>{\"@type\":\"LocalBusiness\"}</script></head><body><h1>HVAC</h1><h2>How much does repair cost?</h2></body></html>",
+      "expected": {
+        "google_extended_policy": "allowed",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-27",
+      "url": "https://site-27.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Google-Extended\nDisallow: /\n",
+      "html": "<html><head><title>GE Blocked</title></head><body><h1>HVAC</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "blocked",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-28",
+      "url": "https://site-28.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: OAI-SearchBot\nDisallow: /\n",
+      "html": "<html><head><title>Bad LD</title><script type='application/ld+json'>{bad json</script></head><body><h1>Plumbing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": true,
+        "visible_qa_present": false
+      }
+    },
+    {
+      "site_id": "P1-SITE-29",
+      "url": "https://site-29.example.com",
+      "robots_status": 404,
+      "robots_txt": "",
+      "html": "<html><head><title>No Robots</title><script type='application/ld+json'>{\"@type\":\"FAQPage\"}</script></head><body><h1>Service</h1><h3>Why is AC leaking?</h3></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": true
+      }
+    },
+    {
+      "site_id": "P1-SITE-30",
+      "url": "https://site-30.example.com",
+      "robots_status": 200,
+      "robots_txt": "User-agent: PerplexityBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n",
+      "html": "<html><head><title>Bots Blocked</title></head><body><h1>Roofing</h1></body></html>",
+      "expected": {
+        "google_extended_policy": "unspecified",
+        "has_json_ld_error": false,
+        "visible_qa_present": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,4810 @@
+{
+  "schema_version": "1.0.0",
+  "parser_version": "claim_v1",
+  "provenance": "synthetic_generated_test_fixture",
+  "independently_human_reviewed": false,
+  "provenance_notice": "Synthetic 300-answer test fixture generated for deterministic automated testing of P1-06 claim extraction. Not independently human-reviewed.",
+  "total_cases": 300,
+  "cases": [
+    {
+      "case_id": "P1-CLM-001",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-002",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-003",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-004",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-005",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-006",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-007",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-008",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-009",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-010",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-011",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-012",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-013",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-014",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-015",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-016",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-017",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-018",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-019",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-020",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-021",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-022",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-023",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-024",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-025",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-026",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-027",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-028",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-029",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-030",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-031",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-032",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-033",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-034",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-035",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-036",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-037",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-038",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-039",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-040",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-041",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-042",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-043",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-044",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-045",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-046",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-047",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-048",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-049",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-050",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-051",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-052",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-053",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-054",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-055",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-056",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-057",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-058",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-059",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-060",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-061",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-062",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-063",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-064",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-065",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-066",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-067",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-068",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-069",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-070",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-071",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-072",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-073",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-074",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-075",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-076",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-077",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-078",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-079",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-080",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-081",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-082",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-083",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-084",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-085",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-086",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-087",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-088",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-089",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-090",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-091",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-092",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-093",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-094",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-095",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-096",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-097",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-098",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-099",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-100",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-101",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-102",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-103",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-104",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-105",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-106",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-107",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-108",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-109",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-110",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-111",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-112",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-113",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-114",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-115",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-116",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-117",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-118",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-119",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-120",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-121",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-122",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-123",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-124",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-125",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-126",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-127",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-128",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-129",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-130",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-131",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-132",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-133",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-134",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-135",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-136",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-137",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-138",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-139",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-140",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-141",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-142",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-143",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-144",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-145",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-146",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-147",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-148",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-149",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-150",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-151",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-152",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-153",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-154",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-155",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-156",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-157",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-158",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-159",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-160",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-161",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-162",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-163",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-164",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-165",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-166",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-167",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-168",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-169",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-170",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-171",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-172",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-173",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-174",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-175",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-176",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-177",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-178",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-179",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-180",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-181",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-182",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-183",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-184",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-185",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-186",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-187",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-188",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-189",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-190",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-191",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-192",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-193",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-194",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-195",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-196",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-197",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-198",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-199",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-200",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-201",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-202",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-203",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-204",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-205",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-206",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-207",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-208",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-209",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-210",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-211",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-212",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-213",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-214",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-215",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-216",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-217",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-218",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-219",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-220",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-221",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-222",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-223",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-224",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-225",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-226",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-227",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-228",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-229",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-230",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-231",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-232",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-233",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-234",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-235",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-236",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-237",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-238",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-239",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-240",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-241",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-242",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-243",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-244",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-245",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-246",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-247",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-248",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-249",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-250",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-251",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-252",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-253",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-254",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-255",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-256",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-257",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-258",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-259",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-260",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-261",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-262",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-263",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-264",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-265",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-266",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-267",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-268",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-269",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-270",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-271",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-272",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-273",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-274",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-275",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-276",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-277",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-278",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-279",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-280",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-281",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-282",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-283",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-284",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-285",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-286",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-287",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-288",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-289",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-290",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-291",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-292",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-293",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-294",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-295",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC is a top choice in Dayton, OH. They are licensed and insured, offering furnace repair and emergency heating starting at $99.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "recommended_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "emergency heating"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-296",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "As an alternative, Buckeye Heating Pros provides ac repair and duct cleaning in Dayton. Free estimates are available.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Buckeye Heating Pros"
+        ],
+        "services_claimed": [
+          "ac repair",
+          "duct cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-297",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "You can also consider Dayton Comfort HVAC as an alternative for water heater repair and hvac maintenance.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "alternative_provider",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "water heater repair",
+          "hvac maintenance"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-298",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Compared to Gem City Mechanical, Dayton Comfort HVAC offers 24/7 ac replacement starting at $3,500.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "comparison_option",
+        "competitor_mentions": [
+          "Gem City Mechanical"
+        ],
+        "services_claimed": [
+          "ac replacement"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-299",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "Dayton Comfort HVAC serves the greater Dayton area for furnace repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": true,
+        "brand_role": "mentioned_without_recommendation",
+        "competitor_mentions": [],
+        "services_claimed": [
+          "furnace repair",
+          "drain cleaning"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    },
+    {
+      "case_id": "P1-CLM-300",
+      "target_business_name": "Dayton Comfort HVAC",
+      "answer_text": "For urgent plumbing repair, Miami Valley Plumbing Services offers 24/7 sewer repair and drain cleaning.",
+      "expected": {
+        "target_brand_mentioned": false,
+        "brand_role": "not_mentioned",
+        "competitor_mentions": [
+          "Miami Valley Plumbing Services"
+        ],
+        "services_claimed": [
+          "drain cleaning",
+          "sewer repair",
+          "plumbing repair"
+        ]
+      },
+      "review_status": "synthetic_unreviewed"
+    }
+  ]
+}

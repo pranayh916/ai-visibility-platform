@@ -65,3 +65,398 @@ export interface IntegrationStatusItem {
 export interface IntegrationsStatusResponse {
   items: IntegrationStatusItem[];
 }
+
+export interface GscProperty {
+  siteUrl: string;
+  permissionLevel: string;
+}
+
+export interface GscConnection {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  kind: string;
+  status: string;
+  auth_mode: string;
+  scopes: string[];
+  selected_property_uri: string | null;
+  available_properties: GscProperty[];
+  last_synced_at: string | null;
+  sync_cursor: Record<string, unknown>;
+  data_completeness: string;
+  last_error: string | null;
+}
+
+export interface GscConnectResponse {
+  kind: string;
+  mode: string;
+  auth_url: string | null;
+  connection: GscConnection | null;
+}
+
+export interface GscMetricRow {
+  id: string;
+  metric_date: string;
+  query: string;
+  landing_page: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+  data_completeness: string;
+}
+
+export interface GscMetricsSummary {
+  connection_id: string;
+  property_uri: string | null;
+  data_completeness: string;
+  total_clicks: number;
+  total_impressions: number;
+  row_count: number;
+  rows: GscMetricRow[];
+}
+
+export interface QueryClassification {
+  id: string;
+  business_id: string;
+  query_text: string;
+  labels: string[];
+  excluded_by_brand: boolean;
+  rule_version: string;
+  review_status: string;
+  reviewed_at: string | null;
+}
+
+export interface AiClickRow {
+  id: string;
+  query_group: string;
+  provider: string | null;
+  metric_date: string | null;
+  ai_clicks: number | null;
+  ai_clicks_state: "present" | "missing" | "unavailable" | "suppressed" | string;
+  impressions: number | null;
+  impressions_state: "present" | "missing" | "unavailable" | "suppressed" | string;
+}
+
+export interface AiClickImport {
+  id: string;
+  business_id: string;
+  source_type: string;
+  import_version: string;
+  filename: string;
+  content_sha256: string;
+  row_count: number;
+  status: string;
+  created_at: string;
+  rows: AiClickRow[];
+}
+
+export interface PromptPanelItem {
+  id: string;
+  position: number;
+  prompt_code: string;
+  prompt_text: string;
+  prompt_type: "question" | "commercial" | "problem" | "long_tail" | string;
+  journey_stage: "awareness" | "consideration" | "decision" | "retention" | string;
+  intent: string;
+  location_context: string;
+  tags: string[];
+  prompt_version: string;
+  is_edited: boolean;
+}
+
+export interface PromptPanel {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  panel_name: string;
+  reporting_period: string;
+  panel_version: number;
+  status: "draft" | "frozen" | "superseded" | string;
+  trade_category: string;
+  template_version: string;
+  parent_panel_id: string | null;
+  frozen_at: string | null;
+  created_at: string;
+  items: PromptPanelItem[];
+}
+
+export interface AiObservation {
+  id: string;
+  panel_item_id: string | null;
+  panel_version: number;
+  prompt_version: string;
+  prompt_text: string;
+  run_index: number;
+  surface: string;
+  provider: string;
+  model: string;
+  status: string;
+  answer_text: string | null;
+  citations: Array<{ url: string; title?: string | null }>;
+  latency_ms: number | null;
+  cost_minor: number | null;
+  cost_basis: string;
+  evidence_record_id: string | null;
+  error_message: string | null;
+  observed_at: string;
+}
+
+export interface AuditRun {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  panel_id: string;
+  schedule_id: string | null;
+  panel_version: number;
+  execution_mode: "live" | "mock" | string;
+  providers: string[];
+  repeated_runs: number;
+  budget_limit_minor: number | null;
+  spent_minor: number;
+  status: string;
+  total_probes: number;
+  completed_probes: number;
+  failed_probes: number;
+  skipped_probes: number;
+  config_snapshot: Record<string, unknown>;
+  started_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+  observations: AiObservation[];
+}
+
+export interface ProbeSchedule {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  panel_id: string;
+  name: string;
+  providers: string[];
+  frequency: "once" | "daily" | "weekly" | "interval_hours" | string;
+  interval_hours: number | null;
+  repeated_runs: number;
+  timezone: string;
+  execution_mode: "live" | "mock" | string;
+  monthly_budget_minor: number | null;
+  enabled: boolean;
+  status: "active" | "paused" | "cancelled" | string;
+  next_run_at: string | null;
+  last_run_at: string | null;
+  active_lock_run_id: string | null;
+  created_at: string;
+}
+
+export interface ExtractedClaim {
+  id: string;
+  business_id: string;
+  audit_run_id: string;
+  observation_id: string;
+  provider: string;
+  model: string;
+  extraction_model: string;
+  parser_version: string;
+  target_brand_mentioned: boolean;
+  brand_role: string;
+  competitor_mentions: string[];
+  services_claimed: string[];
+  commercial_claims: string[];
+  factual_claims: string[];
+  citations: Array<{ url: string; title?: string | null }>;
+  source_spans: Array<{ field: string; quote: string; start: number; end: number }>;
+  extraction_status: string;
+  error_message: string | null;
+  adjudication_status: string;
+  adjudicated_at: string | null;
+  created_at: string;
+}
+
+export interface CalibrationDatasetSummary {
+  id: string;
+  name: string;
+  version: string;
+  provenance: string;
+  independently_human_reviewed: boolean;
+  methodology: string;
+  limitations: string;
+  created_at: string;
+}
+
+export interface CalibrationPair {
+  id: string;
+  provider: string;
+  model: string;
+  prompt_text: string;
+  panel_version: number;
+  observed_on: string;
+  api_brand_mentioned: boolean;
+  consumer_brand_mentioned: boolean;
+  api_brand_role: string;
+  consumer_brand_role: string;
+  agreement_match: boolean;
+  review_status: string;
+  notes: string | null;
+}
+
+export interface CalibrationEvaluation {
+  dataset: CalibrationDatasetSummary;
+  sample_size: number;
+  mention_agreement_count: number;
+  mention_agreement_rate: number | null;
+  role_agreement_count: number;
+  role_agreement_rate: number | null;
+  per_provider: Record<
+    string,
+    {
+      sample_size: number;
+      mention_matches: number;
+      role_matches: number;
+      mention_agreement_rate: number | null;
+      role_agreement_rate: number | null;
+    }
+  >;
+  pairs: CalibrationPair[];
+}
+
+export interface TechnicalFinding {
+  id: string;
+  technical_audit_id: string;
+  business_id: string;
+  affected_url: string;
+  check_name: string;
+  result_status: string;
+  severity: "error" | "warning" | "info" | string;
+  state: "open" | "resolved" | "dismissed" | string;
+  title: string;
+  detail: string;
+  evidence_excerpt: string | null;
+  evidence_record_id: string | null;
+  checked_at: string;
+}
+
+export interface TechnicalAudit {
+  id: string;
+  business_id: string;
+  website_url: string;
+  status: string;
+  pages_scanned: number;
+  robots_present: boolean;
+  robots_status_code: number | null;
+  bot_policies: Record<string, string>;
+  sitemap_present: boolean;
+  json_ld_types: string[];
+  visible_qa_present: boolean;
+  important_pages: string[];
+  summary_json: Record<string, unknown>;
+  evidence_record_id: string | null;
+  crawled_at: string;
+  findings: TechnicalFinding[];
+}
+
+export interface SoaMetric {
+  numerator: number;
+  denominator: number;
+  unique_prompts: number;
+  share: number | null;
+  ci_low: number | null;
+  ci_high: number | null;
+  method: string;
+  insufficient_sample: boolean;
+}
+
+export interface ShareOfAnswersReport {
+  id: string;
+  business_id: string;
+  audit_run_id: string | null;
+  reporting_period: string;
+  target_brand_name: string;
+  total_observations: number;
+  eligible_observations: number;
+  unique_prompts: number;
+  repeated_runs: number;
+  exclusions_json: Record<string, number>;
+  brand_mention_share: SoaMetric;
+  recommendation_share: SoaMetric;
+  competitor_shares: Array<SoaMetric & { competitor_name: string }>;
+  provider_breakdown: Record<
+    string,
+    { brand_mention_share: SoaMetric; recommendation_share: SoaMetric }
+  >;
+  methodology: string;
+  computed_at: string;
+}
+
+export interface Scorecard {
+  id: string;
+  business_id: string;
+  audit_run_id: string | null;
+  soa_report_id: string | null;
+  technical_audit_id: string | null;
+  business_name: string;
+  reporting_period: string;
+  overall_summary: Record<string, unknown>;
+  scorecard_payload: Record<string, unknown>;
+  pdf_byte_size: number | null;
+  generated_at: string;
+}
+
+export interface ShareLink {
+  id: string;
+  scorecard_id: string;
+  token_prefix: string;
+  status: "active" | "expired" | "revoked" | string;
+  expires_at: string;
+  revoked_at: string | null;
+  created_at: string;
+  token?: string | null;
+}
+
+export interface PublicScorecard {
+  business_name: string;
+  trade_category: string | null;
+  city: string | null;
+  state: string | null;
+  reporting_period: string;
+  generated_at: string | null;
+  share_of_answers: Record<string, unknown>;
+  competitor_comparisons: Array<SoaMetric & { competitor_name: string }>;
+  provider_comparisons: Record<string, unknown>;
+  recommendations: Array<{ priority: string; title: string; detail: string }>;
+  methodology: string;
+  limitations: string;
+}
+
+export interface CostSummary {
+  currency_code: string;
+  total_amount_minor: number;
+  actual_amount_minor: number;
+  estimated_amount_minor: number;
+  unavailable_records_count: number;
+  total_records: number;
+  by_provider: Array<{
+    provider: string;
+    amount_minor: number;
+    requests: number;
+    input_tokens: number;
+    output_tokens: number;
+  }>;
+  by_model: Array<{
+    model: string;
+    provider: string;
+    amount_minor: number;
+    requests: number;
+    input_tokens: number;
+    output_tokens: number;
+  }>;
+  by_audit: Array<{
+    audit_id: string;
+    business_id: string;
+    status: string;
+    execution_mode: string;
+    spent_minor: number;
+    budget_limit_minor: number | null;
+    budget_utilization_pct: number | null;
+    created_at: string;
+  }>;
+  by_month: Array<{ month: string; amount_minor: number }>;
+}

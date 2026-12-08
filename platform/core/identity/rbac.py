@@ -22,6 +22,7 @@ class PermissionCode(StrEnum):
     JOB_READ = "job:read"
     JOB_WRITE = "job:write"
     INTEGRATION_READ = "integration:read"
+    INTEGRATION_WRITE = "integration:write"
 
 
 ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
@@ -37,6 +38,7 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
             PermissionCode.JOB_READ.value,
             PermissionCode.JOB_WRITE.value,
             PermissionCode.INTEGRATION_READ.value,
+            PermissionCode.INTEGRATION_WRITE.value,
         }
     ),
     RoleName.VIEWER: frozenset(

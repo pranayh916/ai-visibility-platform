@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { DashboardShell } from "@/components/DashboardShell";
 import { apiClient } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
@@ -207,7 +208,13 @@ export default function BusinessesPage() {
                         biz.primary_website_url || "—"
                       )}
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-4 py-3 text-right space-x-3">
+                      <Link
+                        href={`/businesses/${biz.id}`}
+                        className="text-xs font-medium text-indigo-600 hover:underline"
+                      >
+                        Audit Studio
+                      </Link>
                       {editingId === biz.id ? (
                         <button
                           type="button"
