@@ -1,0 +1,13 @@
+{
+  "name": "ai-visibility-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Visibility Platform — Phase 0 Monorepo (Docker-Free)",
+  "scripts": {
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:lint": "npm --prefix web run lint",
+    "web:typecheck": "npm --prefix web run typecheck",
+    "web:test": "npm --prefix web run test"
+  }
+}

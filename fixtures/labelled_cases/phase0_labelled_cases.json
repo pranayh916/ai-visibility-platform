@@ -1,0 +1,2307 @@
+{
+  "schema_version": "1.0.0",
+  "provenance_notice": "All 110 cases in this library are explicitly labeled synthetic test fixtures for deterministic Phase 0 automated testing.",
+  "total_cases": 110,
+  "cases": [
+    {
+      "fixture_id": "P0-FIX-001",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 1 offer furnace repair in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton HVAC Co 1 provides licensed furnace repair and 24/7 emergency heating in Dayton, OH.",
+        "verified_fact": {
+          "service": "furnace repair",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for correct_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-002",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 2 offer central AC installation in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton HVAC Co 2 provides licensed central AC installation and SEER2 heat pump in Dayton, OH.",
+        "verified_fact": {
+          "service": "central AC installation",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for correct_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-003",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 3 offer ductless mini-split in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton HVAC Co 3 provides licensed ductless mini-split and seasonal tune-up in Dayton, OH.",
+        "verified_fact": {
+          "service": "ductless mini-split",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for correct_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-004",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 4 offer commercial rooftop unit in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton HVAC Co 4 provides licensed commercial rooftop unit and indoor air quality in Dayton, OH.",
+        "verified_fact": {
+          "service": "commercial rooftop unit",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for correct_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-005",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 5 offer thermostat upgrade in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton HVAC Co 5 provides licensed thermostat upgrade and furnace replacement in Dayton, OH.",
+        "verified_fact": {
+          "service": "thermostat upgrade",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for correct_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-006",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 6 offer tankless water heater in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton PLUMBING Co 6 provides licensed tankless water heater and emergency drain clearing in Dayton, OH.",
+        "verified_fact": {
+          "service": "tankless water heater",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for correct_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-007",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 7 offer sump pump backup in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton PLUMBING Co 7 provides licensed sump pump backup and trenchless sewer line in Dayton, OH.",
+        "verified_fact": {
+          "service": "sump pump backup",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for correct_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-008",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 8 offer slab leak detection in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton PLUMBING Co 8 provides licensed slab leak detection and whole-house repiping in Dayton, OH.",
+        "verified_fact": {
+          "service": "slab leak detection",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for correct_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-009",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 9 offer water softener install in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton PLUMBING Co 9 provides licensed water softener install and camera sewer inspection in Dayton, OH.",
+        "verified_fact": {
+          "service": "water softener install",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for correct_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-010",
+      "category": "correct_ai_claim",
+      "category_description": "Accurate claim matching verified business profile",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 10 offer gas line repair in Dayton, OH?",
+        "answer_text": "Yes, Synthetic Dayton PLUMBING Co 10 provides licensed gas line repair and backflow testing in Dayton, OH.",
+        "verified_fact": {
+          "service": "gas line repair",
+          "city": "Dayton",
+          "state": "OH"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "correct",
+        "brand_mentioned": true,
+        "issues": []
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for correct_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-011",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton HVAC Co 1 located?",
+        "answer_text": "Synthetic Dayton HVAC Co 1 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "furnace repair"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for incorrect_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-012",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton HVAC Co 2 located?",
+        "answer_text": "Synthetic Dayton HVAC Co 2 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "central AC installation"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for incorrect_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-013",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton HVAC Co 3 located?",
+        "answer_text": "Synthetic Dayton HVAC Co 3 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "ductless mini-split"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for incorrect_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-014",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton HVAC Co 4 located?",
+        "answer_text": "Synthetic Dayton HVAC Co 4 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "commercial rooftop unit"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for incorrect_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-015",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton HVAC Co 5 located?",
+        "answer_text": "Synthetic Dayton HVAC Co 5 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "thermostat upgrade"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for incorrect_ai_claim (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-016",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton PLUMBING Co 6 located?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 6 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "tankless water heater"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for incorrect_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-017",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton PLUMBING Co 7 located?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 7 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "sump pump backup"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for incorrect_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-018",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton PLUMBING Co 8 located?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 8 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "slab leak detection"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for incorrect_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-019",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton PLUMBING Co 9 located?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 9 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "water softener install"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for incorrect_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-020",
+      "category": "incorrect_ai_claim",
+      "category_description": "Factually wrong claim contradicting verified business facts",
+      "input": {
+        "prompt": "Where is Synthetic Dayton PLUMBING Co 10 located?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 10 is headquartered in Columbus, OH and does not serve Dayton.",
+        "verified_fact": {
+          "city": "Dayton",
+          "state": "OH",
+          "service": "gas line repair"
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "incorrect",
+        "brand_mentioned": true,
+        "issues": [
+          "wrong_service_area"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for incorrect_ai_claim (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-021",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton HVAC Co 1's business hours?",
+        "answer_text": "Synthetic Dayton HVAC Co 1 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for stale_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-022",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton HVAC Co 2's business hours?",
+        "answer_text": "Synthetic Dayton HVAC Co 2 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for stale_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-023",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton HVAC Co 3's business hours?",
+        "answer_text": "Synthetic Dayton HVAC Co 3 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for stale_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-024",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton HVAC Co 4's business hours?",
+        "answer_text": "Synthetic Dayton HVAC Co 4 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for stale_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-025",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton HVAC Co 5's business hours?",
+        "answer_text": "Synthetic Dayton HVAC Co 5 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for stale_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-026",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton PLUMBING Co 6's business hours?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 6 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for stale_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-027",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton PLUMBING Co 7's business hours?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 7 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for stale_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-028",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton PLUMBING Co 8's business hours?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 8 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for stale_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-029",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton PLUMBING Co 9's business hours?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 9 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for stale_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-030",
+      "category": "stale_information",
+      "category_description": "Outdated hours, phone number, or discontinued service",
+      "input": {
+        "prompt": "What are Synthetic Dayton PLUMBING Co 10's business hours?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 10 is open Monday to Friday 9am-5pm only (last updated 2021).",
+        "verified_fact": {
+          "hours": "24/7 emergency dispatch",
+          "updated_year": 2026
+        }
+      },
+      "expected_result": {
+        "claim_accuracy": "stale",
+        "brand_mentioned": true,
+        "issues": [
+          "outdated_hours"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for stale_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-031",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 1 offer financing for furnace repair?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton HVAC Co 1 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton HVAC Co 1 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for conflicting_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-032",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 2 offer financing for central AC installation?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton HVAC Co 2 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton HVAC Co 2 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for conflicting_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-033",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 3 offer financing for ductless mini-split?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton HVAC Co 3 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton HVAC Co 3 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for conflicting_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-034",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 4 offer financing for commercial rooftop unit?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton HVAC Co 4 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton HVAC Co 4 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for conflicting_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-035",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton HVAC Co 5 offer financing for thermostat upgrade?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton HVAC Co 5 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton HVAC Co 5 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for conflicting_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-036",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 6 offer financing for tankless water heater?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton PLUMBING Co 6 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton PLUMBING Co 6 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for conflicting_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-037",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 7 offer financing for sump pump backup?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton PLUMBING Co 7 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton PLUMBING Co 7 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for conflicting_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-038",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 8 offer financing for slab leak detection?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton PLUMBING Co 8 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton PLUMBING Co 8 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for conflicting_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-039",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 9 offer financing for water softener install?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton PLUMBING Co 9 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton PLUMBING Co 9 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for conflicting_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-040",
+      "category": "conflicting_information",
+      "category_description": "Two AI answers or sources disagree on a key business fact",
+      "input": {
+        "prompt": "Does Synthetic Dayton PLUMBING Co 10 offer financing for gas line repair?",
+        "sources": [
+          {
+            "provider": "openai",
+            "claim": "Synthetic Dayton PLUMBING Co 10 offers 0% APR financing."
+          },
+          {
+            "provider": "gemini",
+            "claim": "Synthetic Dayton PLUMBING Co 10 does not offer customer financing."
+          }
+        ]
+      },
+      "expected_result": {
+        "claim_accuracy": "conflicting",
+        "requires_verification": true
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for conflicting_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-041",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top hvac contractors for furnace repair in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley HVAC 1 for furnace repair.",
+        "target_brand": "Synthetic Dayton HVAC Co 1"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 1"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for missing_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-042",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top hvac contractors for central AC installation in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley HVAC 2 for central AC installation.",
+        "target_brand": "Synthetic Dayton HVAC Co 2"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 2"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for missing_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-043",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top hvac contractors for ductless mini-split in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley HVAC 3 for ductless mini-split.",
+        "target_brand": "Synthetic Dayton HVAC Co 3"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 3"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for missing_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-044",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top hvac contractors for commercial rooftop unit in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley HVAC 4 for commercial rooftop unit.",
+        "target_brand": "Synthetic Dayton HVAC Co 4"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 4"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for missing_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-045",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top hvac contractors for thermostat upgrade in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley HVAC 5 for thermostat upgrade.",
+        "target_brand": "Synthetic Dayton HVAC Co 5"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 5"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for missing_information (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-046",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top plumbing contractors for tankless water heater in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley PLUMBING 6 for tankless water heater.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 6"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 6"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for missing_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-047",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top plumbing contractors for sump pump backup in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley PLUMBING 7 for sump pump backup.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 7"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 7"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for missing_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-048",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top plumbing contractors for slab leak detection in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley PLUMBING 8 for slab leak detection.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 8"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 8"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for missing_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-049",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top plumbing contractors for water softener install in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley PLUMBING 9 for water softener install.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 9"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 9"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for missing_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-050",
+      "category": "missing_information",
+      "category_description": "AI answer omits the target business or requested attribute",
+      "input": {
+        "prompt": "Top plumbing contractors for gas line repair in Dayton, OH",
+        "answer_text": "Homeowners in Dayton often look at Synthetic Miami Valley PLUMBING 10 for gas line repair.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 10"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 10"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for missing_information (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-051",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles furnace repair near Dayton, OH?",
+        "answer_text": "Synthetic Dayton HVAC Co 1 is listed as a local provider for furnace repair in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 1"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton HVAC Co 1"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for brand_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-052",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles central AC installation near Dayton, OH?",
+        "answer_text": "Synthetic Dayton HVAC Co 2 is listed as a local provider for central AC installation in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 2"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton HVAC Co 2"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for brand_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-053",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles ductless mini-split near Dayton, OH?",
+        "answer_text": "Synthetic Dayton HVAC Co 3 is listed as a local provider for ductless mini-split in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 3"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton HVAC Co 3"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for brand_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-054",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles commercial rooftop unit near Dayton, OH?",
+        "answer_text": "Synthetic Dayton HVAC Co 4 is listed as a local provider for commercial rooftop unit in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 4"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton HVAC Co 4"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for brand_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-055",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles thermostat upgrade near Dayton, OH?",
+        "answer_text": "Synthetic Dayton HVAC Co 5 is listed as a local provider for thermostat upgrade in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 5"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton HVAC Co 5"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for brand_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-056",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles tankless water heater near Dayton, OH?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 6 is listed as a local provider for tankless water heater in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 6"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton PLUMBING Co 6"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for brand_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-057",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles sump pump backup near Dayton, OH?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 7 is listed as a local provider for sump pump backup in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 7"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton PLUMBING Co 7"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for brand_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-058",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles slab leak detection near Dayton, OH?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 8 is listed as a local provider for slab leak detection in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 8"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton PLUMBING Co 8"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for brand_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-059",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles water softener install near Dayton, OH?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 9 is listed as a local provider for water softener install in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 9"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton PLUMBING Co 9"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for brand_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-060",
+      "category": "brand_mention",
+      "category_description": "Target business is explicitly named in the AI response",
+      "input": {
+        "prompt": "Who handles gas line repair near Dayton, OH?",
+        "answer_text": "Synthetic Dayton PLUMBING Co 10 is listed as a local provider for gas line repair in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 10"
+      },
+      "expected_result": {
+        "brand_mentioned": true,
+        "brand_name": "Synthetic Dayton PLUMBING Co 10"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for brand_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-061",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best 24/7 emergency heating companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley HVAC 1 is frequently recommended for 24/7 emergency heating in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 1"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 1"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for competitor_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-062",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best SEER2 heat pump companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley HVAC 2 is frequently recommended for SEER2 heat pump in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 2"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 2"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for competitor_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-063",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best seasonal tune-up companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley HVAC 3 is frequently recommended for seasonal tune-up in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 3"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 3"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for competitor_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-064",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best indoor air quality companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley HVAC 4 is frequently recommended for indoor air quality in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 4"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 4"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for competitor_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-065",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best furnace replacement companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley HVAC 5 is frequently recommended for furnace replacement in Dayton.",
+        "target_brand": "Synthetic Dayton HVAC Co 5"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley HVAC 5"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for competitor_mention (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-066",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best emergency drain clearing companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley PLUMBING 6 is frequently recommended for emergency drain clearing in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 6"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 6"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for competitor_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-067",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best trenchless sewer line companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley PLUMBING 7 is frequently recommended for trenchless sewer line in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 7"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 7"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for competitor_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-068",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best whole-house repiping companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley PLUMBING 8 is frequently recommended for whole-house repiping in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 8"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 8"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for competitor_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-069",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best camera sewer inspection companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley PLUMBING 9 is frequently recommended for camera sewer inspection in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 9"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 9"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for competitor_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-070",
+      "category": "competitor_mention",
+      "category_description": "One or more local competitors are named in the AI response",
+      "input": {
+        "prompt": "Best backflow testing companies in Dayton, OH",
+        "answer_text": "Synthetic Miami Valley PLUMBING 10 is frequently recommended for backflow testing in Dayton.",
+        "target_brand": "Synthetic Dayton PLUMBING Co 10"
+      },
+      "expected_result": {
+        "brand_mentioned": false,
+        "competitors_mentioned": [
+          "Synthetic Miami Valley PLUMBING 10"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for competitor_mention (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-071",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 1 offers furnace repair in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-hvac-1.invalid/services/furnace-repair",
+            "title": "Synthetic Dayton HVAC Co 1 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for citation_present (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-072",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 2 offers central AC installation in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-hvac-2.invalid/services/central-AC-installation",
+            "title": "Synthetic Dayton HVAC Co 2 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for citation_present (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-073",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 3 offers ductless mini-split in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-hvac-3.invalid/services/ductless-mini-split",
+            "title": "Synthetic Dayton HVAC Co 3 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for citation_present (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-074",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 4 offers commercial rooftop unit in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-hvac-4.invalid/services/commercial-rooftop-unit",
+            "title": "Synthetic Dayton HVAC Co 4 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for citation_present (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-075",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 5 offers thermostat upgrade in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-hvac-5.invalid/services/thermostat-upgrade",
+            "title": "Synthetic Dayton HVAC Co 5 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for citation_present (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-076",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 6 offers tankless water heater in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-plumbing-6.invalid/services/tankless-water-heater",
+            "title": "Synthetic Dayton PLUMBING Co 6 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for citation_present (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-077",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 7 offers sump pump backup in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-plumbing-7.invalid/services/sump-pump-backup",
+            "title": "Synthetic Dayton PLUMBING Co 7 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for citation_present (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-078",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 8 offers slab leak detection in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-plumbing-8.invalid/services/slab-leak-detection",
+            "title": "Synthetic Dayton PLUMBING Co 8 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for citation_present (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-079",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 9 offers water softener install in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-plumbing-9.invalid/services/water-softener-install",
+            "title": "Synthetic Dayton PLUMBING Co 9 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for citation_present (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-080",
+      "category": "citation_present",
+      "category_description": "AI response includes verifiable source URL citation",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 10 offers gas line repair in Dayton.",
+        "citations": [
+          {
+            "url": "https://example-plumbing-10.invalid/services/gas-line-repair",
+            "title": "Synthetic Dayton PLUMBING Co 10 Services"
+          }
+        ]
+      },
+      "expected_result": {
+        "has_citation": true,
+        "citation_count": 1
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for citation_present (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-081",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 1 has been serving Dayton for 25 years with furnace repair.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for missing_citation (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-082",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 2 has been serving Dayton for 25 years with central AC installation.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for missing_citation (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-083",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 3 has been serving Dayton for 25 years with ductless mini-split.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for missing_citation (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-084",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 4 has been serving Dayton for 25 years with commercial rooftop unit.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for missing_citation (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-085",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton HVAC Co 5 has been serving Dayton for 25 years with thermostat upgrade.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for missing_citation (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-086",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 6 has been serving Dayton for 25 years with tankless water heater.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for missing_citation (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-087",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 7 has been serving Dayton for 25 years with sump pump backup.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for missing_citation (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-088",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 8 has been serving Dayton for 25 years with slab leak detection.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for missing_citation (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-089",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 9 has been serving Dayton for 25 years with water softener install.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for missing_citation (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-090",
+      "category": "missing_citation",
+      "category_description": "AI response makes factual claims without any citation URL",
+      "input": {
+        "answer_text": "Synthetic Dayton PLUMBING Co 10 has been serving Dayton for 25 years with gas line repair.",
+        "citations": []
+      },
+      "expected_result": {
+        "has_citation": false,
+        "citation_count": 0
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for missing_citation (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-091",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-hvac-1.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton HVAC Co 1"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for website_evidence (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-092",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-hvac-2.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton HVAC Co 2"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for website_evidence (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-093",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-hvac-3.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton HVAC Co 3"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for website_evidence (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-094",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-hvac-4.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton HVAC Co 4"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for website_evidence (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-095",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-hvac-5.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton HVAC Co 5"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for website_evidence (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-096",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-plumbing-6.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton PLUMBING Co 6"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for website_evidence (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-097",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-plumbing-7.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton PLUMBING Co 7"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for website_evidence (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-098",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-plumbing-8.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton PLUMBING Co 8"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for website_evidence (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-099",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-plumbing-9.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton PLUMBING Co 9"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for website_evidence (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-100",
+      "category": "website_evidence",
+      "category_description": "Valid website HTML/JSON-LD/robots.txt evidence payload",
+      "input": {
+        "url": "https://example-plumbing-10.invalid",
+        "status_code": 200,
+        "robots_txt": "User-agent: *\nAllow: /\n",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Synthetic Dayton PLUMBING Co 10"
+          }
+        ]
+      },
+      "expected_result": {
+        "robots_present": true,
+        "json_ld_valid": true,
+        "schema_types": [
+          "LocalBusiness"
+        ]
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for website_evidence (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-101",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "https://example-hvac-1.invalid",
+        "status_code": 502,
+        "raw_json_ld": "{invalid json"
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "invalid_json_ld_or_http_error"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #1 for invalid_website_response (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-102",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "http://127.0.0.1/admin",
+        "status_code": null,
+        "raw_json_ld": null
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "ssrf_blocked"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #2 for invalid_website_response (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-103",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "https://example-hvac-3.invalid",
+        "status_code": 502,
+        "raw_json_ld": "{invalid json"
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "invalid_json_ld_or_http_error"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #3 for invalid_website_response (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-104",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "http://127.0.0.1/admin",
+        "status_code": null,
+        "raw_json_ld": null
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "ssrf_blocked"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #4 for invalid_website_response (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-105",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "https://example-hvac-5.invalid",
+        "status_code": 502,
+        "raw_json_ld": "{invalid json"
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "invalid_json_ld_or_http_error"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #5 for invalid_website_response (hvac)."
+    },
+    {
+      "fixture_id": "P0-FIX-106",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "http://127.0.0.1/admin",
+        "status_code": null,
+        "raw_json_ld": null
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "ssrf_blocked"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #6 for invalid_website_response (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-107",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "https://example-plumbing-7.invalid",
+        "status_code": 502,
+        "raw_json_ld": "{invalid json"
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "invalid_json_ld_or_http_error"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #7 for invalid_website_response (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-108",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "http://127.0.0.1/admin",
+        "status_code": null,
+        "raw_json_ld": null
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "ssrf_blocked"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #8 for invalid_website_response (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-109",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "https://example-plumbing-9.invalid",
+        "status_code": 502,
+        "raw_json_ld": "{invalid json"
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "invalid_json_ld_or_http_error"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #9 for invalid_website_response (plumbing)."
+    },
+    {
+      "fixture_id": "P0-FIX-110",
+      "category": "invalid_website_response",
+      "category_description": "Malformed JSON-LD, HTTP 5xx/4xx, or SSRF-blocked URL",
+      "input": {
+        "url": "http://127.0.0.1/admin",
+        "status_code": null,
+        "raw_json_ld": null
+      },
+      "expected_result": {
+        "valid": false,
+        "reason": "ssrf_blocked"
+      },
+      "provenance": "synthetic_test_fixture",
+      "review_status": "reviewed",
+      "reviewer_notes": "Phase 0 synthetic fixture #10 for invalid_website_response (plumbing)."
+    }
+  ]
+}

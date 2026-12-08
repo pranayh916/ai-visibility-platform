@@ -1,0 +1,44 @@
+"""FastAPI application entrypoint (Phase 0 Foundation)."""
+
+from __future__ import annotations
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from api.middleware.security import SecurityAndCorrelationMiddleware
+from api.routers import auth, businesses, health, integrations, jobs, tenants
+from core.config import get_settings
+from core.logging import configure_logging
+from core.telemetry import configure_telemetry
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    configure_logging(level=settings.log_level, service_name=settings.app_name)
+    configure_telemetry(settings)
+
+    app = FastAPI(
+        title="AI Visibility Platform API",
+        version=settings.app_version,
+        description="Phase 0 Foundation API — OIDC Auth, Tenants, RBAC, Businesses, Integrations, Jobs.",
+    )
+
+    app.add_middleware(SecurityAndCorrelationMiddleware)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "X-Tenant-ID", "Idempotency-Key", "X-Correlation-ID"],
+    )
+
+    app.include_router(health.router)
+    app.include_router(auth.router)
+    app.include_router(tenants.router)
+    app.include_router(businesses.router)
+    app.include_router(integrations.router)
+    app.include_router(jobs.router)
+    return app
+
+
+app = create_app()

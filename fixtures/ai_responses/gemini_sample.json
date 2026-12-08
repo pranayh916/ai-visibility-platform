@@ -1,0 +1,33 @@
+{
+  "fixture_id": "gemini-generate-hvac-01",
+  "provenance": "synthetic_test_fixture",
+  "provider": "gemini",
+  "response_payload": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "Reliable HVAC providers in Dayton, Ohio include Gem City Mechanical and Dayton Air Pros, both offering emergency heating repair."
+            }
+          ]
+        },
+        "groundingMetadata": {
+          "groundingChunks": [
+            {
+              "web": {
+                "uri": "https://example.org/ohio-hvac-directory",
+                "title": "Ohio Licensed HVAC Directory"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 110,
+      "candidatesTokenCount": 52,
+      "totalTokenCount": 162
+    }
+  }
+}

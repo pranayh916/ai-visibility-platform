@@ -1,0 +1,32 @@
+{
+  "fixture_id": "openai-responses-hvac-01",
+  "provenance": "synthetic_test_fixture",
+  "provider": "openai",
+  "response_payload": {
+    "id": "resp_fixture_001",
+    "model": "gpt-4o-mini",
+    "output": [
+      {
+        "type": "message",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "In Dayton, OH, homeowners often consider Buckeye Comfort HVAC and Miami Valley Heating & Cooling for 24/7 furnace repair.",
+            "annotations": [
+              {
+                "type": "url_citation",
+                "url": "https://example.com/dayton-hvac-guide",
+                "title": "Dayton HVAC Service Guide"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "input_tokens": 120,
+      "output_tokens": 64,
+      "total_tokens": 184
+    }
+  }
+}

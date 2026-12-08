@@ -1,0 +1,31 @@
+{
+  "trade_category": "hvac",
+  "display_name": "Residential & Light Commercial HVAC",
+  "version": "1.0.0",
+  "review_status": "reviewed",
+  "reviewed_by": "Phase 0 Domain Review Board",
+  "reviewed_at": "2026-12-08T00:00:00Z",
+  "review_notes": "20 realistic buyer questions covering informational, commercial, problem, service_selection, and local_buyer intents for HVAC contractors.",
+  "prompts": [
+    {"prompt_id": "hvac-v1-01", "trade_category": "hvac", "prompt_text": "Who are the most reliable HVAC repair companies in {city}, {state}?", "intent": "local_buyer", "tags": ["local", "repair", "reputation"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-02", "trade_category": "hvac", "prompt_text": "What does it typically cost to replace a central air conditioner in {city}, {state}?", "intent": "commercial", "tags": ["pricing", "ac_replacement", "local"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-03", "trade_category": "hvac", "prompt_text": "Why is my furnace blowing cold air and who can fix it today in {city}, {state}?", "intent": "problem", "tags": ["furnace", "emergency", "troubleshooting"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-04", "trade_category": "hvac", "prompt_text": "Which HVAC contractors in {city}, {state} offer 24/7 emergency heating repair?", "intent": "service_selection", "tags": ["emergency", "heating", "24_7"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-05", "trade_category": "hvac", "prompt_text": "How often should a homeowner schedule HVAC maintenance before winter in Ohio?", "intent": "informational", "tags": ["maintenance", "seasonal", "winter"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-06", "trade_category": "hvac", "prompt_text": "Should I repair or replace a 15-year-old gas furnace?", "intent": "informational", "tags": ["furnace", "replacement_decision"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-07", "trade_category": "hvac", "prompt_text": "Best heat pump installers near {city}, {state} with financing options", "intent": "commercial", "tags": ["heat_pump", "financing", "local"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-08", "trade_category": "hvac", "prompt_text": "My AC unit is freezing up and leaking water inside — what should I do?", "intent": "problem", "tags": ["ac_freeze", "water_leak", "problem"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-09", "trade_category": "hvac", "prompt_text": "How do I choose a licensed and insured HVAC contractor in {city}, {state}?", "intent": "service_selection", "tags": ["licensing", "insurance", "vetting"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-10", "trade_category": "hvac", "prompt_text": "Top-rated ductless mini-split installation companies in {city}, {state}", "intent": "local_buyer", "tags": ["mini_split", "installation", "local"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-11", "trade_category": "hvac", "prompt_text": "Are annual HVAC tune-up memberships worth the cost?", "intent": "commercial", "tags": ["membership", "tune_up", "roi"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-12", "trade_category": "hvac", "prompt_text": "Why does my upstairs stay 10 degrees warmer than downstairs when the AC runs?", "intent": "problem", "tags": ["airflow", "zoning", "ductwork"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-13", "trade_category": "hvac", "prompt_text": "What SEER2 rating is recommended for new air conditioners in southwest Ohio?", "intent": "informational", "tags": ["seer2", "efficiency", "standards"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-14", "trade_category": "hvac", "prompt_text": "Which local HVAC companies install Trane or Carrier systems in {city}, {state}?", "intent": "service_selection", "tags": ["brands", "installation", "local"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-15", "trade_category": "hvac", "prompt_text": "What federal tax credits or utility rebates apply to heat pump installations in Ohio?", "intent": "commercial", "tags": ["rebates", "tax_credits", "heat_pump"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-16", "trade_category": "hvac", "prompt_text": "Who handles commercial rooftop HVAC maintenance in {city}, {state}?", "intent": "local_buyer", "tags": ["commercial_hvac", "rooftop_unit", "local"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-17", "trade_category": "hvac", "prompt_text": "Why does my furnace smell like burning dust when it turns on?", "intent": "problem", "tags": ["furnace", "safety", "odor"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-18", "trade_category": "hvac", "prompt_text": "What questions should I ask before signing an HVAC replacement quote?", "intent": "service_selection", "tags": ["quote", "warranty", "checklist"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-19", "trade_category": "hvac", "prompt_text": "Best indoor air quality and whole-home humidifier installers in {city}, {state}", "intent": "local_buyer", "tags": ["iaq", "humidifier", "local"], "version": "1.0.0", "review_status": "reviewed"},
+    {"prompt_id": "hvac-v1-20", "trade_category": "hvac", "prompt_text": "How long does a full furnace and air conditioner installation usually take?", "intent": "informational", "tags": ["installation", "timeline", "planning"], "version": "1.0.0", "review_status": "reviewed"}
+  ]
+}

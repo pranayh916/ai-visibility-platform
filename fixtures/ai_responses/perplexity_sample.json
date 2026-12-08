@@ -1,0 +1,26 @@
+{
+  "fixture_id": "perplexity-sonar-hvac-01",
+  "provenance": "synthetic_test_fixture",
+  "provider": "perplexity",
+  "response_payload": {
+    "id": "pplx_fixture_001",
+    "model": "sonar",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "Top-rated HVAC companies serving Dayton, OH include Miami Valley Heating & Cooling and Kettering Climate Control."
+        }
+      }
+    ],
+    "citations": [
+      "https://example.net/dayton-heating-reviews",
+      "https://example.com/ohio-contractor-lookup"
+    ],
+    "usage": {
+      "prompt_tokens": 95,
+      "completion_tokens": 48,
+      "total_tokens": 143
+    }
+  }
+}

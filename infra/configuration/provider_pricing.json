@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "currency": "USD",
+  "minor_unit_scale": 1000000,
+  "notes": "Prices stored in integer micro-dollars (1 USD = 1,000,000 micro-USD) per 1M tokens or per search call. Update via config; never hardcode in business logic. All calculations using this table are marked as cost_basis='estimated' unless provider returns verified billing cost.",
+  "providers": {
+    "openai": {
+      "gpt-4o-mini": {
+        "input_per_1m_tokens_minor": 150000,
+        "output_per_1m_tokens_minor": 600000,
+        "web_search_per_call_minor": 25000
+      },
+      "gpt-4o": {
+        "input_per_1m_tokens_minor": 2500000,
+        "output_per_1m_tokens_minor": 10000000,
+        "web_search_per_call_minor": 25000
+      }
+    },
+    "gemini": {
+      "gemini-2.0-flash": {
+        "input_per_1m_tokens_minor": 100000,
+        "output_per_1m_tokens_minor": 400000,
+        "web_search_per_call_minor": 35000
+      },
+      "gemini-2.5-pro": {
+        "input_per_1m_tokens_minor": 1250000,
+        "output_per_1m_tokens_minor": 10000000,
+        "web_search_per_call_minor": 35000
+      }
+    },
+    "perplexity": {
+      "sonar": {
+        "input_per_1m_tokens_minor": 1000000,
+        "output_per_1m_tokens_minor": 1000000,
+        "web_search_per_call_minor": 5000
+      },
+      "sonar-pro": {
+        "input_per_1m_tokens_minor": 3000000,
+        "output_per_1m_tokens_minor": 15000000,
+        "web_search_per_call_minor": 5000
+      }
+    }
+  }
+}
