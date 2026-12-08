@@ -72,35 +72,38 @@ def test_postgresql_rls_enforced_for_app_role() -> None:
         biz_b = create_business(
             session, tenant_id=t_b.id, actor_user_id=u.id, name="PG Biz B", trade_category="plumbing"
         )
+        t_a_id = t_a.id
+        biz_a_id = biz_a.id
+        biz_b_id = biz_b.id
         session.commit()
 
         # 1. Missing tenant context must hide all rows and block inserts
         clear_tenant_rls_context(session)
         assert session.query(Business).count() == 0
         with pytest.raises((DBAPIError, IntegrityError)):
-            session.add(Business(tenant_id=t_a.id, name="No Context", trade_category="hvac"))
+            session.add(Business(tenant_id=t_a_id, name="No Context", trade_category="hvac"))
             session.flush()
         session.rollback()
 
         # 2. Tenant A context cannot read, update, or delete Tenant B's business
-        set_tenant_rls_context(session, t_a.id)
+        set_tenant_rls_context(session, t_a_id)
         visible_ids = {b.id for b in session.query(Business).all()}
-        assert biz_a.id in visible_ids
-        assert biz_b.id not in visible_ids
+        assert biz_a_id in visible_ids
+        assert biz_b_id not in visible_ids
 
         updated_rows = (
-            session.query(Business).filter(Business.id == biz_b.id).update({"name": "Hacked"})
+            session.query(Business).filter(Business.id == biz_b_id).update({"name": "Hacked"})
         )
         assert updated_rows == 0
-        deleted_rows = session.query(Business).filter(Business.id == biz_b.id).delete()
+        deleted_rows = session.query(Business).filter(Business.id == biz_b_id).delete()
         assert deleted_rows == 0
 
         # 3. Tenant A cannot insert child record referencing Tenant B's business
         with pytest.raises((DBAPIError, IntegrityError)):
             session.add(
                 BusinessLocation(
-                    tenant_id=t_a.id,
-                    business_id=biz_b.id,
+                    tenant_id=t_a_id,
+                    business_id=biz_b_id,
                     address_line1="123 Main",
                     city="Dayton",
                     state="OH",
