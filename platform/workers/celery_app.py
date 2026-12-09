@@ -18,6 +18,7 @@ def create_celery_app() -> Celery:
             "workers.tasks.gsc_tasks",
             "workers.tasks.probe_tasks",
             "workers.tasks.fact_tasks",
+            "workers.tasks.truth_sync_tasks",
         ],
     )
     app.conf.update(
