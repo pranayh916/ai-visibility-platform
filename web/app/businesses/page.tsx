@@ -215,6 +215,12 @@ export default function BusinessesPage() {
                       >
                         Audit Studio
                       </Link>
+                      <Link
+                        href={`/businesses/${biz.id}/facts`}
+                        className="text-xs font-medium text-emerald-700 hover:underline"
+                      >
+                        Fact Vault
+                      </Link>
                       {editingId === biz.id ? (
                         <button
                           type="button"

@@ -21,6 +21,9 @@ ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset(
         "application/pdf",
         "text/csv",
         "application/octet-stream",
+        "image/png",
+        "image/jpeg",
+        "image/webp",
     }
 )
 

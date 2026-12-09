@@ -15,6 +15,8 @@ from api.routers import (
     tenants,
     v1_audits,
     v1_claims_calibration,
+    v1_facts_vault,
+    v1_facts_workflow,
     v1_integrations,
     v1_scorecards_sharing_costs,
     v1_technical_soa,
@@ -55,6 +57,8 @@ def create_app() -> FastAPI:
     app.include_router(v1_claims_calibration.router)
     app.include_router(v1_technical_soa.router)
     app.include_router(v1_scorecards_sharing_costs.router)
+    app.include_router(v1_facts_vault.router)
+    app.include_router(v1_facts_workflow.router)
     return app
 
 

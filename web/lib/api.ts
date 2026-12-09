@@ -25,6 +25,15 @@ import type {
   ShareOfAnswersReport,
   TechnicalAudit,
   TechnicalFinding,
+  BusinessFindingItem,
+  EvidenceRecordItem,
+  FactCategory,
+  FactChangeItem,
+  FactDetailResponse,
+  FactHistoryResponse,
+  FactItem,
+  FactVersionItem,
+  VerificationReviewItem,
 } from "@/types/api";
 
 const API_BASE =
@@ -425,4 +434,191 @@ export const apiClient = {
     const qs = params.toString() ? `?${params.toString()}` : "";
     return request<CostSummary>(`/v1/costs${qs}`, { tenantId });
   },
+
+  // --- Phase 2: Business Fact Vault, Evidence, Verification, Findings & Verified Fixes ---
+  listBusinessFacts: (
+    tenantId: string,
+    businessId: string,
+    filters?: { category?: string; verificationStatus?: string; search?: string }
+  ) => {
+    const params = new URLSearchParams();
+    if (filters?.category) params.set("category", filters.category);
+    if (filters?.verificationStatus) params.set("verification_status", filters.verificationStatus);
+    if (filters?.search) params.set("search", filters.search);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return request<FactItem[]>(`/v1/businesses/${businessId}/facts${qs}`, { tenantId });
+  },
+  createBusinessFact: (
+    tenantId: string,
+    businessId: string,
+    payload: {
+      category: FactCategory;
+      fact_key: string;
+      fact_value: string;
+      source_notes?: string | null;
+      evidence_ids?: string[];
+    }
+  ) =>
+    request<FactItem>(`/v1/businesses/${businessId}/facts`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  getFactDetail: (tenantId: string, factId: string) =>
+    request<FactDetailResponse>(`/v1/facts/${factId}`, { tenantId }),
+  updateFact: (
+    tenantId: string,
+    factId: string,
+    payload: { change_reason: string; fact_value?: string; category?: FactCategory; evidence_ids?: string[] }
+  ) =>
+    request<FactItem>(`/v1/facts/${factId}`, {
+      method: "PATCH",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  getFactVersions: (tenantId: string, factId: string) =>
+    request<FactVersionItem[]>(`/v1/facts/${factId}/versions`, { tenantId }),
+  getFactHistory: (tenantId: string, factId: string) =>
+    request<FactHistoryResponse>(`/v1/facts/${factId}/history`, { tenantId }),
+  compareBusinessFacts: (tenantId: string, businessId: string) =>
+    request<{ findings_created: number; finding_ids: string[] }>(
+      `/v1/businesses/${businessId}/facts/compare`,
+      { method: "POST", tenantId }
+    ),
+
+  listBusinessEvidence: (
+    tenantId: string,
+    businessId: string,
+    filters?: { verificationStatus?: string; search?: string }
+  ) => {
+    const params = new URLSearchParams();
+    if (filters?.verificationStatus) params.set("verification_status", filters.verificationStatus);
+    if (filters?.search) params.set("search", filters.search);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return request<EvidenceRecordItem[]>(`/v1/businesses/${businessId}/evidence${qs}`, { tenantId });
+  },
+  createBusinessEvidence: (
+    tenantId: string,
+    businessId: string,
+    payload: {
+      evidence_type: string;
+      source_name: string;
+      source_url?: string | null;
+      notes?: string | null;
+    }
+  ) =>
+    request<EvidenceRecordItem>(`/v1/businesses/${businessId}/evidence`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  uploadBusinessEvidence: (
+    tenantId: string,
+    businessId: string,
+    payload: {
+      filename: string;
+      content_type: string;
+      content_base64: string;
+      evidence_type?: string;
+      source_name?: string;
+      notes?: string;
+    }
+  ) =>
+    request<EvidenceRecordItem>(`/v1/businesses/${businessId}/evidence/upload`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  reviewEvidence: (
+    tenantId: string,
+    evidenceId: string,
+    decision: "verified" | "rejected" | "expired",
+    notes: string
+  ) =>
+    request<EvidenceRecordItem>(`/v1/evidence/${evidenceId}/review`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ decision, notes }),
+    }),
+
+  submitFactVerification: (tenantId: string, factId: string) =>
+    request<VerificationReviewItem>(`/v1/facts/${factId}/submit-verification`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({}),
+    }),
+  listVerifications: (tenantId: string, status?: string) => {
+    const qs = status ? `?status=${encodeURIComponent(status)}` : "";
+    return request<VerificationReviewItem[]>(`/v1/verifications${qs}`, { tenantId });
+  },
+  approveVerification: (tenantId: string, verificationId: string, reason: string) =>
+    request<VerificationReviewItem>(`/v1/verifications/${verificationId}/approve`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ reason }),
+    }),
+  rejectVerification: (tenantId: string, verificationId: string, reason: string) =>
+    request<VerificationReviewItem>(`/v1/verifications/${verificationId}/reject`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ reason }),
+    }),
+  requestVerificationChanges: (tenantId: string, verificationId: string, reason: string) =>
+    request<VerificationReviewItem>(`/v1/verifications/${verificationId}/request-changes`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ reason }),
+    }),
+
+  listBusinessFindings: (tenantId: string, businessId: string, filters?: { status?: string; severity?: string }) => {
+    const params = new URLSearchParams();
+    if (filters?.status) params.set("status", filters.status);
+    if (filters?.severity) params.set("severity", filters.severity);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return request<BusinessFindingItem[]>(`/v1/businesses/${businessId}/findings${qs}`, { tenantId });
+  },
+  resolveBusinessFinding: (tenantId: string, findingId: string, resolutionNotes: string) =>
+    request<BusinessFindingItem>(`/v1/findings/${findingId}/resolve`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ resolution_notes: resolutionNotes }),
+    }),
+  dismissBusinessFinding: (tenantId: string, findingId: string, resolutionNotes: string) =>
+    request<BusinessFindingItem>(`/v1/findings/${findingId}/dismiss`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ resolution_notes: resolutionNotes }),
+    }),
+
+  listBusinessChanges: (tenantId: string, businessId: string, status?: string) => {
+    const qs = status ? `?status=${encodeURIComponent(status)}` : "";
+    return request<FactChangeItem[]>(`/v1/businesses/${businessId}/changes${qs}`, { tenantId });
+  },
+  proposeFactChange: (
+    tenantId: string,
+    businessId: string,
+    payload: { fact_id: string; proposed_value: string; reason: string; related_finding_id?: string | null }
+  ) =>
+    request<FactChangeItem>(`/v1/businesses/${businessId}/changes`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  approveFactChange: (tenantId: string, changeId: string, reason: string) =>
+    request<FactChangeItem>(`/v1/changes/${changeId}/approve`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ reason }),
+    }),
+  rejectFactChange: (tenantId: string, changeId: string, reason: string) =>
+    request<FactChangeItem>(`/v1/changes/${changeId}/reject`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ reason }),
+    }),
+  applyFactChange: (tenantId: string, changeId: string) =>
+    request<FactChangeItem>(`/v1/changes/${changeId}/apply`, {
+      method: "POST",
+      tenantId,
+    }),
 };

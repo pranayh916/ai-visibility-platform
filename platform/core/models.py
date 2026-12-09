@@ -17,7 +17,17 @@ from core.audits.models import (
 )
 from core.entities.models import Business, BusinessLocation, BusinessWebsite
 from core.evidence.models import EvidenceObject, EvidenceRecord
-from core.facts.models import Fact, FactSource
+from core.facts.models import (
+    BusinessFinding,
+    ChangeEvidence,
+    ClaimFactLink,
+    Fact,
+    FactChange,
+    FactSource,
+    FactVersion,
+    FindingEvidence,
+    VerificationReview,
+)
 from core.identity.models import (
     AuditEvent,
     IdempotencyKey,
@@ -71,6 +81,13 @@ TENANT_SCOPED_TABLES: tuple[str, ...] = (
     "share_of_answers_reports",
     "scorecards",
     "share_links",
+    "fact_versions",
+    "verification_reviews",
+    "claim_fact_links",
+    "business_findings",
+    "finding_evidence",
+    "fact_changes",
+    "change_evidence",
 )
 
 __all__ = [
@@ -80,16 +97,22 @@ __all__ = [
     "AuditEvent",
     "AuditRun",
     "Business",
+    "BusinessFinding",
     "BusinessLocation",
     "BusinessWebsite",
     "CalibrationDataset",
     "CalibrationPair",
+    "ChangeEvidence",
+    "ClaimFactLink",
     "CostRecord",
     "EvidenceObject",
     "EvidenceRecord",
     "ExtractedClaim",
     "Fact",
+    "FactChange",
     "FactSource",
+    "FactVersion",
+    "FindingEvidence",
     "GscSearchMetric",
     "IdempotencyKey",
     "IntegrationConnection",
@@ -112,4 +135,5 @@ __all__ = [
     "TechnicalFinding",
     "Tenant",
     "User",
+    "VerificationReview",
 ]
