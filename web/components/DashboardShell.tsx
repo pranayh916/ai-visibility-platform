@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { href: "/share-of-answers", label: "Share of Answers" },
   { href: "/scorecards", label: "Scorecards" },
   { href: "/verification", label: "Verification Center" },
+  { href: "/reconciliation", label: "Reconciliation Center" },
   { href: "/costs", label: "Cost Meter" },
   { href: "/settings", label: "Settings" },
 ];

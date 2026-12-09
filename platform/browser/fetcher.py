@@ -43,6 +43,9 @@ class FetchEvidence:
     body: bytes
     redirect_chain: list[str] = field(default_factory=list)
     resolved_ips: list[str] = field(default_factory=list)
+    etag: str | None = None
+    last_modified: str | None = None
+    not_modified: bool = False
 
 
 class SecureWebsiteFetcher:
@@ -73,7 +76,14 @@ class SecureWebsiteFetcher:
             "Accept": "text/html,application/xhtml+xml,text/plain,application/json;q=0.9,*/*;q=0.1",
         }
 
-    def fetch(self, url: str, *, respect_robots: bool = False) -> FetchEvidence:
+    def fetch(
+        self,
+        url: str,
+        *,
+        respect_robots: bool = False,
+        if_none_match: str | None = None,
+        if_modified_since: str | None = None,
+    ) -> FetchEvidence:
         current_url, resolved_ips = validate_url_and_resolve(url, dns_resolver=self.dns_resolver)
         redirect_chain: list[str] = []
 
@@ -88,11 +98,17 @@ class SecureWebsiteFetcher:
             pool=self.connect_timeout_seconds,
         )
 
+        req_headers = self._safe_headers()
+        if if_none_match:
+            req_headers["If-None-Match"] = if_none_match
+        if if_modified_since:
+            req_headers["If-Modified-Since"] = if_modified_since
+
         with httpx.Client(
             timeout=timeout,
             follow_redirects=False,
             transport=self.transport,
-            headers=self._safe_headers(),
+            headers=req_headers,
         ) as client:
             for _hop in range(self.max_redirects + 1):
                 with client.stream("GET", current_url) as resp:
@@ -102,11 +118,27 @@ class SecureWebsiteFetcher:
                             raise FetcherPolicyError("Redirect response missing Location header.")
                         next_url = urljoin(current_url, location)
                         redirect_chain.append(current_url)
-                        # Revalidate EVERY redirect hop against SSRF policy
                         current_url, resolved_ips = validate_url_and_resolve(
                             next_url, dns_resolver=self.dns_resolver
                         )
                         continue
+
+                    if resp.status_code == 304:
+                        return FetchEvidence(
+                            requested_url=url,
+                            final_url=current_url,
+                            status_code=304,
+                            content_type="text/plain",
+                            fetched_at=datetime.now(UTC),
+                            content_sha256="",
+                            byte_size=0,
+                            body=b"",
+                            redirect_chain=redirect_chain,
+                            resolved_ips=resolved_ips,
+                            etag=resp.headers.get("etag") or if_none_match,
+                            last_modified=resp.headers.get("last-modified") or if_modified_since,
+                            not_modified=True,
+                        )
 
                     raw_ct = resp.headers.get("content-type", "text/plain")
                     normalized_ct = raw_ct.split(";")[0].strip().lower()
@@ -137,6 +169,9 @@ class SecureWebsiteFetcher:
                         body=body,
                         redirect_chain=redirect_chain,
                         resolved_ips=resolved_ips,
+                        etag=resp.headers.get("etag"),
+                        last_modified=resp.headers.get("last-modified"),
+                        not_modified=False,
                     )
 
         raise FetcherPolicyError(f"Exceeded maximum redirects ({self.max_redirects}).")

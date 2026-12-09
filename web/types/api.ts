@@ -626,3 +626,117 @@ export interface FactChangeItem {
   reviewed_at: string | null;
   applied_at: string | null;
 }
+
+
+// --- Phase 3: Truth Sync & Drift Detection ---
+
+export interface TruthSourceItem {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  source_type: string;
+  source_name: string;
+  source_url: string | null;
+  source_ownership: string;
+  trust_classification: string;
+  authority_scopes: string[];
+  monitoring_frequency_hours: number;
+  is_enabled: boolean;
+  status: string;
+  http_etag: string | null;
+  http_last_modified: string | null;
+  last_content_hash: string | null;
+  last_checked_at: string | null;
+  last_successful_check_at: string | null;
+  last_error: string | null;
+  created_at: string;
+}
+
+export interface MonitoringScheduleItem {
+  id: string;
+  business_id: string;
+  is_active: boolean;
+  default_frequency_hours: number;
+  stale_review_days: number;
+  min_confidence_for_drift: number;
+  critical_threshold: number;
+  high_threshold: number;
+  medium_threshold: number;
+  notify_on_critical: boolean;
+  notify_on_high: boolean;
+  notify_on_source_failure: boolean;
+  next_run_at: string | null;
+}
+
+export interface CheckRunItem {
+  id: string;
+  business_id: string;
+  truth_source_id: string;
+  snapshot_id: string | null;
+  status: string;
+  http_status_code: number | null;
+  observations_created: number;
+  drifts_detected: number;
+  error_message: string | null;
+  started_at: string;
+  completed_at: string | null;
+}
+
+export interface FactObservationItem {
+  id: string;
+  business_id: string;
+  related_fact_id: string | null;
+  truth_source_id: string | null;
+  snapshot_id: string | null;
+  fact_category: string;
+  fact_key: string;
+  observed_value: string | null;
+  observation_type: string;
+  extraction_method: string;
+  ai_provider: string | null;
+  ai_model: string | null;
+  confidence_score: number;
+  review_status: string;
+  observed_at: string;
+}
+
+export interface DriftRecordItem {
+  id: string;
+  business_id: string;
+  fact_id: string | null;
+  observation_id: string | null;
+  fact_key: string;
+  previous_value: string | null;
+  newly_observed_value: string | null;
+  source_references: Array<Record<string, unknown>>;
+  drift_category: string;
+  severity: "informational" | "low" | "medium" | "high" | "critical" | string;
+  confidence: number;
+  status: string;
+  recommended_action: string | null;
+  ai_explanation: string | null;
+  first_detected_at: string;
+  last_detected_at: string;
+}
+
+export interface ReconciliationItem {
+  id: string;
+  business_id: string;
+  drift_id: string;
+  fact_change_id: string | null;
+  decision: string;
+  reviewer_user_id: string | null;
+  notes: string;
+  created_at: string;
+}
+
+export interface DriftDetailResponse {
+  drift: DriftRecordItem;
+  score: {
+    total_score: number;
+    computed_severity: string;
+    factors: Record<string, unknown>;
+    formula_version: string;
+  } | null;
+  reconciliations: ReconciliationItem[];
+}

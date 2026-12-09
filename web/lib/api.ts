@@ -34,6 +34,13 @@ import type {
   FactItem,
   FactVersionItem,
   VerificationReviewItem,
+  CheckRunItem,
+  DriftDetailResponse,
+  DriftRecordItem,
+  FactObservationItem,
+  MonitoringScheduleItem,
+  ReconciliationItem,
+  TruthSourceItem,
 } from "@/types/api";
 
 const API_BASE =
@@ -621,4 +628,97 @@ export const apiClient = {
       method: "POST",
       tenantId,
     }),
+
+  // --- Phase 3: Truth Sync & Drift Detection ---
+  listTruthSources: (tenantId: string, businessId: string) =>
+    request<TruthSourceItem[]>(`/v1/businesses/${businessId}/truth-sources`, { tenantId }),
+  createTruthSource: (
+    tenantId: string,
+    businessId: string,
+    payload: {
+      source_type: string;
+      source_name: string;
+      source_url?: string | null;
+      trust_classification?: string;
+      monitoring_frequency_hours?: number;
+    }
+  ) =>
+    request<TruthSourceItem>(`/v1/businesses/${businessId}/truth-sources`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  updateTruthSource: (
+    tenantId: string,
+    sourceId: string,
+    payload: { is_enabled?: boolean; monitoring_frequency_hours?: number; trust_classification?: string }
+  ) =>
+    request<TruthSourceItem>(`/v1/truth-sources/${sourceId}`, {
+      method: "PATCH",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  checkTruthSourceNow: (tenantId: string, sourceId: string) =>
+    request<CheckRunItem>(`/v1/truth-sources/${sourceId}/check`, { method: "POST", tenantId }),
+
+  getMonitoringSchedule: (tenantId: string, businessId: string) =>
+    request<MonitoringScheduleItem>(`/v1/businesses/${businessId}/monitoring`, { tenantId }),
+  startMonitoring: (
+    tenantId: string,
+    businessId: string,
+    settings?: Partial<MonitoringScheduleItem>
+  ) =>
+    request<MonitoringScheduleItem>(`/v1/businesses/${businessId}/monitoring/start`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(settings || {}),
+    }),
+  pauseMonitoring: (tenantId: string, businessId: string) =>
+    request<MonitoringScheduleItem>(`/v1/businesses/${businessId}/monitoring/pause`, {
+      method: "POST",
+      tenantId,
+    }),
+  listMonitoringRuns: (tenantId: string, businessId?: string) => {
+    const qs = businessId ? `?business_id=${encodeURIComponent(businessId)}` : "";
+    return request<CheckRunItem[]>(`/v1/monitoring/runs${qs}`, { tenantId });
+  },
+  listFactObservations: (tenantId: string, businessId: string) =>
+    request<FactObservationItem[]>(`/v1/businesses/${businessId}/observations`, { tenantId }),
+
+  listDrifts: (
+    tenantId: string,
+    businessId: string,
+    filters?: { severity?: string; driftCategory?: string; status?: string }
+  ) => {
+    const params = new URLSearchParams();
+    if (filters?.severity) params.set("severity", filters.severity);
+    if (filters?.driftCategory) params.set("drift_category", filters.driftCategory);
+    if (filters?.status) params.set("status", filters.status);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return request<DriftRecordItem[]>(`/v1/businesses/${businessId}/drifts${qs}`, { tenantId });
+  },
+  getDriftDetail: (tenantId: string, driftId: string) =>
+    request<DriftDetailResponse>(`/v1/drifts/${driftId}`, { tenantId }),
+  confirmDrift: (tenantId: string, driftId: string, notes: string) =>
+    request<ReconciliationItem>(`/v1/drifts/${driftId}/confirm`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ notes }),
+    }),
+  dismissDrift: (tenantId: string, driftId: string, notes: string, falsePositive = false) =>
+    request<ReconciliationItem>(`/v1/drifts/${driftId}/dismiss`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ notes, false_positive: falsePositive }),
+    }),
+  proposeFixFromDrift: (tenantId: string, driftId: string, reason: string, proposedValue?: string) =>
+    request<ReconciliationItem>(`/v1/drifts/${driftId}/propose-fix`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ reason, proposed_value: proposedValue || null }),
+    }),
+  listTenantReconciliations: (tenantId: string, decision?: string) => {
+    const qs = decision ? `?decision=${encodeURIComponent(decision)}` : "";
+    return request<ReconciliationItem[]>(`/v1/reconciliation${qs}`, { tenantId });
+  },
 };

@@ -5187,6 +5187,1281 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /v1/businesses/{business_id}/truth-sources:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: List Truth Sources Endpoint
+      operationId: list_truth_sources_endpoint_v1_businesses__business_id__truth_sources_get
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TruthSourceResponse'
+                title: Response List Truth Sources Endpoint V1 Businesses  Business
+                  Id  Truth Sources Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Create Truth Source Endpoint
+      operationId: create_truth_source_endpoint_v1_businesses__business_id__truth_sources_post
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TruthSourceCreateRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TruthSourceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/truth-sources/{source_id}:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Get Truth Source Endpoint
+      operationId: get_truth_source_endpoint_v1_truth_sources__source_id__get
+      parameters:
+      - name: source_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Source Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TruthSourceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Update Truth Source Endpoint
+      operationId: update_truth_source_endpoint_v1_truth_sources__source_id__patch
+      parameters:
+      - name: source_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Source Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TruthSourceUpdateRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TruthSourceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/truth-sources/{source_id}/check:
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Check Truth Source Endpoint
+      operationId: check_truth_source_endpoint_v1_truth_sources__source_id__check_post
+      parameters:
+      - name: source_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Source Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckRunResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/businesses/{business_id}/monitoring:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Get Monitoring Endpoint
+      operationId: get_monitoring_endpoint_v1_businesses__business_id__monitoring_get
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitoringScheduleResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/businesses/{business_id}/monitoring/start:
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Start Monitoring Endpoint
+      operationId: start_monitoring_endpoint_v1_businesses__business_id__monitoring_start_post
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      requestBody:
+        content:
+          application/json:
+            schema:
+              anyOf:
+              - $ref: '#/components/schemas/MonitoringSettingsRequest'
+              - type: 'null'
+              title: Body
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitoringScheduleResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/businesses/{business_id}/monitoring/pause:
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Pause Monitoring Endpoint
+      operationId: pause_monitoring_endpoint_v1_businesses__business_id__monitoring_pause_post
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitoringScheduleResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/businesses/{business_id}/monitoring/run-orchestrator:
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Run Orchestrator Endpoint
+      operationId: run_orchestrator_endpoint_v1_businesses__business_id__monitoring_run_orchestrator_post
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TruthSyncOrchestrationReport'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/monitoring/runs:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: List Monitoring Runs Endpoint
+      operationId: list_monitoring_runs_endpoint_v1_monitoring_runs_get
+      parameters:
+      - name: business_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Business Id
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CheckRunResponse'
+                title: Response List Monitoring Runs Endpoint V1 Monitoring Runs Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/businesses/{business_id}/observations:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: List Observations Endpoint
+      operationId: list_observations_endpoint_v1_businesses__business_id__observations_get
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: observation_type
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Observation Type
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FactObservationResponse'
+                title: Response List Observations Endpoint V1 Businesses  Business
+                  Id  Observations Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/observations/{observation_id}:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Get Observation Endpoint
+      operationId: get_observation_endpoint_v1_observations__observation_id__get
+      parameters:
+      - name: observation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Observation Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactObservationResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/businesses/{business_id}/drifts:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: List Drifts Endpoint
+      operationId: list_drifts_endpoint_v1_businesses__business_id__drifts_get
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: severity
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Severity
+      - name: drift_category
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Drift Category
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DriftRecordResponse'
+                title: Response List Drifts Endpoint V1 Businesses  Business Id  Drifts
+                  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/drifts/{drift_id}:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Get Drift Detail Endpoint
+      operationId: get_drift_detail_endpoint_v1_drifts__drift_id__get
+      parameters:
+      - name: drift_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Drift Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Get Drift Detail Endpoint V1 Drifts  Drift Id  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/drifts/{drift_id}/review:
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Review Drift Endpoint
+      operationId: review_drift_endpoint_v1_drifts__drift_id__review_post
+      parameters:
+      - name: drift_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Drift Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DriftReviewRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/drifts/{drift_id}/confirm:
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Confirm Drift Endpoint
+      operationId: confirm_drift_endpoint_v1_drifts__drift_id__confirm_post
+      parameters:
+      - name: drift_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Drift Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DriftReviewRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/drifts/{drift_id}/dismiss:
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Dismiss Drift Endpoint
+      operationId: dismiss_drift_endpoint_v1_drifts__drift_id__dismiss_post
+      parameters:
+      - name: drift_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Drift Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DriftReviewRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/drifts/{drift_id}/propose-fix:
+    post:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Propose Fix From Drift Endpoint
+      operationId: propose_fix_from_drift_endpoint_v1_drifts__drift_id__propose_fix_post
+      parameters:
+      - name: drift_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Drift Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposeFixFromDriftRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/businesses/{business_id}/reconciliation:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: List Business Reconciliation Endpoint
+      operationId: list_business_reconciliation_endpoint_v1_businesses__business_id__reconciliation_get
+      parameters:
+      - name: business_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Business Id
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReconciliationResponse'
+                title: Response List Business Reconciliation Endpoint V1 Businesses  Business
+                  Id  Reconciliation Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/reconciliation:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: List Tenant Reconciliation Endpoint
+      operationId: list_tenant_reconciliation_endpoint_v1_reconciliation_get
+      parameters:
+      - name: decision
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Decision
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReconciliationResponse'
+                title: Response List Tenant Reconciliation Endpoint V1 Reconciliation
+                  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/reconciliation/{reconciliation_id}:
+    get:
+      tags:
+      - phase3-truth-sync-drift
+      summary: Get Reconciliation Endpoint
+      operationId: get_reconciliation_endpoint_v1_reconciliation__reconciliation_id__get
+      parameters:
+      - name: reconciliation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Reconciliation Id
+      - name: X-Tenant-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Tenant-Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      - name: avp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
 components:
   schemas:
     AdjudicateClaimRequest:
@@ -5228,6 +6503,24 @@ components:
       - target_brand_mentioned
       - brand_role
       title: AdjudicateClaimRequest
+    AiAnswerTruthReport:
+      properties:
+        agent:
+          type: string
+          title: Agent
+          default: AiAnswerTruthAgent
+        ai_drifts_detected:
+          type: integer
+          title: Ai Drifts Detected
+        drift_ids:
+          items:
+            type: string
+          type: array
+          title: Drift Ids
+      type: object
+      required:
+      - ai_drifts_detected
+      title: AiAnswerTruthReport
     AiClickImportResponse:
       properties:
         id:
@@ -6109,6 +7402,69 @@ components:
       - reviewed_at
       - applied_at
       title: ChangeResponse
+    CheckRunResponse:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        business_id:
+          type: string
+          format: uuid
+          title: Business Id
+        truth_source_id:
+          type: string
+          format: uuid
+          title: Truth Source Id
+        snapshot_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Snapshot Id
+        status:
+          type: string
+          title: Status
+        http_status_code:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Http Status Code
+        observations_created:
+          type: integer
+          title: Observations Created
+        drifts_detected:
+          type: integer
+          title: Drifts Detected
+        error_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Message
+        started_at:
+          type: string
+          format: date-time
+          title: Started At
+        completed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Completed At
+      type: object
+      required:
+      - id
+      - business_id
+      - truth_source_id
+      - snapshot_id
+      - status
+      - http_status_code
+      - observations_created
+      - drifts_detected
+      - error_message
+      - started_at
+      - completed_at
+      title: CheckRunResponse
     ClaimLinkRequest:
       properties:
         fact_id:
@@ -6429,6 +7785,150 @@ components:
       required:
       - scorecard_id
       title: CreateShareLinkRequest
+    DriftDetectionReport:
+      properties:
+        agent:
+          type: string
+          title: Agent
+          default: DriftDetectionAgent
+        source_drifts_detected:
+          type: integer
+          title: Source Drifts Detected
+        stale_or_unsupported_drifts:
+          type: integer
+          title: Stale Or Unsupported Drifts
+      type: object
+      required:
+      - source_drifts_detected
+      - stale_or_unsupported_drifts
+      title: DriftDetectionReport
+    DriftRecordResponse:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        business_id:
+          type: string
+          format: uuid
+          title: Business Id
+        fact_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Fact Id
+        observation_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Observation Id
+        fact_key:
+          type: string
+          title: Fact Key
+        previous_value:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Previous Value
+        newly_observed_value:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Newly Observed Value
+        source_references:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Source References
+        drift_category:
+          type: string
+          title: Drift Category
+        severity:
+          type: string
+          title: Severity
+        confidence:
+          type: number
+          title: Confidence
+        status:
+          type: string
+          title: Status
+        recommended_action:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Recommended Action
+        ai_explanation:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Ai Explanation
+        first_detected_at:
+          type: string
+          format: date-time
+          title: First Detected At
+        last_detected_at:
+          type: string
+          format: date-time
+          title: Last Detected At
+      type: object
+      required:
+      - id
+      - business_id
+      - fact_id
+      - observation_id
+      - fact_key
+      - previous_value
+      - newly_observed_value
+      - source_references
+      - drift_category
+      - severity
+      - confidence
+      - status
+      - recommended_action
+      - ai_explanation
+      - first_detected_at
+      - last_detected_at
+      title: DriftRecordResponse
+    DriftReviewRequest:
+      properties:
+        notes:
+          type: string
+          maxLength: 2000
+          minLength: 3
+          title: Notes
+        false_positive:
+          type: boolean
+          title: False Positive
+          default: false
+      type: object
+      required:
+      - notes
+      title: DriftReviewRequest
+    EvidenceAnalysisReport:
+      properties:
+        agent:
+          type: string
+          title: Agent
+          default: EvidenceAnalysisAgent
+        drifts_analyzed:
+          type: integer
+          title: Drifts Analyzed
+        drifts_missing_evidence:
+          type: integer
+          title: Drifts Missing Evidence
+        authority_notes:
+          items:
+            type: string
+          type: array
+          title: Authority Notes
+      type: object
+      required:
+      - drifts_analyzed
+      - drifts_missing_evidence
+      title: EvidenceAnalysisReport
     EvidenceCreateRequest:
       properties:
         evidence_type:
@@ -6879,6 +8379,19 @@ components:
       - fact
       - evidence
       title: FactDetailResponse
+    FactExtractionReport:
+      properties:
+        agent:
+          type: string
+          title: Agent
+          default: FactExtractionAgent
+        observations_created:
+          type: integer
+          title: Observations Created
+      type: object
+      required:
+      - observations_created
+      title: FactExtractionReport
     FactExtractionResult:
       properties:
         provider:
@@ -6927,6 +8440,89 @@ components:
       - model
       - extracted_at
       title: FactExtractionResult
+    FactObservationResponse:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        business_id:
+          type: string
+          format: uuid
+          title: Business Id
+        related_fact_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Related Fact Id
+        truth_source_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Truth Source Id
+        snapshot_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Snapshot Id
+        fact_category:
+          type: string
+          title: Fact Category
+        fact_key:
+          type: string
+          title: Fact Key
+        observed_value:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Observed Value
+        observation_type:
+          type: string
+          title: Observation Type
+        extraction_method:
+          type: string
+          title: Extraction Method
+        ai_provider:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Ai Provider
+        ai_model:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Ai Model
+        confidence_score:
+          type: number
+          title: Confidence Score
+        review_status:
+          type: string
+          title: Review Status
+        observed_at:
+          type: string
+          format: date-time
+          title: Observed At
+      type: object
+      required:
+      - id
+      - business_id
+      - related_fact_id
+      - truth_source_id
+      - snapshot_id
+      - fact_category
+      - fact_key
+      - observed_value
+      - observation_type
+      - extraction_method
+      - ai_provider
+      - ai_model
+      - confidence_score
+      - review_status
+      - observed_at
+      title: FactObservationResponse
     FactResponse:
       properties:
         id:
@@ -7661,6 +9257,129 @@ components:
       required:
       - business_id
       title: LaunchTechnicalAuditRequest
+    MonitoringScheduleResponse:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        business_id:
+          type: string
+          format: uuid
+          title: Business Id
+        is_active:
+          type: boolean
+          title: Is Active
+        default_frequency_hours:
+          type: integer
+          title: Default Frequency Hours
+        stale_review_days:
+          type: integer
+          title: Stale Review Days
+        min_confidence_for_drift:
+          type: number
+          title: Min Confidence For Drift
+        critical_threshold:
+          type: integer
+          title: Critical Threshold
+        high_threshold:
+          type: integer
+          title: High Threshold
+        medium_threshold:
+          type: integer
+          title: Medium Threshold
+        notify_on_critical:
+          type: boolean
+          title: Notify On Critical
+        notify_on_high:
+          type: boolean
+          title: Notify On High
+        notify_on_source_failure:
+          type: boolean
+          title: Notify On Source Failure
+        next_run_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Next Run At
+      type: object
+      required:
+      - id
+      - business_id
+      - is_active
+      - default_frequency_hours
+      - stale_review_days
+      - min_confidence_for_drift
+      - critical_threshold
+      - high_threshold
+      - medium_threshold
+      - notify_on_critical
+      - notify_on_high
+      - notify_on_source_failure
+      - next_run_at
+      title: MonitoringScheduleResponse
+    MonitoringSettingsRequest:
+      properties:
+        default_frequency_hours:
+          anyOf:
+          - type: integer
+            maximum: 720.0
+            minimum: 1.0
+          - type: 'null'
+          title: Default Frequency Hours
+        stale_review_days:
+          anyOf:
+          - type: integer
+            maximum: 730.0
+            minimum: 1.0
+          - type: 'null'
+          title: Stale Review Days
+        min_confidence_for_drift:
+          anyOf:
+          - type: number
+            maximum: 1.0
+            minimum: 0.0
+          - type: 'null'
+          title: Min Confidence For Drift
+        critical_threshold:
+          anyOf:
+          - type: integer
+            maximum: 100.0
+            minimum: 1.0
+          - type: 'null'
+          title: Critical Threshold
+        high_threshold:
+          anyOf:
+          - type: integer
+            maximum: 100.0
+            minimum: 1.0
+          - type: 'null'
+          title: High Threshold
+        medium_threshold:
+          anyOf:
+          - type: integer
+            maximum: 100.0
+            minimum: 1.0
+          - type: 'null'
+          title: Medium Threshold
+        notify_on_critical:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Notify On Critical
+        notify_on_high:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Notify On High
+        notify_on_source_failure:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Notify On Source Failure
+      type: object
+      title: MonitoringSettingsRequest
     ProbeScheduleResponse:
       properties:
         id:
@@ -7878,6 +9597,22 @@ components:
       - frozen_at
       - created_at
       title: PromptPanelResponse
+    ProposeFixFromDriftRequest:
+      properties:
+        proposed_value:
+          anyOf:
+          - type: string
+            maxLength: 4000
+          - type: 'null'
+          title: Proposed Value
+        reason:
+          type: string
+          maxLength: 2000
+          minLength: 3
+          title: Reason
+          default: Proposed from reconciled drift record.
+      type: object
+      title: ProposeFixFromDriftRequest
     PublicScorecardResponse:
       properties:
         business_name:
@@ -8022,6 +9757,100 @@ components:
       - status
       - checks
       title: ReadinessResponse
+    ReconciliationBriefItem:
+      properties:
+        drift_id:
+          type: string
+          title: Drift Id
+        fact_key:
+          type: string
+          title: Fact Key
+        severity:
+          type: string
+          title: Severity
+        drift_category:
+          type: string
+          title: Drift Category
+        recommended_action:
+          type: string
+          title: Recommended Action
+        requires_human_approval:
+          type: boolean
+          title: Requires Human Approval
+          default: true
+      type: object
+      required:
+      - drift_id
+      - fact_key
+      - severity
+      - drift_category
+      - recommended_action
+      title: ReconciliationBriefItem
+    ReconciliationReport:
+      properties:
+        agent:
+          type: string
+          title: Agent
+          default: ReconciliationAgent
+        pending_reconciliation_count:
+          type: integer
+          title: Pending Reconciliation Count
+        briefs:
+          items:
+            $ref: '#/components/schemas/ReconciliationBriefItem'
+          type: array
+          title: Briefs
+      type: object
+      required:
+      - pending_reconciliation_count
+      title: ReconciliationReport
+    ReconciliationResponse:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        business_id:
+          type: string
+          format: uuid
+          title: Business Id
+        drift_id:
+          type: string
+          format: uuid
+          title: Drift Id
+        fact_change_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Fact Change Id
+        decision:
+          type: string
+          title: Decision
+        reviewer_user_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Reviewer User Id
+        notes:
+          type: string
+          title: Notes
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - business_id
+      - drift_id
+      - fact_change_id
+      - decision
+      - reviewer_user_id
+      - notes
+      - created_at
+      title: ReconciliationResponse
     ReviewClassificationRequest:
       properties:
         labels:
@@ -8241,6 +10070,36 @@ components:
       - methodology
       - computed_at
       title: ShareOfAnswersResponse
+    SourceMonitoringReport:
+      properties:
+        agent:
+          type: string
+          title: Agent
+          default: SourceMonitoringAgent
+        sources_checked:
+          type: integer
+          title: Sources Checked
+        changed_count:
+          type: integer
+          title: Changed Count
+        unchanged_count:
+          type: integer
+          title: Unchanged Count
+        failed_count:
+          type: integer
+          title: Failed Count
+        check_run_ids:
+          items:
+            type: string
+          type: array
+          title: Check Run Ids
+      type: object
+      required:
+      - sources_checked
+      - changed_count
+      - unchanged_count
+      - failed_count
+      title: SourceMonitoringReport
     TechnicalAuditResponse:
       properties:
         id:
@@ -8466,6 +10325,245 @@ components:
       - role
       - created_at
       title: TenantSummary
+    TruthSourceCreateRequest:
+      properties:
+        source_type:
+          type: string
+          enum:
+          - official_website
+          - location_page
+          - uploaded_document
+          - authorized_api
+          - approved_profile
+          - other
+          title: Source Type
+          default: official_website
+        source_name:
+          type: string
+          maxLength: 255
+          minLength: 2
+          title: Source Name
+        source_url:
+          anyOf:
+          - type: string
+            maxLength: 2048
+          - type: 'null'
+          title: Source Url
+        source_ownership:
+          type: string
+          enum:
+          - business_owned
+          - third_party_approved
+          - regulator
+          title: Source Ownership
+          default: business_owned
+        trust_classification:
+          type: string
+          enum:
+          - primary
+          - high
+          - medium
+          - advisory
+          title: Trust Classification
+          default: high
+        authority_scopes:
+          items:
+            type: string
+          type: array
+          title: Authority Scopes
+        monitoring_frequency_hours:
+          type: integer
+          maximum: 720.0
+          minimum: 1.0
+          title: Monitoring Frequency Hours
+          default: 24
+      type: object
+      required:
+      - source_name
+      title: TruthSourceCreateRequest
+    TruthSourceResponse:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        tenant_id:
+          type: string
+          format: uuid
+          title: Tenant Id
+        business_id:
+          type: string
+          format: uuid
+          title: Business Id
+        source_type:
+          type: string
+          title: Source Type
+        source_name:
+          type: string
+          title: Source Name
+        source_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source Url
+        source_ownership:
+          type: string
+          title: Source Ownership
+        trust_classification:
+          type: string
+          title: Trust Classification
+        authority_scopes:
+          items:
+            type: string
+          type: array
+          title: Authority Scopes
+        monitoring_frequency_hours:
+          type: integer
+          title: Monitoring Frequency Hours
+        is_enabled:
+          type: boolean
+          title: Is Enabled
+        status:
+          type: string
+          title: Status
+        http_etag:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Http Etag
+        http_last_modified:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Http Last Modified
+        last_content_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Last Content Hash
+        last_checked_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Last Checked At
+        last_successful_check_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Last Successful Check At
+        last_error:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Last Error
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - tenant_id
+      - business_id
+      - source_type
+      - source_name
+      - source_url
+      - source_ownership
+      - trust_classification
+      - authority_scopes
+      - monitoring_frequency_hours
+      - is_enabled
+      - status
+      - http_etag
+      - http_last_modified
+      - last_content_hash
+      - last_checked_at
+      - last_successful_check_at
+      - last_error
+      - created_at
+      title: TruthSourceResponse
+    TruthSourceUpdateRequest:
+      properties:
+        source_name:
+          anyOf:
+          - type: string
+            maxLength: 255
+            minLength: 2
+          - type: 'null'
+          title: Source Name
+        trust_classification:
+          anyOf:
+          - type: string
+            enum:
+            - primary
+            - high
+            - medium
+            - advisory
+          - type: 'null'
+          title: Trust Classification
+        authority_scopes:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Authority Scopes
+        monitoring_frequency_hours:
+          anyOf:
+          - type: integer
+            maximum: 720.0
+            minimum: 1.0
+          - type: 'null'
+          title: Monitoring Frequency Hours
+        is_enabled:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is Enabled
+      type: object
+      title: TruthSourceUpdateRequest
+    TruthSyncOrchestrationReport:
+      properties:
+        agent:
+          type: string
+          title: Agent
+          default: MasterOrchestrator
+        tenant_id:
+          type: string
+          title: Tenant Id
+        business_id:
+          type: string
+          title: Business Id
+        executed_at:
+          type: string
+          format: date-time
+          title: Executed At
+        monitoring:
+          $ref: '#/components/schemas/SourceMonitoringReport'
+        extraction:
+          $ref: '#/components/schemas/FactExtractionReport'
+        drift_detection:
+          $ref: '#/components/schemas/DriftDetectionReport'
+        evidence_analysis:
+          $ref: '#/components/schemas/EvidenceAnalysisReport'
+        ai_answer_truth:
+          $ref: '#/components/schemas/AiAnswerTruthReport'
+        reconciliation:
+          $ref: '#/components/schemas/ReconciliationReport'
+      type: object
+      required:
+      - tenant_id
+      - business_id
+      - executed_at
+      - monitoring
+      - extraction
+      - drift_detection
+      - evidence_analysis
+      - ai_answer_truth
+      - reconciliation
+      title: TruthSyncOrchestrationReport
     UpdateFindingStateRequest:
       properties:
         state:

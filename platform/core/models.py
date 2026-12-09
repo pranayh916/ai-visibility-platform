@@ -47,6 +47,17 @@ from core.integrations.models import (
     QueryLabelRule,
 )
 from core.metering.models import CostRecord, JobRun, OutboxEvent
+from core.truth_sync.models import (
+    DriftEvidence,
+    DriftRecord,
+    DriftScore,
+    FactObservation,
+    MonitoringSchedule,
+    ReconciliationRecord,
+    SourceCheckRun,
+    SourceSnapshot,
+    TruthSource,
+)
 
 TENANT_SCOPED_TABLES: tuple[str, ...] = (
     "memberships",
@@ -88,6 +99,15 @@ TENANT_SCOPED_TABLES: tuple[str, ...] = (
     "finding_evidence",
     "fact_changes",
     "change_evidence",
+    "truth_sources",
+    "source_snapshots",
+    "source_check_runs",
+    "monitoring_schedules",
+    "fact_observations",
+    "drift_records",
+    "drift_evidence",
+    "drift_scores",
+    "reconciliation_records",
 )
 
 __all__ = [
@@ -105,11 +125,15 @@ __all__ = [
     "ChangeEvidence",
     "ClaimFactLink",
     "CostRecord",
+    "DriftEvidence",
+    "DriftRecord",
+    "DriftScore",
     "EvidenceObject",
     "EvidenceRecord",
     "ExtractedClaim",
     "Fact",
     "FactChange",
+    "FactObservation",
     "FactSource",
     "FactVersion",
     "FindingEvidence",
@@ -118,6 +142,7 @@ __all__ = [
     "IntegrationConnection",
     "JobRun",
     "Membership",
+    "MonitoringSchedule",
     "OutboxEvent",
     "Permission",
     "ProbeSchedule",
@@ -125,15 +150,19 @@ __all__ = [
     "PromptPanelItem",
     "QueryClassification",
     "QueryLabelRule",
+    "ReconciliationRecord",
     "Role",
     "RolePermission",
     "Scorecard",
     "ShareLink",
     "ShareOfAnswersReport",
+    "SourceCheckRun",
+    "SourceSnapshot",
     "TENANT_SCOPED_TABLES",
     "TechnicalAuditRun",
     "TechnicalFinding",
     "Tenant",
+    "TruthSource",
     "User",
     "VerificationReview",
 ]

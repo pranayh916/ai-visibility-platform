@@ -221,6 +221,12 @@ export default function BusinessesPage() {
                       >
                         Fact Vault
                       </Link>
+                      <Link
+                        href={`/businesses/${biz.id}/drifts`}
+                        className="text-xs font-medium text-amber-700 hover:underline"
+                      >
+                        Truth Sync
+                      </Link>
                       {editingId === biz.id ? (
                         <button
                           type="button"
