@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { href: "/technical", label: "Technical Audit" },
   { href: "/share-of-answers", label: "Share of Answers" },
   { href: "/scorecards", label: "Scorecards" },
+  { href: "/verification", label: "Verification Center" },
   { href: "/costs", label: "Cost Meter" },
   { href: "/settings", label: "Settings" },
 ];
@@ -61,7 +62,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <aside className="w-full md:w-64 bg-slate-900 text-slate-100 flex flex-col">
         <div className="p-5 border-b border-slate-800">
           <div className="text-base font-semibold tracking-tight">AI Visibility Platform</div>
-          <div className="text-xs text-slate-400 mt-0.5">Phase 0 Foundation</div>
+          <div className="text-xs text-slate-400 mt-0.5">Fact Vault &amp; Audit Engine</div>
         </div>
         <nav className="flex-1 p-3 space-y-1" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => {

@@ -460,3 +460,169 @@ export interface CostSummary {
   }>;
   by_month: Array<{ month: string; amount_minor: number }>;
 }
+
+
+// --- Phase 2: Business Fact Vault, Evidence, Verification, Findings & Verified Fixes ---
+
+export type FactCategory =
+  | "identity"
+  | "contact"
+  | "location"
+  | "products_services"
+  | "policies"
+  | "additional";
+
+export type FactVerificationStatus =
+  | "draft"
+  | "pending_verification"
+  | "verified"
+  | "rejected"
+  | "needs_review"
+  | "expired"
+  | "disputed";
+
+export interface FactItem {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  category: FactCategory | string;
+  fact_key: string;
+  fact_value: string;
+  structured_value: Record<string, unknown> | null;
+  location_id: string | null;
+  verification_status: FactVerificationStatus | string;
+  current_version: number;
+  expires_at: string | null;
+  next_review_at: string | null;
+  created_by_user_id: string | null;
+  verified_by_user_id: string | null;
+  verified_at: string | null;
+  ai_generated: boolean;
+  source_notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FactVersionItem {
+  id: string;
+  fact_id: string;
+  version_number: number;
+  fact_key: string;
+  category: string;
+  previous_value: string | null;
+  new_value: string;
+  previous_structured_value: Record<string, unknown> | null;
+  new_structured_value: Record<string, unknown> | null;
+  verification_status_at_version: string;
+  change_reason: string;
+  changed_by_user_id: string | null;
+  evidence_ids_snapshot: string[];
+  created_at: string;
+}
+
+export interface EvidenceRecordItem {
+  id: string;
+  tenant_id: string;
+  business_id: string | null;
+  evidence_object_id: string | null;
+  evidence_type: string;
+  source_name: string | null;
+  source_ref: string;
+  original_filename: string | null;
+  content_sha256: string;
+  verification_status: "unverified" | "verified" | "rejected" | "expired" | string;
+  uploaded_by_user_id: string | null;
+  reviewed_by_user_id: string | null;
+  reviewed_at: string | null;
+  expires_at: string | null;
+  last_checked_at: string | null;
+  notes: string | null;
+  collected_at: string;
+}
+
+export interface FactDetailResponse {
+  fact: FactItem;
+  evidence: EvidenceRecordItem[];
+}
+
+export interface FactHistoryResponse {
+  versions: FactVersionItem[];
+  verifications: Array<{
+    id: string;
+    fact_version_number: number;
+    status: string;
+    decision_reason: string | null;
+    submitted_at: string;
+    reviewed_at: string | null;
+  }>;
+  changes: Array<{
+    id: string;
+    existing_value: string;
+    proposed_value: string;
+    status: string;
+    reason: string;
+    applied_version_number: number | null;
+    created_at: string;
+  }>;
+  audit_events: Array<{
+    id: string;
+    event_type: string;
+    details: Record<string, unknown>;
+    created_at: string;
+  }>;
+}
+
+export interface VerificationReviewItem {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  fact_id: string;
+  fact_version_number: number;
+  status: "pending" | "approved" | "rejected" | "changes_requested" | string;
+  submitted_by_user_id: string | null;
+  reviewer_user_id: string | null;
+  decision_reason: string | null;
+  ai_recommendation: string | null;
+  submitted_at: string;
+  reviewed_at: string | null;
+}
+
+export interface BusinessFindingItem {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  related_fact_id: string | null;
+  finding_type: string;
+  description: string;
+  severity: "low" | "medium" | "high" | "critical" | string;
+  status: "open" | "in_progress" | "awaiting_review" | "resolved" | "dismissed" | string;
+  detection_source: string;
+  recommended_action: string | null;
+  resolution_notes: string | null;
+  resolved_by_user_id: string | null;
+  resolved_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FactChangeItem {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  fact_id: string;
+  related_finding_id: string | null;
+  existing_value: string;
+  proposed_value: string;
+  proposed_structured_value: Record<string, unknown> | null;
+  reason: string;
+  status: "draft" | "pending_review" | "approved" | "rejected" | "applied" | "cancelled" | string;
+  ai_suggested: boolean;
+  created_by_user_id: string | null;
+  reviewed_by_user_id: string | null;
+  approval_reason: string | null;
+  rejection_reason: string | null;
+  applied_version_number: number | null;
+  created_at: string;
+  reviewed_at: string | null;
+  applied_at: string | null;
+}

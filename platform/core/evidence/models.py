@@ -1,4 +1,4 @@
-"""Evidence record and object-storage metadata models (P0-04, P0-07)."""
+"""Evidence record and object-storage metadata models (P0-04, P0-07, Phase 2 Module B)."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from sqlalchemy import (
     ForeignKeyConstraint,
     Index,
     String,
+    Text,
     UniqueConstraint,
     Uuid,
 )
@@ -45,7 +46,7 @@ class EvidenceObject(Base):
 
 
 class EvidenceRecord(Base):
-    """Structured provenance record pointing to raw stored evidence."""
+    """Structured provenance record pointing to raw stored evidence (extended for Phase 2 review)."""
 
     __tablename__ = "evidence_records"
     __table_args__ = (
@@ -69,8 +70,26 @@ class EvidenceRecord(Base):
     tenant_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
     business_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
     evidence_object_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
-    source_type: Mapped[str] = mapped_column(String(64), nullable=False)  # ai_response | website_fetch | robots_txt
+    source_type: Mapped[str] = mapped_column(String(64), nullable=False)
     source_ref: Mapped[str] = mapped_column(String(2048), nullable=False)
     content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     metadata_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False, default=dict)
     collected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+
+    # Phase 2 Module B additive columns (backward-compatible defaults)
+    evidence_type: Mapped[str] = mapped_column(String(64), nullable=False, default="document")
+    source_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    original_filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    uploaded_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    last_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    verification_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="unverified"
+    )  # unverified | verified | rejected | expired
+    reviewed_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)

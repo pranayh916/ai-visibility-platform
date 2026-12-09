@@ -23,6 +23,10 @@ class PermissionCode(StrEnum):
     JOB_WRITE = "job:write"
     INTEGRATION_READ = "integration:read"
     INTEGRATION_WRITE = "integration:write"
+    FACT_READ = "fact:read"
+    FACT_WRITE = "fact:write"
+    FACT_VERIFY = "fact:verify"
+    CHANGE_APPROVE = "change:approve"
 
 
 ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
@@ -39,6 +43,8 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
             PermissionCode.JOB_WRITE.value,
             PermissionCode.INTEGRATION_READ.value,
             PermissionCode.INTEGRATION_WRITE.value,
+            PermissionCode.FACT_READ.value,
+            PermissionCode.FACT_WRITE.value,
         }
     ),
     RoleName.VIEWER: frozenset(
@@ -48,6 +54,7 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
             PermissionCode.EVIDENCE_READ.value,
             PermissionCode.JOB_READ.value,
             PermissionCode.INTEGRATION_READ.value,
+            PermissionCode.FACT_READ.value,
         }
     ),
 }
