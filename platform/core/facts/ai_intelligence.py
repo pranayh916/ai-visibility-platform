@@ -14,7 +14,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import Literal
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -152,6 +152,102 @@ def _extract_candidates_from_html_jsonld(html: str) -> list[ExtractedFactCandida
     return candidates
 
 
+def extract_candidates_from_html(html: str) -> list[ExtractedFactCandidate]:
+    """Extract business fact candidates from JSON-LD first, then high-signal visible HTML tags."""
+    candidates = _extract_candidates_from_html_jsonld(html)
+    seen_keys = {c.fact_key.lower() for c in candidates}
+
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(["script", "style", "noscript", "template"]):
+        tag.decompose()
+
+    if "primary_phone" not in seen_keys:
+        tel_link = soup.find("a", href=lambda h: isinstance(h, str) and h.strip().lower().startswith("tel:"))
+        if isinstance(tel_link, Tag):
+            href = str(tel_link.get("href", ""))
+            phone = href.split(":", 1)[1].split("?", 1)[0].strip()
+            if 5 <= len(phone) <= 64:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="contact",
+                        fact_key="primary_phone",
+                        fact_value=phone,
+                        confidence=0.75,
+                        source_excerpt=f"HTML tel: link ({phone})",
+                    )
+                )
+                seen_keys.add("primary_phone")
+
+    if "primary_email" not in seen_keys:
+        mail_link = soup.find(
+            "a", href=lambda h: isinstance(h, str) and h.strip().lower().startswith("mailto:")
+        )
+        if isinstance(mail_link, Tag):
+            href = str(mail_link.get("href", ""))
+            email = href.split(":", 1)[1].split("?", 1)[0].strip()
+            if "@" in email and 5 <= len(email) <= 128:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="contact",
+                        fact_key="primary_email",
+                        fact_value=email,
+                        confidence=0.75,
+                        source_excerpt=f"HTML mailto: link ({email})",
+                    )
+                )
+                seen_keys.add("primary_email")
+
+    if "street_address" not in seen_keys:
+        addr_tag = soup.find("address")
+        if isinstance(addr_tag, Tag):
+            addr_text = " ".join(addr_tag.get_text(" ", strip=True).split())
+            if 8 <= len(addr_text) <= 300:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="location",
+                        fact_key="street_address",
+                        fact_value=addr_text,
+                        confidence=0.72,
+                        source_excerpt=f"HTML <address>: {addr_text[:120]}",
+                    )
+                )
+                seen_keys.add("street_address")
+
+    if "website" not in seen_keys:
+        canonical = soup.find("link", rel=lambda r: r is not None and "canonical" in [str(x).lower() for x in (r if isinstance(r, list) else [r])])
+        if isinstance(canonical, Tag):
+            href = str(canonical.get("href", "")).strip()
+            if href.startswith(("http://", "https://")) and len(href) <= 500:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="identity",
+                        fact_key="website",
+                        fact_value=href,
+                        confidence=0.70,
+                        source_excerpt=f"HTML canonical link ({href})",
+                    )
+                )
+                seen_keys.add("website")
+
+    if "brand_name" not in seen_keys:
+        h1 = soup.find("h1")
+        if isinstance(h1, Tag):
+            h1_text = " ".join(h1.get_text(" ", strip=True).split())
+            if 2 <= len(h1_text) <= 120:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="identity",
+                        fact_key="brand_name",
+                        fact_value=h1_text,
+                        confidence=0.68,
+                        source_excerpt=f"HTML <h1>: {h1_text}",
+                    )
+                )
+                seen_keys.add("brand_name")
+
+    return candidates
+
+
 def extract_facts_assisted(
     db: Session,
     *,
@@ -241,10 +337,10 @@ def extract_facts_assisted(
                 if isinstance(item, dict) and item.get("category") in VALID_FACT_CATEGORIES:
                     candidates.append(ExtractedFactCandidate.model_validate(item))
         except (ProviderError, json.JSONDecodeError, ValueError):
-            # Fall back safely to deterministic JSON-LD parser without fabricating facts
-            candidates = _extract_candidates_from_html_jsonld(raw_content)
+            # Fall back safely to deterministic JSON-LD + visible HTML parser without fabricating facts
+            candidates = extract_candidates_from_html(raw_content)
     else:
-        candidates = _extract_candidates_from_html_jsonld(raw_content)
+        candidates = extract_candidates_from_html(raw_content)
 
     created_ids: list[uuid.UUID] = []
     if persist_as_drafts:

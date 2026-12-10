@@ -123,3 +123,65 @@ def test_phase2_celery_expiration_and_findings_tasks(db_session: Session) -> Non
         }
     ).get()
     assert find_res["findings_created"] >= 4  # missing core keys + expired fact
+
+
+def test_visible_html_extraction_without_jsonld_and_beat_dispatcher(
+    db_session, monkeypatch
+) -> None:
+    from core.facts.ai_intelligence import extract_candidates_from_html
+    from workers.celery_app import celery_app
+    from workers.tasks.fact_tasks import dispatch_fact_expirations
+
+    html = """
+    <html>
+      <head>
+        <link rel="canonical" href="https://ordinary-plumbing.example/" />
+        <script>var secret = "ignore script text";</script>
+      </head>
+      <body>
+        <h1>Ordinary Plumbing Co</h1>
+        <p>Unrelated blog paragraph that should not become a business fact.</p>
+        <a href="tel:+1-555-0199">Call us</a>
+        <a href="mailto:hello@ordinary-plumbing.example">Email us</a>
+        <address>420 Oak St, Dayton, OH 45402</address>
+      </body>
+    </html>
+    """
+    cands = extract_candidates_from_html(html)
+    by_key = {c.fact_key: c for c in cands}
+    assert by_key["brand_name"].fact_value == "Ordinary Plumbing Co"
+    assert by_key["primary_phone"].fact_value == "+1-555-0199"
+    assert by_key["primary_email"].fact_value == "hello@ordinary-plumbing.example"
+    assert by_key["street_address"].fact_value == "420 Oak St, Dayton, OH 45402"
+    assert by_key["website"].fact_value == "https://ordinary-plumbing.example/"
+    assert all("blog paragraph" not in c.fact_value for c in cands)
+
+    assert "daily-fact-expiration-check" in (celery_app.conf.beat_schedule or {})
+
+    user = upsert_user_from_identity(
+        db_session, oidc_subject="beat-p2", email="beatp2@example.com", full_name="Beat P2"
+    )
+    tenant = create_tenant(db_session, name="Beat P2 Tenant", owner=user)
+    biz = create_business(
+        db_session, tenant_id=tenant.id, actor_user_id=user.id, name="Beat P2 Biz", trade_category="plumbing"
+    )
+    create_fact(
+        db_session,
+        tenant_id=tenant.id,
+        business_id=biz.id,
+        actor_user_id=user.id,
+        category="policies",
+        fact_key="license_number",
+        fact_value="OH-EXP",
+        expires_at=datetime.now(UTC) - timedelta(hours=2),
+    )
+    db_session.commit()
+
+    dispatched_calls: list[dict[str, str]] = []
+    monkeypatch.setattr(
+        "workers.tasks.fact_tasks.check_fact_expirations_task.delay",
+        lambda **kwargs: dispatched_calls.append(kwargs),
+    )
+    res = dispatch_fact_expirations.apply().get()
+    assert res["dispatched"] >= 1
+    assert any(c["tenant_id"] == str(tenant.id) for c in dispatched_calls)

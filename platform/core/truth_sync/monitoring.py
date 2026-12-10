@@ -24,7 +24,7 @@ from browser.policies import FetcherPolicyError, SSRFBlockedError
 from core.db import set_tenant_rls_context
 from core.evidence.models import EvidenceRecord
 from core.evidence.service import create_evidence_record
-from core.facts.ai_intelligence import _extract_candidates_from_html_jsonld
+from core.facts.ai_intelligence import extract_candidates_from_html
 from core.facts.models import Fact, FactSource
 from core.truth_sync.models import (
     DriftEvidence,
@@ -281,7 +281,7 @@ def check_truth_source(
         .limit(1)
     )
 
-    candidates = _extract_candidates_from_html_jsonld(raw_html)
+    candidates = extract_candidates_from_html(raw_html)
     snapshot = SourceSnapshot(
         tenant_id=tenant_id,
         truth_source_id=src.id,
@@ -339,7 +339,11 @@ def check_truth_source(
             fact_key=cand.fact_key,
             observed_value=cand.fact_value,
             observation_type=obs_type,
-            extraction_method="deterministic_jsonld",
+            extraction_method=(
+                "deterministic_jsonld"
+                if (cand.source_excerpt or "").startswith("JSON-LD")
+                else "deterministic_html"
+            ),
             confidence_score=cand.confidence,
             review_status="unreviewed",
         )

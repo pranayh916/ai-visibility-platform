@@ -3,16 +3,22 @@
 from __future__ import annotations
 
 import uuid
+from datetime import UTC, datetime
 from typing import Any
 
 from celery import Task
+from celery.schedules import crontab
+from sqlalchemy import select
 
 from core.db import get_session_factory, set_tenant_rls_context
+from core.evidence.models import EvidenceRecord
 from core.facts.ai_intelligence import (
     compare_vault_and_generate_findings,
     extract_facts_assisted,
 )
+from core.facts.models import Fact
 from core.facts.verification import check_and_flag_expirations
+from core.identity.models import Tenant
 from core.logging import correlation_id_var, get_logger, job_id_var, tenant_id_var
 from core.metering.models import JobRun
 from core.metering.outbox import (
@@ -24,6 +30,55 @@ from core.metering.outbox import (
 from workers.celery_app import celery_app
 
 logger = get_logger(__name__)
+
+celery_app.conf.beat_schedule = {
+    **(celery_app.conf.beat_schedule or {}),
+    "daily-fact-expiration-check": {
+        "task": "workers.tasks.fact_tasks.dispatch_fact_expirations",
+        "schedule": crontab(hour=2, minute=30),
+    },
+}
+
+
+@celery_app.task(bind=True, name="workers.tasks.fact_tasks.dispatch_fact_expirations")
+def dispatch_fact_expirations(self: Task) -> dict[str, int]:
+    """Dispatch daily idempotent fact/evidence expiration checks for tenants with due expirations."""
+    now = datetime.now(UTC)
+    today_key = now.date().isoformat()
+    session = get_session_factory()()
+    dispatched = 0
+    try:
+        tenant_ids = list(session.scalars(select(Tenant.id).where(Tenant.status == "active")).all())
+        for tid in tenant_ids:
+            set_tenant_rls_context(session, tid)
+            has_expired_fact = session.scalar(
+                select(Fact.id)
+                .where(
+                    Fact.tenant_id == tid,
+                    Fact.expires_at.is_not(None),
+                    Fact.expires_at <= now,
+                    Fact.verification_status != "expired",
+                )
+                .limit(1)
+            )
+            has_expired_ev = session.scalar(
+                select(EvidenceRecord.id)
+                .where(
+                    EvidenceRecord.tenant_id == tid,
+                    EvidenceRecord.expires_at.is_not(None),
+                    EvidenceRecord.expires_at <= now,
+                    EvidenceRecord.verification_status != "expired",
+                )
+                .limit(1)
+            )
+            if has_expired_fact is None and has_expired_ev is None:
+                continue
+            idem = f"fact-expirations:{tid}:{today_key}"
+            check_fact_expirations_task.delay(tenant_id=str(tid), idempotency_key=idem)
+            dispatched += 1
+        return {"dispatched": dispatched}
+    finally:
+        session.close()
 
 
 @celery_app.task(

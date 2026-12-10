@@ -16,6 +16,8 @@ const NAV_ITEMS = [
   { href: "/scorecards", label: "Scorecards" },
   { href: "/verification", label: "Verification Center" },
   { href: "/reconciliation", label: "Reconciliation Center" },
+  { href: "/agent-access", label: "Agent Read API" },
+  { href: "/test-lab", label: "Test Lab" },
   { href: "/costs", label: "Cost Meter" },
   { href: "/settings", label: "Settings" },
 ];

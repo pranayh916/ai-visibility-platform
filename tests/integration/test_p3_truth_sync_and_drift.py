@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import uuid
+from datetime import UTC, datetime, timedelta
 
 import httpx
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from browser.fetcher import SecureWebsiteFetcher
+from browser.fetcher import FetchEvidence, SecureWebsiteFetcher
 from core.audits.models import AiObservation, AuditRun, ExtractedClaim, PromptPanel
 from core.facts.models import Fact
 from core.metering.models import OutboxEvent
@@ -30,7 +32,7 @@ def _login(client: TestClient, email: str, name: str) -> str:
 
 
 def test_phase3_truth_sync_conditional_http_drift_reconciliation_and_agents(
-    client: TestClient, db_session: Session
+    client: TestClient, db_session: Session, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     tenant_id = _login(client, "p3-owner@dayton.example", "P3 Owner")
     headers = {"X-Tenant-ID": tenant_id}
@@ -258,3 +260,87 @@ def test_phase3_truth_sync_conditional_http_drift_reconciliation_and_agents(
     ).get()
     assert cel_dup["deduplicated"] is True
     assert db_session.query(DriftRecord).filter_by(tenant_id=tid).count() >= 3
+
+    # 9. Ordinary HTML extraction (no JSON-LD) preserves verified Fact & records deterministic_html
+    from core.metering.models import JobRun
+    from core.truth_sync.models import MonitoringSchedule
+    from workers.tasks.truth_sync_tasks import dispatch_due_truth_monitoring
+
+    assert "dispatch-due-truth-monitoring" in (celery_app.conf.beat_schedule or {})
+
+    html_src_res = client.post(
+        f"/v1/businesses/{bid}/truth-sources",
+        headers=headers,
+        json={
+            "source_type": "location_page",
+            "source_name": "Plain HTML Page",
+            "source_url": "https://plain-html.example/contact",
+            "source_ownership": "business_owned",
+            "trust_classification": "high",
+            "authority_scopes": ["contact"],
+            "monitoring_frequency_hours": 12,
+        },
+    )
+    assert html_src_res.status_code == 201
+    html_src_id = uuid.UUID(html_src_res.json()["id"])
+
+    class _PlainHtmlFetcher:
+        def fetch(self, url: str, **_kwargs):
+            body = b'<html><body><h1>Dayton Truth Plumbing</h1><a href="tel:(937) 555-7777">Call</a></body></html>'
+            return FetchEvidence(
+                requested_url=url,
+                final_url=url,
+                status_code=200,
+                content_type="text/html",
+                content_sha256="plain123",
+                byte_size=len(body),
+                fetched_at=datetime.now(UTC),
+                body=body,
+                not_modified=False,
+            )
+
+    html_run = check_truth_source(
+        db_session,
+        tenant_id=tid,
+        source_id=html_src_id,
+        fetcher=_PlainHtmlFetcher(),  # type: ignore[arg-type]
+    )
+    db_session.commit()
+    assert html_run.status == "succeeded_changed"
+    # Verified fact must remain untouched
+    verified_phone = db_session.query(Fact).filter_by(tenant_id=tid, fact_key="primary_phone").one()
+    assert verified_phone.fact_value == "(937) 555-0100"
+
+    # 10. Beat dispatcher triggers due MonitoringSchedule, advances next_run_at, and skips concurrent runs
+    sched = db_session.query(MonitoringSchedule).filter_by(tenant_id=tid, business_id=uuid.UUID(bid)).one()
+    sched.is_active = True
+    sched.next_run_at = datetime.now(UTC) - timedelta(minutes=5)
+    db_session.commit()
+
+    dispatched_syncs: list[dict[str, str]] = []
+    monkeypatch.setattr(
+        "workers.tasks.truth_sync_tasks.run_business_truth_sync_task.delay",
+        lambda **kwargs: dispatched_syncs.append(kwargs),
+    )
+    d1 = dispatch_due_truth_monitoring.apply().get()
+    assert d1["dispatched"] == 1
+    assert len(dispatched_syncs) == 1
+    db_session.refresh(sched)
+    assert sched.next_run_at is not None
+    next_run_utc = sched.next_run_at.replace(tzinfo=UTC) if sched.next_run_at.tzinfo is None else sched.next_run_at
+    assert next_run_utc > datetime.now(UTC)
+
+    # Duplicate concurrent run prevention when a JobRun is already running
+    sched.next_run_at = datetime.now(UTC) - timedelta(minutes=1)
+    db_session.add(
+        JobRun(
+            tenant_id=tid,
+            job_type="truth_sync.run_business",
+            idempotency_key="in-flight-lock",
+            workflow_id=f"business:{bid}",
+            status="running",
+        )
+    )
+    db_session.commit()
+    d2 = dispatch_due_truth_monitoring.apply().get()
+    assert d2["dispatched"] == 0

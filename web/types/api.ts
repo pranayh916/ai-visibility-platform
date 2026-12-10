@@ -740,3 +740,113 @@ export interface DriftDetailResponse {
   } | null;
   reconciliations: ReconciliationItem[];
 }
+
+export interface AgentCredentialItem {
+  id: string;
+  tenant_id: string;
+  business_id: string | null;
+  name: string;
+  key_prefix: string;
+  scopes: string[];
+  rate_limit_per_minute: number;
+  status: string;
+  expires_at: string | null;
+  revoked_at: string | null;
+  last_used_at: string | null;
+  created_at: string;
+}
+
+export interface AgentCredentialCreateResult extends AgentCredentialItem {
+  plaintext_key: string;
+}
+
+export interface AgentAccessLogItem {
+  id: string;
+  tenant_id: string;
+  business_id: string | null;
+  credential_id: string | null;
+  endpoint: string;
+  http_method: string;
+  status_code: number;
+  fact_count_returned: number;
+  requested_categories: string[];
+  latency_ms: number;
+  created_at: string;
+}
+
+export interface TestLabConfigItem {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  name: string;
+  description: string | null;
+  fact_categories: string[];
+  questions: Array<{ id: string; question_text: string; expected_fact_keys: string[] }>;
+  provider: string;
+  model_name: string | null;
+  execution_mode: string;
+  max_questions: number;
+  created_at: string;
+}
+
+export interface TestLabRunItem {
+  id: string;
+  tenant_id: string;
+  business_id: string;
+  config_id: string;
+  status: string;
+  provider: string;
+  model_name: string | null;
+  execution_mode: string;
+  total_questions: number;
+  completed_questions: number;
+  failed_questions: number;
+  overall_accuracy_score: number | null;
+  fact_coverage_score: number | null;
+  total_cost_minor: number | null;
+  cost_basis: string;
+  error_summary: string | null;
+  started_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+}
+
+export interface TestLabResultItem {
+  id: string;
+  question_id: string;
+  question_text: string;
+  expected_fact_ids: string[];
+  expected_facts_snapshot: Array<Record<string, unknown>>;
+  agent_response_text: string | null;
+  status: string;
+  correctness_score: number | null;
+  coverage_score: number | null;
+  matched_facts: Array<Record<string, unknown>>;
+  missing_facts: Array<Record<string, unknown>>;
+  contradictions: Array<Record<string, unknown>>;
+  evaluation_notes: string | null;
+  evaluator_type: string;
+  provider_latency_ms: number | null;
+  cost_minor: number | null;
+  error_message: string | null;
+}
+
+export interface TestLabRunDetailResponse {
+  run: TestLabRunItem;
+  results: TestLabResultItem[];
+}
+
+export interface TestLabCompareResponse {
+  run_a_id: string;
+  run_b_id: string;
+  accuracy_delta: number | null;
+  coverage_delta: number | null;
+  question_diffs: Array<{
+    question_id: string;
+    question_text: string;
+    run_a_status: string | null;
+    run_b_status: string;
+    run_a_correctness: number | null;
+    run_b_correctness: number | null;
+  }>;
+}
