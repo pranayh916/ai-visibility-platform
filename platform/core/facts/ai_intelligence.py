@@ -12,7 +12,6 @@ from __future__ import annotations
 import json
 import uuid
 from datetime import UTC, datetime
-from typing import Literal
 
 from bs4 import BeautifulSoup, Tag
 from pydantic import BaseModel, Field
@@ -23,22 +22,16 @@ from browser.fetcher import SecureWebsiteFetcher
 from core.audits.models import ExtractedClaim
 from core.connectors.base import AIProviderConnector, ProviderError, ProviderRequest
 from core.db import set_tenant_rls_context
+from core.entities.context import load_business_context
 from core.evidence.service import create_evidence_record
 from core.facts.claims_findings import create_finding
 from core.facts.models import BusinessFinding, Fact
-from core.facts.vault import VALID_FACT_CATEGORIES, create_fact
+from core.facts.vault import create_fact, normalize_fact_category
 from core.metering.models import CostRecord
 
 
 class ExtractedFactCandidate(BaseModel):
-    category: Literal[
-        "identity",
-        "contact",
-        "location",
-        "products_services",
-        "policies",
-        "additional",
-    ]
+    category: str = Field(min_length=2, max_length=64)
     fact_key: str = Field(min_length=2, max_length=128)
     fact_value: str = Field(min_length=1, max_length=2000)
     confidence: float = Field(ge=0.0, le=1.0)
@@ -301,10 +294,13 @@ def extract_facts_assisted(
     cost_minor: int | None = None
     cost_basis = "unavailable"
 
+    biz_ctx = load_business_context(db, tenant_id=tenant_id, business_id=business_id)
     if connector is not None and connector.is_configured:
         prompt = (
-            "Extract factual business attributes as a JSON array of objects with keys: "
-            "category (identity|contact|location|products_services|policies|additional), "
+            f"Extract factual business attributes for '{biz_ctx.name}' "
+            f"(industry: {biz_ctx.trade_category}, location: {biz_ctx.location_display or 'unspecified'}) "
+            "as a JSON array of objects with keys: "
+            "category (identity|contact|location|products|services|opening_hours|pricing|service_areas|policies|credentials|additional), "
             "fact_key, fact_value, confidence (0.0-1.0), source_excerpt. "
             "Do NOT invent any facts not explicitly present in the source text.\n\n"
             f"SOURCE:\n{raw_content[:6000]}"
@@ -334,7 +330,8 @@ def extract_facts_assisted(
             parsed = json.loads(resp.answer_text)
             raw_list = parsed if isinstance(parsed, list) else parsed.get("facts", [])
             for item in raw_list:
-                if isinstance(item, dict) and item.get("category") in VALID_FACT_CATEGORIES:
+                if isinstance(item, dict) and item.get("category"):
+                    item["category"] = normalize_fact_category(str(item["category"]))
                     candidates.append(ExtractedFactCandidate.model_validate(item))
         except (ProviderError, json.JSONDecodeError, ValueError):
             # Fall back safely to deterministic JSON-LD + visible HTML parser without fabricating facts
@@ -408,6 +405,37 @@ def compare_vault_and_generate_findings(
                     recommended_action=recommendation,
                 )
             )
+
+    # 1b. Business-profile-driven missing offerings check (only when configured on profile)
+    biz_ctx = load_business_context(db, tenant_id=tenant_id, business_id=business_id)
+    if biz_ctx.products and not any(f.category in {"products", "products_services"} for f in facts):
+        created_findings.append(
+            create_finding(
+                db,
+                tenant_id=tenant_id,
+                business_id=business_id,
+                actor_user_id=actor_user_id,
+                finding_type="missing_products_fact",
+                description=f"Profile lists products ({', '.join(biz_ctx.products[:3])}) with no verified Fact Vault record.",
+                severity="medium",
+                detection_source="business_profile_completeness_check",
+                recommended_action="Add and verify a products fact backed by official menu/catalog evidence.",
+            )
+        )
+    if biz_ctx.services and not any(f.category in {"services", "products_services"} for f in facts):
+        created_findings.append(
+            create_finding(
+                db,
+                tenant_id=tenant_id,
+                business_id=business_id,
+                actor_user_id=actor_user_id,
+                finding_type="missing_services_fact",
+                description=f"Profile lists services ({', '.join(biz_ctx.services[:3])}) with no verified Fact Vault record.",
+                severity="medium",
+                detection_source="business_profile_completeness_check",
+                recommended_action="Add and verify a services fact backed by official website/document evidence.",
+            )
+        )
 
     # 2. Expired or needs_review facts
     for fact in facts:

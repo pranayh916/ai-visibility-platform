@@ -76,6 +76,8 @@ class ComputeSoaRequest(BaseModel):
     business_id: uuid.UUID
     audit_run_id: uuid.UUID | None = None
     reporting_period: str | None = Field(default=None, max_length=32)
+    execution_mode: Literal["live", "mock"] | None = None
+    provider: str | None = Field(default=None, max_length=32)
 
 
 class ShareOfAnswersResponse(BaseModel):
@@ -83,6 +85,7 @@ class ShareOfAnswersResponse(BaseModel):
     business_id: uuid.UUID
     audit_run_id: uuid.UUID | None
     reporting_period: str
+    execution_mode: Literal["live", "mock"] = "live"
     target_brand_name: str
     total_observations: int
     eligible_observations: int
@@ -147,12 +150,17 @@ def _to_tech_audit_resp(
     )
 
 
+def _extract_mode(methodology: str) -> Literal["live", "mock"]:
+    return "mock" if "[MODE: MOCK]" in methodology else "live"
+
+
 def _to_soa_resp(r: ShareOfAnswersReport) -> ShareOfAnswersResponse:
     return ShareOfAnswersResponse(
         id=r.id,
         business_id=r.business_id,
         audit_run_id=r.audit_run_id,
         reporting_period=r.reporting_period,
+        execution_mode=_extract_mode(r.methodology),
         target_brand_name=r.target_brand_name,
         total_observations=r.total_observations,
         eligible_observations=r.eligible_observations,
@@ -312,6 +320,8 @@ def compute_soa_endpoint(
         business_id=body.business_id,
         audit_run_id=body.audit_run_id,
         reporting_period=body.reporting_period,
+        execution_mode=body.execution_mode,
+        provider=body.provider,
     )
     db.commit()
     return _to_soa_resp(report)
@@ -321,6 +331,7 @@ def compute_soa_endpoint(
 def list_soa_reports_endpoint(
     business_id: uuid.UUID | None = None,
     reporting_period: str | None = None,
+    execution_mode: Literal["live", "mock"] | None = None,
     ctx: TenantContext = Depends(require_permission(PermissionCode.EVIDENCE_READ)),
     db: Session = Depends(get_db),
 ) -> list[ShareOfAnswersResponse]:
@@ -330,6 +341,8 @@ def list_soa_reports_endpoint(
     if reporting_period is not None:
         stmt = stmt.where(ShareOfAnswersReport.reporting_period == reporting_period)
     rows = list(db.scalars(stmt.order_by(ShareOfAnswersReport.computed_at.desc())).all())
+    if execution_mode is not None:
+        rows = [r for r in rows if _extract_mode(r.methodology) == execution_mode]
     return [_to_soa_resp(r) for r in rows]
 
 

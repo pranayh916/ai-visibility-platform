@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { DashboardShell } from "@/components/DashboardShell";
-import { apiClient } from "@/lib/api";
+import { ApiError, apiClient } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
 import type { AuditRun, ProbeSchedule, PromptPanel, PromptPanelItem } from "@/types/api";
 
@@ -19,7 +19,8 @@ export default function BusinessAuditStudioPage() {
   const [audits, setAudits] = useState<AuditRun[]>([]);
   const [schedules, setSchedules] = useState<ProbeSchedule[]>([]);
 
-  const [reportingPeriod, setReportingPeriod] = useState("2026-12");
+  const [reportingPeriod, setReportingPeriod] = useState("");
+  const [panelFieldError, setPanelFieldError] = useState("");
   const [editingItem, setEditingItem] = useState<PromptPanelItem | null>(null);
   const [editPromptText, setEditPromptText] = useState("");
   const [editPromptType, setEditPromptType] = useState("question");
@@ -76,6 +77,7 @@ export default function BusinessAuditStudioPage() {
     if (!activeTenant || !businessId) return;
     setBusy(true);
     setError(null);
+    setPanelFieldError("");
     setNotice(null);
     try {
       const created = await apiClient.createPromptPanel(
@@ -87,6 +89,9 @@ export default function BusinessAuditStudioPage() {
       setNotice(`Generated 20-prompt panel v${created.panel_version} (${created.status}).`);
       await loadAll();
     } catch (err) {
+      if (err instanceof ApiError && err.fieldErrors.reporting_period) {
+        setPanelFieldError(err.fieldErrors.reporting_period);
+      }
       setError(err instanceof Error ? err.message : "Failed to generate prompt panel.");
     } finally {
       setBusy(false);
@@ -128,6 +133,21 @@ export default function BusinessAuditStudioPage() {
       await loadAll();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to freeze panel.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleRejectPanel = async () => {
+    if (!activeTenant || !activePanel) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await apiClient.rejectPromptPanel(activeTenant.id, activePanel.id);
+      setNotice(`Panel v${activePanel.panel_version} was rejected.`);
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to reject panel.");
     } finally {
       setBusy(false);
     }
@@ -287,12 +307,23 @@ export default function BusinessAuditStudioPage() {
                 {canWrite && (
                   <form onSubmit={handleGeneratePanel} className="flex items-center gap-2">
                     <input
-                      type="text"
+                      type="month"
                       aria-label="Reporting period"
+                      aria-invalid={Boolean(panelFieldError)}
+                      aria-describedby={panelFieldError ? "reporting-period-error" : undefined}
+                      required
                       value={reportingPeriod}
-                      onChange={(e) => setReportingPeriod(e.target.value)}
+                      onChange={(e) => {
+                        setReportingPeriod(e.target.value);
+                        setPanelFieldError("");
+                      }}
                       className="w-28 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                     />
+                    {panelFieldError && (
+                      <span id="reporting-period-error" className="text-xs text-red-700" role="alert">
+                        Reporting period: {panelFieldError}
+                      </span>
+                    )}
                     <button
                       type="submit"
                       disabled={busy}
@@ -327,14 +358,24 @@ export default function BusinessAuditStudioPage() {
                     {canWrite && activePanel && (
                       <div className="flex gap-2">
                         {activePanel.status === "draft" && (
-                          <button
-                            type="button"
-                            disabled={busy}
-                            onClick={handleFreezePanel}
-                            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
-                          >
-                            Freeze Panel
-                          </button>
+                          <>
+                            <button
+                              type="button"
+                              disabled={busy}
+                              onClick={handleFreezePanel}
+                              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+                            >
+                              Approve & Freeze Panel
+                            </button>
+                            <button
+                              type="button"
+                              disabled={busy}
+                              onClick={handleRejectPanel}
+                              className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
+                            >
+                              Reject Panel
+                            </button>
+                          </>
                         )}
                         <button
                           type="button"
@@ -342,11 +383,43 @@ export default function BusinessAuditStudioPage() {
                           onClick={handleNewVersion}
                           className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                         >
-                          Clone as New Version
+                          Generate New Version
                         </button>
                       </div>
                     )}
                   </div>
+
+                  {activePanel && (
+                    <div className="rounded-lg bg-slate-50 p-3 text-xs text-slate-700">
+                      <div className="font-semibold text-slate-900">Generation sources</div>
+                      {activePanel.generation_metadata?.provider && (
+                        <div className="mt-1">
+                          Generated by {activePanel.generation_metadata.provider}
+                          {activePanel.generation_metadata.model
+                            ? ` (${activePanel.generation_metadata.model})`
+                            : ""}
+                        </div>
+                      )}
+                      <div className="mt-1">
+                        {(activePanel.generation_metadata?.sources || ["business_profile"]).join(", ")}
+                      </div>
+                      <div className="mt-1">
+                        GSC:{" "}
+                        {activePanel.generation_metadata?.gsc_available
+                          ? `${activePanel.generation_metadata.gsc_mode || "available"} data`
+                          : "not available"}{" "}
+                        · Website content:{" "}
+                        {activePanel.generation_metadata?.website_context_available
+                          ? "available"
+                          : "not available"}
+                      </div>
+                      {activePanel.generation_metadata?.warnings?.map((warning) => (
+                        <div key={warning} className="mt-1 text-amber-700">
+                          {warning}
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {editingItem && (
                     <form

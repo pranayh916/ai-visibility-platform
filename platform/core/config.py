@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     api_port: int = 8000
     log_level: str = "INFO"
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    frontend_base_url: str = "http://localhost:3000"
 
     # Database (separate application role vs migration-owner role)
     database_url: str = (
@@ -72,7 +73,7 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr = SecretStr("")
     openai_default_model: str = "gpt-4o-mini"
     gemini_api_key: SecretStr = SecretStr("")
-    gemini_default_model: str = "gemini-2.0-flash"
+    gemini_default_model: str = "gemini-3.8-flash"
     perplexity_api_key: SecretStr = SecretStr("")
     perplexity_default_model: str = "sonar"
     ai_request_timeout_seconds: float = Field(default=45.0, gt=0)

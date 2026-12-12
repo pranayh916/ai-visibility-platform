@@ -73,6 +73,10 @@ export default function OverviewPage() {
 
         {loading ? (
           <div className="text-sm text-slate-500">Loading real-time workspace status...</div>
+        ) : error ? (
+          <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm text-slate-600">
+            Workspace status is unavailable until the API connection is restored.
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-white border border-slate-200 rounded-xl p-5">

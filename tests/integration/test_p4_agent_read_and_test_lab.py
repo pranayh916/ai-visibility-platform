@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from core.agent_layer.credentials import reset_rate_limits
 from core.agent_layer.models import AgentCredential, TestLabRun
 from core.facts.vault import create_fact
+from core.truth_sync.models import DriftRecord
 from workers.celery_app import celery_app
 from workers.tasks.agent_lab_tasks import run_test_lab_task
 
@@ -65,6 +66,21 @@ def test_phase4_agent_read_layer_credentials_trust_filtering_and_test_lab(
         == 200
     )
 
+    db_session.add(
+        DriftRecord(
+            tenant_id=tid,
+            business_id=uuid.UUID(bid),
+            fact_id=uuid.UUID(f_phone["id"]),
+            fact_key="primary_phone",
+            previous_value="(937) 555-0144",
+            newly_observed_value="(937) 555-0199",
+            source_references=[{"source_url": "https://dap.example/contact"}],
+            drift_category="value_changed",
+            status="detected",
+        )
+    )
+    db_session.commit()
+
     # Also add an unverified AI-generated draft and an expired fact (must NOT be exposed as verified)
     client.post(
         f"/v1/businesses/{bid}/facts",
@@ -116,6 +132,19 @@ def test_phase4_agent_read_layer_credentials_trust_filtering_and_test_lab(
     assert data1["facts"][0]["fact_key"] == "primary_phone"
     assert data1["facts"][0]["fact_value"] == "(937) 555-0144"
     assert len(data1["missing_or_unverified_keys"]) == 2  # warranty (draft) + old_promo (expired)
+    assert data1["facts"][0]["evidence_refs"][0]["source_name"] == "Official Site"
+    assert data1["location_display"] == "Dayton, OH"
+    assert data1["country"] is None
+    drift_alert = next(a for a in data1["conflict_alerts"] if a["category"] == "truth_sync")
+    assert drift_alert["distinct_verified_values"] == []
+    assert drift_alert["observed_values"] == ["(937) 555-0144", "(937) 555-0199"]
+    assert drift_alert["source_references"][0]["source_url"] == "https://dap.example/contact"
+
+    generated = client.post(f"/v1/businesses/{bid}/test-lab/generate-questions", headers=headers)
+    assert generated.status_code == 200
+    assert generated.json()["has_verified_facts"] is True
+    assert generated.json()["questions"][0]["expected_fact_keys"] == ["primary_phone"]
+    assert "Dayton Agent Plumbing" in generated.json()["questions"][0]["question_text"]
 
     # Access log recorded
     logs = client.get("/v1/agent-access-logs", headers=headers).json()
@@ -128,6 +157,17 @@ def test_phase4_agent_read_layer_credentials_trust_filtering_and_test_lab(
 
     # Revoke credential -> 403 immediately
     reset_rate_limits()
+    other_biz = client.post(
+        "/api/businesses",
+        headers=headers,
+        json={"name": "Other Tenant Business", "trade_category": "custom"},
+    ).json()
+    assert client.get(
+        f"/v1/agent/businesses/{other_biz['id']}/facts", headers={"X-Agent-Key": raw_key}
+    ).status_code == 403
+    assert client.get(
+        f"/v1/agent/businesses/{bid}/facts", headers={"X-Agent-Key": "avp_ag_invalid"}
+    ).status_code == 403
     rev = client.post(f"/v1/agent-credentials/{cred_body['id']}/revoke", headers=headers)
     assert rev.status_code == 200 and rev.json()["status"] == "revoked"
     assert client.get(f"/v1/agent/businesses/{bid}/facts", headers={"X-Agent-Key": raw_key}).status_code == 403
@@ -160,6 +200,19 @@ def test_phase4_agent_read_layer_credentials_trust_filtering_and_test_lab(
     assert run2["id"] != run1["id"]
     cmp = client.get(f"/v1/test-lab/runs/compare?run_a={run1['id']}&run_b={run2['id']}", headers=headers).json()
     assert cmp["accuracy_delta"] == 0.0
+    assert cmp["regression_detected"] is False
+
+    invalid_live_mock = client.post(
+        f"/v1/businesses/{bid}/test-lab/configs",
+        headers=headers,
+        json={
+            "name": "Invalid Mock Live Suite",
+            "questions": [{"question_text": "Check verified details?", "expected_fact_keys": ["primary_phone"]}],
+            "provider": "mock",
+            "execution_mode": "live",
+        },
+    )
+    assert invalid_live_mock.status_code == 400
 
     # Unconfigured live provider fails transparently (never fabricates answer)
     live_cfg = client.post(

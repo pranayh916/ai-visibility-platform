@@ -27,6 +27,7 @@ from core.connectors.gemini_adapter import GeminiConnector
 from core.connectors.openai_adapter import OpenAIConnector
 from core.connectors.perplexity_adapter import PerplexityConnector
 from core.db import set_tenant_rls_context
+from core.entities.context import load_business_context
 from core.entities.service import get_business
 from core.identity.service import record_audit_event
 from core.metering.models import CostRecord
@@ -181,6 +182,8 @@ def create_test_lab_config(
         raise TestLabError(f"Unsupported provider '{provider}'.")
     if execution_mode not in VALID_MODES:
         raise TestLabError(f"Unsupported execution_mode '{execution_mode}'.")
+    if execution_mode == "live" and provider == "mock":
+        raise TestLabError("Live execution requires a configured live provider.")
     if not questions:
         raise TestLabError("At least one test question is required.")
     if max_questions < 1 or max_questions > 50:
@@ -318,6 +321,28 @@ def _run_mock_agent(
     return f"Based on verified Agent Read Layer data for {business_name} ({question_text}): {facts_str}."
 
 
+def _load_all_verified_facts(
+    db: Session, *, tenant_id: uuid.UUID, business_id: uuid.UUID
+) -> tuple[Any, list[Any]]:
+    """Read all verified fact pages for internal Test Lab evaluation and generation."""
+    first = get_verified_business_facts_for_agent(
+        db, tenant_id=tenant_id, business_id=business_id, limit=100, offset=0, use_cache=False
+    )
+    if first is None:
+        return None, []
+    facts = list(first.facts)
+    offset = len(facts)
+    while offset < first.total_verified_facts:
+        page = get_verified_business_facts_for_agent(
+            db, tenant_id=tenant_id, business_id=business_id, limit=100, offset=offset, use_cache=False
+        )
+        if page is None or not page.facts:
+            break
+        facts.extend(page.facts)
+        offset += len(page.facts)
+    return first, facts
+
+
 def execute_test_lab_run(
     db: Session,
     *,
@@ -347,13 +372,8 @@ def execute_test_lab_run(
     run.started_at = datetime.now(UTC)
     db.flush()
 
-    agent_payload = get_verified_business_facts_for_agent(
-        db,
-        tenant_id=tenant_id,
-        business_id=run.business_id,
-        limit=100,
-        offset=0,
-        use_cache=False,
+    agent_payload, all_verified_facts = _load_all_verified_facts(
+        db, tenant_id=tenant_id, business_id=run.business_id
     )
     if agent_payload is None:
         run.status = "failed"
@@ -365,7 +385,7 @@ def execute_test_lab_run(
     allowed_cats = {c.lower() for c in (cfg.fact_categories or [])}
     verified_pool = [
         f.model_dump(mode="json")
-        for f in agent_payload.facts
+        for f in all_verified_facts
         if not allowed_cats or f.category.lower() in allowed_cats
     ]
 
@@ -596,5 +616,74 @@ def compare_test_lab_runs(
         "run_b_id": str(run_b.id),
         "accuracy_delta": acc_delta,
         "coverage_delta": cov_delta,
+        "regression_detected": bool(
+            (acc_delta is not None and acc_delta < 0)
+            or any(
+                d["run_a_status"] == "passed" and d["run_b_status"] != "passed"
+                for d in question_diffs
+            )
+        ),
         "question_diffs": question_diffs,
+    }
+
+
+def generate_dynamic_test_questions(
+    db: Session,
+    *,
+    tenant_id: uuid.UUID,
+    business_id: uuid.UUID,
+    max_questions: int = 10,
+) -> dict[str, Any]:
+    """Generate business-specific Test Lab questions from BusinessContext & verified Fact Vault."""
+    set_tenant_rls_context(db, tenant_id)
+    biz_ctx = load_business_context(db, tenant_id=tenant_id, business_id=business_id)
+    agent_payload, all_verified_facts = _load_all_verified_facts(
+        db, tenant_id=tenant_id, business_id=business_id
+    )
+    if agent_payload is None or not agent_payload.facts:
+        return {
+            "business_id": str(business_id),
+            "business_name": biz_ctx.name,
+            "trade_category": biz_ctx.trade_category,
+            "location_display": biz_ctx.location_display,
+            "has_verified_facts": False,
+            "verified_fact_count": 0,
+            "questions": [],
+            "message": (
+                f"No verified facts exist for {biz_ctx.name} yet. "
+                "Verify facts in the Fact Vault before generating tests."
+            ),
+        }
+
+    by_category: dict[str, list[str]] = {}
+    for f in all_verified_facts:
+        by_category.setdefault(f.category, []).append(f.fact_key)
+
+    loc_suffix = f" in {biz_ctx.location_display}" if biz_ctx.location_display else ""
+    questions: list[dict[str, Any]] = []
+    idx = 1
+    for cat, keys in by_category.items():
+        if len(questions) >= max_questions:
+            break
+        unique_keys = list(dict.fromkeys(keys))
+        cat_label = cat.replace("_", " ")
+        questions.append(
+            {
+                "id": f"q{idx}",
+                "category": cat,
+                "question_text": f"What are the verified {cat_label} details for {biz_ctx.name}{loc_suffix}?",
+                "expected_fact_keys": unique_keys,
+            }
+        )
+        idx += 1
+
+    return {
+        "business_id": str(business_id),
+        "business_name": biz_ctx.name,
+        "trade_category": biz_ctx.trade_category,
+        "location_display": biz_ctx.location_display,
+        "has_verified_facts": True,
+        "verified_fact_count": agent_payload.total_verified_facts,
+        "questions": questions,
+        "message": f"Generated {len(questions)} dynamic test question(s) from {agent_payload.total_verified_facts} verified fact(s).",
     }

@@ -16,20 +16,34 @@ from dataclasses import dataclass
 CUSTOMER_FACING_KEYS = frozenset(
     {
         "primary_phone",
+        "phone",
         "street_address",
+        "address",
         "business_hours",
+        "opening_hours",
+        "school_hours",
+        "store_hours",
         "emergency_service",
         "website",
         "primary_email",
+        "email",
         "pricing",
     }
 )
+
+CUSTOMER_FACING_CATEGORIES = frozenset({"contact", "location", "opening_hours", "pricing"})
 
 CATEGORY_IMPORTANCE = {
     "contact": 20,
     "location": 19,
     "identity": 18,
+    "opening_hours": 18,
+    "pricing": 17,
+    "products": 16,
+    "services": 16,
     "products_services": 16,
+    "service_areas": 15,
+    "credentials": 15,
     "policies": 14,
     "additional": 12,
 }
@@ -56,7 +70,11 @@ def compute_drift_score(
     high_threshold: int = 60,
     medium_threshold: int = 40,
 ) -> DriftScoreBreakdown:
-    is_customer_facing = fact_key.lower() in CUSTOMER_FACING_KEYS or drift_category == "ai_answer_drift"
+    is_customer_facing = (
+        fact_key.lower() in CUSTOMER_FACING_KEYS
+        or fact_category.lower() in CUSTOMER_FACING_CATEGORIES
+        or drift_category == "ai_answer_drift"
+    )
     customer_impact = 25 if is_customer_facing else 12
     fact_importance = CATEGORY_IMPORTANCE.get(fact_category.lower(), 12)
     reliability = max(0, min(20, int(source_reliability_weight)))

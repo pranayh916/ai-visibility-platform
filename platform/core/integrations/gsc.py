@@ -4,19 +4,20 @@ from __future__ import annotations
 
 import hashlib
 import json
+import secrets
 import uuid
 from datetime import UTC, date, datetime, timedelta
-from pathlib import Path
 from typing import Any
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 
 import httpx
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from core.config import Settings
-from core.integrations.crypto import decrypt_credentials, encrypt_credentials
+from core.entities.context import BusinessContext, load_business_context
+from core.integrations.crypto import CredentialEncryptionError, decrypt_credentials, encrypt_credentials
 from core.integrations.models import GscSearchMetric, IntegrationConnection
 from core.logging import get_logger
 
@@ -25,9 +26,9 @@ logger = get_logger(__name__)
 GSC_REQUIRED_SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly"]
 GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"  # noqa: S105
+GOOGLE_REVOKE_URL = "https://oauth2.googleapis.com/revoke"
 GSC_SITES_URL = "https://www.googleapis.com/webmasters/v3/sites"
 GSC_QUERY_URL_TEMPLATE = "https://www.googleapis.com/webmasters/v3/sites/{site_url}/searchAnalytics/query"
-DEFAULT_GSC_FIXTURE_PATH = Path("fixtures/gsc/gsc_sample_90d.json")
 
 
 class GscIntegrationError(Exception):
@@ -58,6 +59,7 @@ def create_gsc_oauth_state(
     settings: Settings,
 ) -> str:
     payload = {
+        "nonce": secrets.token_urlsafe(32),
         "tenant_id": str(tenant_id),
         "business_id": str(business_id),
         "user_id": str(user_id),
@@ -68,7 +70,11 @@ def create_gsc_oauth_state(
 def verify_gsc_oauth_state(token: str, settings: Settings, max_age_seconds: int = 900) -> dict[str, str]:
     try:
         data = _state_serializer(settings).loads(token, max_age=max_age_seconds)
-        if not isinstance(data, dict) or "tenant_id" not in data or "business_id" not in data:
+        if (
+            not isinstance(data, dict)
+            or not {"tenant_id", "business_id", "user_id", "nonce"}.issubset(data)
+            or not data.get("nonce")
+        ):
             raise GscIntegrationError("Invalid OAuth state payload.")
         return {str(k): str(v) for k, v in data.items()}
     except (BadSignature, SignatureExpired) as exc:
@@ -129,28 +135,132 @@ def _get_or_create_connection(
     return conn
 
 
+def _property_host(property_uri: str) -> str | None:
+    raw = property_uri.removeprefix("sc-domain:")
+    parsed = urlsplit(raw if "://" in raw else f"https://{raw}")
+    return parsed.hostname.lower() if parsed.hostname else None
+
+
+def _mock_property_uri(context: BusinessContext) -> str | None:
+    if not context.primary_website_url:
+        return None
+    parsed = urlsplit(context.primary_website_url)
+    if not parsed.hostname:
+        return None
+    return f"{parsed.scheme.lower()}://{parsed.hostname.lower()}/"
+
+
+def _mock_context_hash(context: BusinessContext, property_uri: str | None) -> str:
+    payload = {
+        "business_id": str(context.business_id),
+        "profile_version": context.profile_version,
+        "website": property_uri,
+        "products": context.products,
+        "services": context.services,
+        "city": context.city,
+        "state": context.state,
+        "country": context.country,
+        "target_audience": context.target_audience,
+        "service_areas": context.service_areas,
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+
+def mock_context_is_current(db: Session, *, conn: IntegrationConnection) -> bool:
+    if conn.auth_mode != "mock":
+        return True
+    context = load_business_context(
+        db,
+        tenant_id=conn.tenant_id,
+        business_id=conn.business_id,
+    )
+    return (
+        str(conn.sync_cursor.get("context_hash") or "")
+        == _mock_context_hash(context, conn.selected_property_uri)
+    )
+
+
+def _mock_gsc_rows(context: BusinessContext, property_uri: str, end_date: date) -> list[dict[str, Any]]:
+    offerings = list(context.services or context.products)
+    if not offerings:
+        return []
+
+    location = context.location_display or (
+        context.service_areas[0] if context.service_areas else None
+    )
+    primary = offerings[0]
+    secondary = offerings[1] if len(offerings) > 1 else primary
+    audience = f" for {context.target_audience}" if context.target_audience else ""
+    location_phrase = f" in {location}" if location else ""
+    query_specs = [
+        f"{primary}{location_phrase}",
+        f"best {context.trade_category} near {location}" if location else f"best {context.trade_category}",
+        f"{context.name} {secondary}{audience}",
+        f"how much does {primary} cost{location_phrase}",
+        f"{context.name} contact information{location_phrase}",
+    ]
+
+    rows: list[dict[str, Any]] = []
+    for index, query in enumerate(query_specs):
+        metric_date = end_date - timedelta(days=index)
+        seed = hashlib.sha256(
+            f"{context.business_id}|{context.profile_version}|{query}".encode()
+        ).digest()
+        impressions = 120 + (seed[0] % 481)
+        clicks = min(1 + (seed[1] % 46), impressions)
+        ctr = clicks / impressions
+        position = 1.2 + (seed[2] % 61) / 10
+        rows.append(
+            {
+                "keys": [metric_date.isoformat(), query, property_uri],
+                "clicks": clicks,
+                "impressions": impressions,
+                "ctr": ctr,
+                "position": position,
+            }
+        )
+    return rows
+
+
 def connect_gsc_mock(
     db: Session,
     *,
     tenant_id: uuid.UUID,
     business_id: uuid.UUID,
-    fixture_path: Path = DEFAULT_GSC_FIXTURE_PATH,
 ) -> IntegrationConnection:
-    """Connect GSC in explicit mock/fixture mode when live Google OAuth creds are absent."""
+    """Connect GSC in explicit mock mode using only the selected business profile."""
+    context = load_business_context(db, tenant_id=tenant_id, business_id=business_id)
+    property_uri = _mock_property_uri(context)
+    context_hash = _mock_context_hash(context, property_uri)
     conn = _get_or_create_connection(db, tenant_id=tenant_id, business_id=business_id)
-    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
-    properties = fixture.get("properties", [])
+    previous_hash = str(conn.sync_cursor.get("context_hash") or "")
+    if conn.auth_mode != "mock" or previous_hash != context_hash:
+        db.execute(
+            delete(GscSearchMetric).where(
+                GscSearchMetric.tenant_id == tenant_id,
+                GscSearchMetric.connection_id == conn.id,
+            )
+        )
     conn.auth_mode = "mock"
     conn.status = "mock_connected"
     conn.scopes = list(GSC_REQUIRED_SCOPES)
-    conn.available_properties = properties
-    conn.selected_property_uri = fixture.get("property_uri") or (
-        properties[0]["siteUrl"] if properties else None
+    conn.available_properties = (
+        [{"siteUrl": property_uri, "permissionLevel": "synthetic_mock"}]
+        if property_uri
+        else []
     )
+    conn.selected_property_uri = property_uri
     conn.last_error = None
     conn.encrypted_credentials = None
+    conn.sync_cursor = {
+        "mode": "mock",
+        "context_hash": context_hash,
+        "property_uri": property_uri,
+    }
     db.flush()
-    logger.info("Connected GSC in mock/fixture mode", extra={"event_type": "gsc.mock_connected"})
+    logger.info("Connected GSC in explicit mock mode", extra={"event_type": "gsc.mock_connected"})
     return conn
 
 
@@ -167,6 +277,22 @@ def exchange_gsc_code(
     if not settings.has_google_oauth_config():
         raise GscIntegrationError("Google OAuth client credentials are not configured.")
 
+    conn = _get_or_create_connection(db, tenant_id=tenant_id, business_id=business_id)
+    if conn.auth_mode == "mock":
+        db.execute(
+            delete(GscSearchMetric).where(
+                GscSearchMetric.tenant_id == tenant_id,
+                GscSearchMetric.connection_id == conn.id,
+            )
+        )
+    conn.auth_mode = "oauth"
+    conn.status = "disconnected"
+    conn.available_properties = []
+    conn.selected_property_uri = None
+    conn.encrypted_credentials = None
+    conn.last_error = None
+    db.flush()
+
     payload = {
         "code": code,
         "client_id": settings.google_oauth_client_id,
@@ -180,7 +306,15 @@ def exchange_gsc_code(
         resp = client.post(GOOGLE_TOKEN_URL, data=payload)
         if resp.status_code != 200:
             raise GscIntegrationError(f"OAuth token exchange failed with HTTP {resp.status_code}.")
-        token_data = resp.json()
+        try:
+            token_data = resp.json()
+        except ValueError as exc:
+            raise GscIntegrationError("Google OAuth token exchange returned malformed JSON.") from exc
+        if not token_data.get("access_token"):
+            raise GscIntegrationError("Google OAuth token exchange did not return an access token.")
+        granted_scopes = set(str(token_data.get("scope", "")).split())
+        if granted_scopes and not set(GSC_REQUIRED_SCOPES).issubset(granted_scopes):
+            raise GscPermissionError("Google authorization did not grant Search Console read-only access.")
         expires_in = int(token_data.get("expires_in", 3600))
         creds = {
             "access_token": token_data["access_token"],
@@ -188,7 +322,6 @@ def exchange_gsc_code(
             "expires_at": (datetime.now(UTC) + timedelta(seconds=expires_in)).isoformat(),
             "token_type": token_data.get("token_type", "Bearer"),
         }
-        conn = _get_or_create_connection(db, tenant_id=tenant_id, business_id=business_id)
         conn.auth_mode = "oauth"
         conn.status = "connected"
         conn.scopes = list(GSC_REQUIRED_SCOPES)
@@ -199,8 +332,16 @@ def exchange_gsc_code(
         # Fetch verified properties immediately
         list_gsc_properties(db, conn=conn, settings=settings, http_client=client)
         return conn
+    except GscIntegrationError as exc:
+        conn.status = "error"
+        conn.last_error = str(exc)
+        db.flush()
+        raise
     except httpx.HTTPError as exc:
-        raise GscIntegrationError(f"Network error during OAuth token exchange: {type(exc).__name__}") from exc
+        conn.status = "error"
+        conn.last_error = f"Network error during OAuth token exchange: {type(exc).__name__}"
+        db.flush()
+        raise GscIntegrationError(conn.last_error) from exc
     finally:
         if close_client:
             client.close()
@@ -232,15 +373,21 @@ def _ensure_valid_access_token(
         db.flush()
         raise GscAuthExpiredError(conn.last_error)
 
-    resp = http_client.post(
-        GOOGLE_TOKEN_URL,
-        data={
-            "client_id": settings.google_oauth_client_id,
-            "client_secret": settings.google_oauth_client_secret.get_secret_value(),
-            "refresh_token": refresh_token,
-            "grant_type": "refresh_token",
-        },
-    )
+    try:
+        resp = http_client.post(
+            GOOGLE_TOKEN_URL,
+            data={
+                "client_id": settings.google_oauth_client_id,
+                "client_secret": settings.google_oauth_client_secret.get_secret_value(),
+                "refresh_token": refresh_token,
+                "grant_type": "refresh_token",
+            },
+        )
+    except httpx.HTTPError as exc:
+        conn.status = "error"
+        conn.last_error = "Google OAuth token refresh could not reach Google; retry or reconnect."
+        db.flush()
+        raise GscIntegrationError(conn.last_error) from exc
     if resp.status_code in {400, 401}:
         conn.status = "expired"
         conn.last_error = "Google OAuth refresh token expired or revoked; reconnect required."
@@ -252,7 +399,15 @@ def _ensure_valid_access_token(
         db.flush()
         raise GscIntegrationError(conn.last_error)
 
-    data = resp.json()
+    try:
+        data = resp.json()
+        if not data.get("access_token"):
+            raise ValueError("missing access_token")
+    except ValueError as exc:
+        conn.status = "error"
+        conn.last_error = "Google OAuth token refresh returned an invalid response."
+        db.flush()
+        raise GscIntegrationError(conn.last_error) from exc
     expires_in = int(data.get("expires_in", 3600))
     creds["access_token"] = data["access_token"]
     creds["expires_at"] = (datetime.now(UTC) + timedelta(seconds=expires_in)).isoformat()
@@ -290,21 +445,66 @@ def list_gsc_properties(
         if resp.status_code != 200:
             raise GscIntegrationError(f"GSC sites API returned HTTP {resp.status_code}.")
 
+        try:
+            response_data = resp.json()
+        except ValueError as exc:
+            raise GscIntegrationError("GSC sites API returned malformed JSON.") from exc
         entries = [
             {
                 "siteUrl": str(item["siteUrl"]),
                 "permissionLevel": str(item.get("permissionLevel", "unknown")),
             }
-            for item in resp.json().get("siteEntry", [])
+            for item in response_data.get("siteEntry", [])
         ]
         conn.available_properties = entries
-        if not conn.selected_property_uri and entries:
-            conn.selected_property_uri = entries[0]["siteUrl"]
+        if conn.selected_property_uri not in {entry["siteUrl"] for entry in entries}:
+            conn.selected_property_uri = None
         db.flush()
         return entries
+    except httpx.HTTPError as exc:
+        conn.status = "error"
+        conn.last_error = f"Network error retrieving Search Console properties: {type(exc).__name__}."
+        db.flush()
+        raise GscIntegrationError(conn.last_error) from exc
     finally:
         if close_client:
             client.close()
+
+
+def disconnect_gsc(
+    db: Session,
+    *,
+    conn: IntegrationConnection,
+    settings: Settings,
+    http_client: httpx.Client | None = None,
+) -> IntegrationConnection:
+    """Revoke an OAuth token when possible and always remove local credentials."""
+    revoke_warning: str | None = None
+    if conn.auth_mode == "oauth" and conn.encrypted_credentials:
+        client = http_client or httpx.Client(timeout=15.0)
+        close_client = http_client is None
+        try:
+            creds = decrypt_credentials(conn.encrypted_credentials, settings)
+            token = str(creds.get("refresh_token") or creds.get("access_token") or "")
+            if token:
+                response = client.post(GOOGLE_REVOKE_URL, data={"token": token})
+                if response.status_code not in {200, 400}:
+                    revoke_warning = "Local credentials were removed, but Google token revocation could not be confirmed."
+        except (CredentialEncryptionError, httpx.HTTPError):
+            revoke_warning = "Local credentials were removed, but Google token revocation could not be confirmed."
+        finally:
+            if close_client:
+                client.close()
+
+    conn.status = "disconnected"
+    conn.encrypted_credentials = None
+    conn.available_properties = []
+    conn.selected_property_uri = None
+    conn.scopes = []
+    conn.last_error = revoke_warning
+    conn.sync_cursor = {"mode": conn.auth_mode, "disconnected_at": datetime.now(UTC).isoformat()}
+    db.flush()
+    return conn
 
 
 def select_gsc_property(
@@ -316,6 +516,17 @@ def select_gsc_property(
     allowed = {p.get("siteUrl") for p in conn.available_properties}
     if allowed and property_uri not in allowed:
         raise GscPermissionError(f"Property '{property_uri}' is not in verified Search Console sites.")
+    context = load_business_context(
+        db,
+        tenant_id=conn.tenant_id,
+        business_id=conn.business_id,
+    )
+    property_host = _property_host(property_uri)
+    website_host = _property_host(context.primary_website_url or "")
+    if not property_host or not website_host or property_host != website_host:
+        raise GscPermissionError(
+            "Selected Search Console property does not match the business website."
+        )
     conn.selected_property_uri = property_uri
     db.flush()
     return conn
@@ -385,7 +596,6 @@ def sync_gsc_90_days(
     settings: Settings,
     http_client: httpx.Client | None = None,
     row_limit: int = 25000,
-    fixture_path: Path = DEFAULT_GSC_FIXTURE_PATH,
 ) -> dict[str, Any]:
     """Fetch last 90 days of GSC Search Analytics with pagination and completeness tracking."""
     if not conn.selected_property_uri:
@@ -396,26 +606,46 @@ def sync_gsc_90_days(
     property_uri = conn.selected_property_uri
 
     if conn.auth_mode == "mock":
-        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
-        rows = fixture.get("rows", [])
+        context = load_business_context(
+            db,
+            tenant_id=conn.tenant_id,
+            business_id=conn.business_id,
+        )
+        context_hash = _mock_context_hash(context, property_uri)
+        if conn.sync_cursor.get("context_hash") != context_hash:
+            db.execute(
+                delete(GscSearchMetric).where(
+                    GscSearchMetric.tenant_id == conn.tenant_id,
+                    GscSearchMetric.connection_id == conn.id,
+                )
+            )
+        rows = _mock_gsc_rows(context, property_uri, end_date)
         count = _upsert_gsc_rows(
             db,
             conn=conn,
             property_uri=property_uri,
             rows=rows,
-            completeness="complete",
+            completeness="complete" if rows else "unavailable",
         )
         conn.last_synced_at = datetime.now(UTC)
-        conn.data_completeness = "complete"
+        conn.data_completeness = "complete" if rows else "unavailable"
+        warning = (
+            None
+            if rows
+            else "Add at least one product or service before generating mock GSC queries."
+        )
         conn.sync_cursor = {
             "start_date": start_date.isoformat(),
             "end_date": end_date.isoformat(),
             "start_row": 0,
             "pages_fetched": 1,
             "rows_ingested": count,
-            "mode": "mock_fixture",
+            "mode": "mock",
+            "context_hash": context_hash,
+            "source": "synthetic_business_profile",
+            "warning": warning,
         }
-        conn.last_error = None
+        conn.last_error = warning
         db.flush()
         return dict(conn.sync_cursor)
 

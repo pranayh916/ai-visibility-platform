@@ -51,6 +51,12 @@ export default function TestLabRunDetailPage() {
           <>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="bg-white border border-slate-200 rounded-xl p-4">
+                <div className="text-xs text-slate-500">Execution</div>
+                <div className="text-lg font-semibold text-slate-900 mt-1">
+                  {detail.run.execution_mode === "mock" ? "Deterministic mock" : `Live · ${detail.run.provider}`}
+                </div>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-xl p-4">
                 <div className="text-xs text-slate-500">Status</div>
                 <div className="text-lg font-semibold text-slate-900 mt-1">{detail.run.status}</div>
               </div>
@@ -78,7 +84,9 @@ export default function TestLabRunDetailPage() {
               </div>
             </div>
 
-            <div className="space-y-4">
+            {detail.results.length === 0 ? (
+              <div className="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-500">This run has no result records.</div>
+            ) : <div className="space-y-4">
               {detail.results.map((r) => (
                 <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
@@ -97,12 +105,12 @@ export default function TestLabRunDetailPage() {
                     </div>
                   )}
                   <div className="text-xs text-slate-600">
-                    {r.evaluation_notes} | Matched: {r.matched_facts.length} | Missing:{" "}
+                    Evaluator: {r.evaluator_type} · Snapshot facts: {r.expected_facts_snapshot.length} · {r.evaluation_notes} | Matched: {r.matched_facts.length} | Missing:{" "}
                     {r.missing_facts.length} | Contradictions: {r.contradictions.length}
                   </div>
                 </div>
               ))}
-            </div>
+            </div>}
           </>
         ) : null}
       </div>

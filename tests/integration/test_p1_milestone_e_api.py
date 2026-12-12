@@ -25,7 +25,13 @@ def _setup_tenant_and_business(
     b_resp = client.post(
         "/api/businesses",
         headers={"X-Tenant-ID": tenant_id},
-        json={"name": biz_name, "trade_category": "hvac", "city": "Dayton", "state": "OH"},
+        json={
+            "name": biz_name,
+            "trade_category": "hvac",
+            "city": "Dayton",
+            "state": "OH",
+            "services": ["Furnace Repair"],
+        },
     )
     assert b_resp.status_code == 201
     return tenant_id, b_resp.json()["id"]

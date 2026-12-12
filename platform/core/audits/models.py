@@ -61,6 +61,9 @@ class PromptPanel(Base):
     )  # draft | frozen | superseded
     trade_category: Mapped[str] = mapped_column(String(100), nullable=False)
     template_version: Mapped[str] = mapped_column(String(32), nullable=False, default="v1")
+    generation_metadata: Mapped[dict[str, object]] = mapped_column(
+        JSON, nullable=False, default=dict
+    )
     parent_panel_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
     frozen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     frozen_by_user_id: Mapped[uuid.UUID | None] = mapped_column(

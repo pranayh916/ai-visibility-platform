@@ -52,9 +52,7 @@ router = APIRouter(prefix="/v1", tags=["phase2-fact-vault-evidence"])
 
 
 class FactCreateRequest(BaseModel):
-    category: Literal[
-        "identity", "contact", "location", "products_services", "policies", "additional"
-    ]
+    category: str = Field(min_length=2, max_length=64)
     fact_key: str = Field(min_length=2, max_length=128)
     fact_value: str = Field(min_length=1, max_length=4000)
     structured_value: dict[str, object] | None = None
@@ -69,10 +67,7 @@ class FactUpdateRequest(BaseModel):
     change_reason: str = Field(min_length=3, max_length=1000)
     fact_value: str | None = Field(default=None, min_length=1, max_length=4000)
     structured_value: dict[str, object] | None = None
-    category: (
-        Literal["identity", "contact", "location", "products_services", "policies", "additional"]
-        | None
-    ) = None
+    category: str | None = Field(default=None, min_length=2, max_length=64)
     location_id: uuid.UUID | None = None
     expires_at: datetime | None = None
     next_review_at: datetime | None = None

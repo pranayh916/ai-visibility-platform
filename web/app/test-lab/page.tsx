@@ -19,8 +19,8 @@ export default function TestLabPage() {
   const [configs, setConfigs] = useState<TestLabConfigItem[]>([]);
   const [runs, setRuns] = useState<TestLabRunItem[]>([]);
   const [name, setName] = useState("");
-  const [questionText, setQuestionText] = useState("What is the verified phone number and address?");
-  const [expectedKeys, setExpectedKeys] = useState("primary_phone, street_address");
+  const [questions, setQuestions] = useState<Array<{id: string; question_text: string; expected_fact_keys: string[]}>>([]);
+  const [questionMessage, setQuestionMessage] = useState<string | null>(null);
   const [provider, setProvider] = useState<"mock" | "gemini" | "openai" | "perplexity">("mock");
   const [executionMode, setExecutionMode] = useState<"mock" | "live">("mock");
   const [compareA, setCompareA] = useState("");
@@ -74,8 +74,8 @@ export default function TestLabPage() {
   const handleCreateConfig = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeTenant || !selectedBizId || !canRun) return;
-    if (name.trim().length < 2) {
-      setError("Test configuration name must be at least 2 characters.");
+    if (name.trim().length < 2 || questions.length === 0) {
+      setError(questions.length === 0 ? "Generate questions from verified facts before saving a suite." : "Test configuration name must be at least 2 characters.");
       return;
     }
     setError(null);
@@ -83,23 +83,28 @@ export default function TestLabPage() {
       await apiClient.createTestLabConfig(activeTenant.id, selectedBizId, {
         name: name.trim(),
         fact_categories: [],
-        questions: [
-          {
-            id: "q1",
-            question_text: questionText.trim(),
-            expected_fact_keys: expectedKeys
-              .split(",")
-              .map((k) => k.trim())
-              .filter(Boolean),
-          },
-        ],
+        questions,
         provider,
         execution_mode: executionMode,
       });
       setName("");
+      setQuestions([]);
+      setQuestionMessage(null);
       await loadLabData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create test config.");
+    }
+  };
+
+  const handleGenerateQuestions = async () => {
+    if (!activeTenant || !selectedBizId) return;
+    setError(null);
+    try {
+      const result = await apiClient.generateTestLabQuestions(activeTenant.id, selectedBizId);
+      setQuestions(result.questions.map(({ id, question_text, expected_fact_keys }) => ({ id, question_text, expected_fact_keys })));
+      setQuestionMessage(result.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to generate questions.");
     }
   };
 
@@ -160,6 +165,16 @@ export default function TestLabPage() {
             className="bg-white border border-slate-200 rounded-xl p-5 space-y-4"
           >
             <h2 className="text-base font-semibold text-slate-900">Create Test Suite</h2>
+            <button type="button" onClick={handleGenerateQuestions} className="rounded-lg border border-indigo-300 px-3 py-2 text-sm text-indigo-700">
+              Generate from Verified Facts
+            </button>
+            {questionMessage && <p role="status" className="text-sm text-slate-600">{questionMessage}</p>}
+            {questions.map((question) => (
+              <div key={question.id} className="rounded-lg bg-slate-50 p-3 text-sm">
+                <p>{question.question_text}</p>
+                <p className="mt-1 text-xs text-slate-500">Expected verified keys: {question.expected_fact_keys.join(", ")}</p>
+              </div>
+            ))}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Suite Name</label>
@@ -199,36 +214,12 @@ export default function TestLabPage() {
                 </select>
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Test Question
-                </label>
-                <input
-                  type="text"
-                  value={questionText}
-                  onChange={(e) => setQuestionText(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Expected Fact Keys (comma-separated)
-                </label>
-                <input
-                  type="text"
-                  value={expectedKeys}
-                  onChange={(e) => setExpectedKeys(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
             <button
               type="submit"
+              disabled={questions.length === 0}
               className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
             >
-              Save Test Suite
+              Save {questions.length} Question{questions.length === 1 ? "" : "s"} as Suite
             </button>
           </form>
         )}
@@ -309,6 +300,7 @@ export default function TestLabPage() {
             <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-xs text-indigo-900">
               Accuracy Delta: <strong>{comparison.accuracy_delta ?? "N/A"}</strong> | Coverage Delta:{" "}
               <strong>{comparison.coverage_delta ?? "N/A"}</strong>
+              <span> | Regression detected: <strong>{comparison.regression_detected ? "Yes" : "No"}</strong></span>
             </div>
           )}
 

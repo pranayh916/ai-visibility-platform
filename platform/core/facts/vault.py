@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import uuid
 from datetime import datetime
 from typing import Any
@@ -20,11 +21,29 @@ VALID_FACT_CATEGORIES = frozenset(
         "identity",
         "contact",
         "location",
+        "products",
+        "services",
         "products_services",
+        "opening_hours",
+        "pricing",
+        "service_areas",
         "policies",
+        "credentials",
         "additional",
     }
 )
+
+_CUSTOM_CATEGORY_RE = re.compile(r"^[a-z][a-z0-9_]{1,63}$")
+
+
+def normalize_fact_category(raw: str) -> str:
+    """Normalize and validate standard or custom fact categories."""
+    cleaned = re.sub(r"[\s-]+", "_", raw.strip().lower())
+    if cleaned in VALID_FACT_CATEGORIES or _CUSTOM_CATEGORY_RE.match(cleaned):
+        return cleaned
+    raise FactVaultError(
+        f"Invalid fact category '{raw}'. Use letters, digits, and underscores (2-64 chars)."
+    )
 
 VALID_FACT_STATUSES = frozenset(
     {
@@ -93,15 +112,14 @@ def create_fact(
 ) -> Fact:
     """Create a new draft Fact and record immutable FactVersion #1. Never auto-verifies."""
     set_tenant_rls_context(db, tenant_id)
-    if category not in VALID_FACT_CATEGORIES:
-        raise FactVaultError(f"Invalid fact category '{category}'.")
+    normalized_cat = normalize_fact_category(category)
     if not fact_key.strip() or not fact_value.strip():
         raise FactVaultError("fact_key and fact_value are required.")
 
     fact = Fact(
         tenant_id=tenant_id,
         business_id=business_id,
-        category=category,
+        category=normalized_cat,
         fact_key=fact_key.strip(),
         fact_value=fact_value.strip(),
         structured_value=structured_value,
@@ -187,9 +205,7 @@ def update_fact(
     value_changed = False
 
     if category is not None:
-        if category not in VALID_FACT_CATEGORIES:
-            raise FactVaultError(f"Invalid fact category '{category}'.")
-        fact.category = category
+        fact.category = normalize_fact_category(category)
     if fact_value is not None and fact_value.strip() != fact.fact_value:
         fact.fact_value = fact_value.strip()
         value_changed = True
@@ -214,6 +230,10 @@ def update_fact(
 
     fact.current_version += 1
     db.flush()
+
+    from core.agent_layer.read_service import invalidate_agent_read_cache
+
+    invalidate_agent_read_cache(tenant_id, fact.business_id)
 
     all_ev_ids = [
         str(eid)

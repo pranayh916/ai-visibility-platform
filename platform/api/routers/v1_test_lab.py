@@ -17,6 +17,7 @@ from core.agent_layer.test_lab import (
     create_test_lab_config,
     create_test_lab_run,
     execute_test_lab_run,
+    generate_dynamic_test_questions,
     get_test_lab_run_detail,
     list_test_lab_configs,
     list_test_lab_runs,
@@ -152,6 +153,23 @@ def _to_run(r: Any) -> TestLabRunResponse:
         started_at=r.started_at,
         completed_at=r.completed_at,
         created_at=r.created_at,
+    )
+
+
+@router.post("/businesses/{business_id}/test-lab/generate-questions")
+def generate_test_lab_questions_endpoint(
+    business_id: uuid.UUID,
+    max_questions: int = Query(default=10, ge=1, le=20),
+    ctx: TenantContext = Depends(require_permission(PermissionCode.FACT_READ)),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    if get_business(db, tenant_id=ctx.tenant_id, business_id=business_id) is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Business not found.")
+    return generate_dynamic_test_questions(
+        db,
+        tenant_id=ctx.tenant_id,
+        business_id=business_id,
+        max_questions=max_questions,
     )
 
 

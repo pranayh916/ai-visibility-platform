@@ -14,9 +14,11 @@ from sqlalchemy.orm import Session
 
 from core.agent_layer.models import AgentAccessLog
 from core.db import set_tenant_rls_context
+from core.entities.context import build_business_context
 from core.entities.models import Business, BusinessLocation
 from core.evidence.models import EvidenceRecord
 from core.facts.models import Fact, FactSource
+from core.truth_sync.models import DriftRecord
 
 
 class AgentEvidenceRef(BaseModel):
@@ -47,6 +49,8 @@ class AgentConflictAlert(BaseModel):
     location_id: str | None = None
     distinct_verified_values: list[str]
     message: str
+    observed_values: list[str] = Field(default_factory=list)
+    source_references: list[dict[str, object]] = Field(default_factory=list)
 
 
 class AgentBusinessFactsResponse(BaseModel):
@@ -54,6 +58,8 @@ class AgentBusinessFactsResponse(BaseModel):
     business_id: str
     business_name: str
     trade_category: str
+    location_display: str | None = None
+    country: str | None = None
     location_id: str | None = None
     retrieved_at: datetime
     total_verified_facts: int
@@ -182,6 +188,35 @@ def get_verified_business_facts_for_agent(
                 )
             )
 
+    # Surface active Phase 3 Truth Sync drift alerts for this business
+    open_drifts = list(
+        db.scalars(
+            select(DriftRecord).where(
+                DriftRecord.tenant_id == tenant_id,
+                DriftRecord.business_id == business_id,
+                DriftRecord.status.in_(
+                    ("detected", "under_review", "confirmed_drift", "change_proposed")
+                ),
+            )
+        ).all()
+    )
+    for dr in open_drifts:
+        vals = [v for v in (dr.previous_value, dr.newly_observed_value) if v]
+        conflict_alerts.append(
+            AgentConflictAlert(
+                category="truth_sync",
+                fact_key=dr.fact_key,
+                location_id=None,
+                distinct_verified_values=[],
+                message=(
+                    f"Active Truth Sync drift ({dr.drift_category}, severity={dr.severity}, status={dr.status}) "
+                    f"detected for '{dr.fact_key}'."
+                ),
+                source_references=list(dr.source_references or []),
+                observed_values=list(dict.fromkeys(vals)),
+            )
+        )
+
     page = verified_facts[bounded_offset : bounded_offset + bounded_limit]
     fact_ids = [f.id for f in page]
     evidence_map: dict[uuid.UUID, list[AgentEvidenceRef]] = {fid: [] for fid in fact_ids}
@@ -228,10 +263,13 @@ def get_verified_business_facts_for_agent(
         for f in page
     ]
 
+    biz_ctx = build_business_context(biz)
     resp = AgentBusinessFactsResponse(
         business_id=str(biz.id),
-        business_name=biz.name,
-        trade_category=biz.trade_category,
+        business_name=biz_ctx.name,
+        trade_category=biz_ctx.trade_category,
+        location_display=biz_ctx.location_display,
+        country=biz_ctx.country,
         location_id=str(location_id) if location_id else None,
         retrieved_at=now,
         total_verified_facts=len(verified_facts),
@@ -243,8 +281,18 @@ def get_verified_business_facts_for_agent(
         conflict_alerts=conflict_alerts,
     )
     if use_cache:
+        ttl = _CACHE_TTL_SECONDS
+        expiries = [f.expires_at for f in readable if f.expires_at is not None]
+        if expiries:
+            earliest = min(
+                exp if exp.tzinfo else exp.replace(tzinfo=UTC)
+                for exp in expiries
+            )
+            ttl = min(ttl, max(0.0, (earliest - now).total_seconds()))
+        if ttl <= 0:
+            return resp
         with _CACHE_LOCK:
-            _CACHE[key] = (time.monotonic() + _CACHE_TTL_SECONDS, resp.model_dump(mode="json"))
+            _CACHE[key] = (time.monotonic() + ttl, resp.model_dump(mode="json"))
     return resp
 
 

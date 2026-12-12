@@ -30,6 +30,17 @@ class ProviderTimeoutError(ProviderError):
 class ProviderHTTPError(ProviderError):
     """Raised on non-2xx provider HTTP responses."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: int | None = None,
+        provider_message: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.provider_message = provider_message
+
 
 class InvalidProviderResponseError(ProviderError):
     """Raised when provider JSON cannot be parsed into expected structure."""
@@ -61,6 +72,7 @@ class ProviderRequest(BaseModel):
     web_search_enabled: bool = True
     temperature: float | None = None
     max_output_tokens: int | None = None
+    response_schema: dict[str, Any] | None = None
 
 
 class ProviderResponse(BaseModel):

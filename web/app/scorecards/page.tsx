@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { apiClient } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
@@ -22,14 +22,22 @@ export default function ScorecardsPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const loadSequence = useRef(0);
 
   const loadScorecards = useCallback(async (tenantId: string, businessId: string) => {
+    const sequence = ++loadSequence.current;
+    setScorecards([]);
+    setActiveScorecard(null);
+    setShareLinks([]);
+    setNewShareUrl(null);
     if (!businessId) return;
     const list = await apiClient.listScorecards(tenantId, businessId);
+    if (sequence !== loadSequence.current) return;
     setScorecards(list);
     if (list.length > 0) {
       setActiveScorecard(list[0]);
       const links = await apiClient.listShareLinks(tenantId, list[0].id);
+      if (sequence !== loadSequence.current) return;
       setShareLinks(links);
     } else {
       setActiveScorecard(null);
@@ -39,17 +47,31 @@ export default function ScorecardsPage() {
 
   useEffect(() => {
     if (!activeTenant) return;
+    loadSequence.current += 1;
+    setBusinesses([]);
+    setSelectedBusinessId("");
+    setScorecards([]);
+    setActiveScorecard(null);
+    setShareLinks([]);
+    setNewShareUrl(null);
     setLoading(true);
+    setError(null);
+    const sequence = ++loadSequence.current;
     apiClient
       .listBusinesses(activeTenant.id)
       .then(async (list) => {
+        if (sequence !== loadSequence.current) return;
         setBusinesses(list);
         if (list.length > 0) {
           setSelectedBusinessId(list[0].id);
           await loadScorecards(activeTenant.id, list[0].id);
+        } else {
+          setSelectedBusinessId("");
         }
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load scorecards."))
+      .catch((err) => {
+        if (sequence === loadSequence.current) setError(err instanceof Error ? err.message : "Failed to load scorecards.");
+      })
       .finally(() => setLoading(false));
   }, [activeTenant, loadScorecards]);
 
@@ -120,12 +142,14 @@ export default function ScorecardsPage() {
             <select
               aria-label="Select business"
               value={selectedBusinessId}
+              disabled={businesses.length === 0}
               onChange={async (e) => {
                 setSelectedBusinessId(e.target.value);
                 if (activeTenant) await loadScorecards(activeTenant.id, e.target.value);
               }}
               className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
             >
+              {businesses.length === 0 && <option value="">No businesses available</option>}
               {businesses.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
@@ -158,6 +182,10 @@ export default function ScorecardsPage() {
 
         {loading ? (
           <div className="text-sm text-slate-500">Loading scorecards...</div>
+        ) : businesses.length === 0 ? (
+          <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-500">
+            Add a business before generating a scorecard.
+          </div>
         ) : !activeScorecard ? (
           <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-500">
             No scorecards generated yet for this business.

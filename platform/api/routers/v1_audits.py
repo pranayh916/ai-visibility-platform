@@ -16,10 +16,12 @@ from core.audits.models import AiObservation, AuditRun, ProbeSchedule, PromptPan
 from core.audits.panels import (
     FrozenPanelError,
     PanelError,
+    PanelGenerationError,
     create_new_panel_version,
     create_prompt_panel_for_business,
     freeze_panel,
     get_panel_with_items,
+    reject_panel,
     update_panel_item,
 )
 from core.audits.scheduler import (
@@ -72,6 +74,7 @@ class PromptPanelResponse(BaseModel):
     status: str
     trade_category: str
     template_version: str
+    generation_metadata: dict[str, Any]
     parent_panel_id: uuid.UUID | None
     frozen_at: datetime | None
     created_at: datetime
@@ -209,6 +212,7 @@ def _to_panel_response(panel: PromptPanel, items: list[Any]) -> PromptPanelRespo
         status=panel.status,
         trade_category=panel.trade_category,
         template_version=panel.template_version,
+        generation_metadata=dict(panel.generation_metadata),
         parent_panel_id=panel.parent_panel_id,
         frozen_at=panel.frozen_at,
         created_at=panel.created_at,
@@ -317,16 +321,21 @@ def create_business_prompt_panel(
     body: CreatePromptPanelRequest,
     ctx: TenantContext = Depends(require_permission(PermissionCode.BUSINESS_WRITE)),
     db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
 ) -> PromptPanelResponse:
     biz = _require_business(db, ctx.tenant_id, business_id)
-    panel = create_prompt_panel_for_business(
-        db,
-        tenant_id=ctx.tenant_id,
-        business=biz,
-        actor_user_id=ctx.user.id,
-        reporting_period=body.reporting_period,
-        panel_name=body.panel_name,
-    )
+    try:
+        panel = create_prompt_panel_for_business(
+            db,
+            tenant_id=ctx.tenant_id,
+            business=biz,
+            actor_user_id=ctx.user.id,
+            reporting_period=body.reporting_period,
+            panel_name=body.panel_name,
+            settings=settings,
+        )
+    except PanelGenerationError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
     record_audit_event(
         db,
         tenant_id=ctx.tenant_id,
@@ -451,14 +460,38 @@ def new_prompt_panel_version_endpoint(
     panel_id: uuid.UUID,
     ctx: TenantContext = Depends(require_permission(PermissionCode.BUSINESS_WRITE)),
     db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
 ) -> PromptPanelResponse:
     try:
         new_panel = create_new_panel_version(
-            db, tenant_id=ctx.tenant_id, panel_id=panel_id, actor_user_id=ctx.user.id
+            db,
+            tenant_id=ctx.tenant_id,
+            panel_id=panel_id,
+            actor_user_id=ctx.user.id,
+            settings=settings,
         )
         _, items = get_panel_with_items(db, tenant_id=ctx.tenant_id, panel_id=new_panel.id)
         db.commit()
         return _to_panel_response(new_panel, items)
+    except PanelGenerationError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+    except PanelError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
+@router.post("/prompt-panels/{panel_id}/reject", response_model=PromptPanelResponse)
+def reject_prompt_panel_endpoint(
+    panel_id: uuid.UUID,
+    ctx: TenantContext = Depends(require_permission(PermissionCode.BUSINESS_WRITE)),
+    db: Session = Depends(get_db),
+) -> PromptPanelResponse:
+    try:
+        panel = reject_panel(db, tenant_id=ctx.tenant_id, panel_id=panel_id)
+        _, items = get_panel_with_items(db, tenant_id=ctx.tenant_id, panel_id=panel.id)
+        db.commit()
+        return _to_panel_response(panel, items)
+    except FrozenPanelError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     except PanelError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
 

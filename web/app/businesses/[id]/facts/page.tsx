@@ -12,8 +12,14 @@ const CATEGORIES: FactCategory[] = [
   "identity",
   "contact",
   "location",
+  "products",
+  "services",
   "products_services",
+  "opening_hours",
+  "pricing",
+  "service_areas",
   "policies",
+  "credentials",
   "additional",
 ];
 
@@ -219,7 +225,7 @@ export default function BusinessFactVaultPage() {
                 required
                 value={newValue}
                 onChange={(e) => setNewValue(e.target.value)}
-                placeholder="e.g. (937) 555-0142"
+                placeholder="Enter verified fact value"
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
               />
             </div>

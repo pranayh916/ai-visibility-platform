@@ -32,18 +32,33 @@ def create_business(
     actor_user_id: uuid.UUID,
     name: str,
     trade_category: str,
+    description: str | None = None,
     primary_website_url: str | None = None,
     city: str | None = None,
     state: str | None = None,
+    country: str | None = None,
+    branches: list[str] | None = None,
+    products: list[str] | None = None,
+    services: list[str] | None = None,
+    target_audience: str | None = None,
+    service_areas: list[str] | None = None,
 ) -> Business:
     set_tenant_rls_context(db, tenant_id)
     business = Business(
         tenant_id=tenant_id,
         name=name.strip(),
         trade_category=trade_category.strip(),
+        description=description.strip() if description and description.strip() else None,
         primary_website_url=primary_website_url.strip() if primary_website_url else None,
         city=city.strip() if city else None,
         state=state.strip() if state else None,
+        country=country.strip() if country else None,
+        branches=[b.strip() for b in (branches or []) if b.strip()],
+        products=[p.strip() for p in (products or []) if p.strip()],
+        services=[s.strip() for s in (services or []) if s.strip()],
+        target_audience=target_audience.strip() if target_audience else None,
+        service_areas=[a.strip() for a in (service_areas or []) if a.strip()],
+        profile_version=1,
     )
     db.add(business)
     db.flush()
@@ -79,9 +94,16 @@ def update_business(
     business: Business,
     name: str | None = None,
     trade_category: str | None = None,
+    description: str | None = None,
     primary_website_url: str | None = None,
     city: str | None = None,
     state: str | None = None,
+    country: str | None = None,
+    branches: list[str] | None = None,
+    products: list[str] | None = None,
+    services: list[str] | None = None,
+    target_audience: str | None = None,
+    service_areas: list[str] | None = None,
     status: str | None = None,
 ) -> Business:
     set_tenant_rls_context(db, tenant_id)
@@ -92,6 +114,9 @@ def update_business(
     if trade_category is not None:
         business.trade_category = trade_category.strip()
         changes["trade_category"] = business.trade_category
+    if description is not None:
+        business.description = description.strip() or None
+        changes["description"] = business.description
     if primary_website_url is not None:
         business.primary_website_url = primary_website_url.strip() or None
         changes["primary_website_url"] = business.primary_website_url
@@ -101,10 +126,35 @@ def update_business(
     if state is not None:
         business.state = state.strip() or None
         changes["state"] = business.state
+    if country is not None:
+        business.country = country.strip() or None
+        changes["country"] = business.country
+    if branches is not None:
+        business.branches = [b.strip() for b in branches if b.strip()]
+        changes["branches"] = business.branches
+    if products is not None:
+        business.products = [p.strip() for p in products if p.strip()]
+        changes["products"] = business.products
+    if services is not None:
+        business.services = [s.strip() for s in services if s.strip()]
+        changes["services"] = business.services
+    if target_audience is not None:
+        business.target_audience = target_audience.strip() or None
+        changes["target_audience"] = business.target_audience
+    if service_areas is not None:
+        business.service_areas = [a.strip() for a in service_areas if a.strip()]
+        changes["service_areas"] = business.service_areas
     if status is not None:
         business.status = status
         changes["status"] = business.status
+    if changes:
+        business.profile_version = (business.profile_version or 1) + 1
+        changes["profile_version"] = business.profile_version
     db.flush()
+
+    from core.agent_layer.read_service import invalidate_agent_read_cache
+
+    invalidate_agent_read_cache(tenant_id, business.id)
 
     record_audit_event(
         db,
