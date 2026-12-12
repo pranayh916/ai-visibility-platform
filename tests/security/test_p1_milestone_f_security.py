@@ -62,7 +62,7 @@ def test_f2_rbac_viewer_blocked_from_all_phase1_write_endpoints(
     b_id = client.post(
         "/api/businesses",
         headers=h_owner,
-        json={"name": "F2 HVAC", "trade_category": "hvac"},
+        json={"name": "F2 HVAC", "trade_category": "hvac", "services": ["Furnace Repair"]},
     ).json()["id"]
     p_id = client.post(
         f"/v1/businesses/{b_id}/prompt-panels",

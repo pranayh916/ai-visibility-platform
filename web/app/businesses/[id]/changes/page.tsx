@@ -162,7 +162,7 @@ export default function BusinessVerifiedFixesPage() {
                 required
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="Updated per official license"
+                placeholder="Reason supported by evidence"
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
               />
             </div>

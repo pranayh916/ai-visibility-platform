@@ -6,12 +6,15 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
     Index,
+    Integer,
     String,
+    Text,
     UniqueConstraint,
     Uuid,
 )
@@ -35,9 +38,17 @@ class Business(Base):
     )
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     trade_category: Mapped[str] = mapped_column(String(100), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
     primary_website_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     city: Mapped[str | None] = mapped_column(String(120), nullable=True)
     state: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    country: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    branches: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    products: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    services: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    target_audience: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    service_areas: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    profile_version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="active")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(

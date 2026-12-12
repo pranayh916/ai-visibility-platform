@@ -1,5 +1,12 @@
 """Imports all ORM models so SQLAlchemy metadata and Alembic see the full schema."""
 
+from core.agent_layer.models import (
+    AgentAccessLog,
+    AgentCredential,
+    TestLabConfig,
+    TestLabResult,
+    TestLabRun,
+)
 from core.audits.models import (
     AiObservation,
     AuditRun,
@@ -108,9 +115,16 @@ TENANT_SCOPED_TABLES: tuple[str, ...] = (
     "drift_evidence",
     "drift_scores",
     "reconciliation_records",
+    "agent_credentials",
+    "agent_access_logs",
+    "test_lab_configs",
+    "test_lab_runs",
+    "test_lab_results",
 )
 
 __all__ = [
+    "AgentAccessLog",
+    "AgentCredential",
     "AiClickImport",
     "AiClickRow",
     "AiObservation",
@@ -162,6 +176,9 @@ __all__ = [
     "TechnicalAuditRun",
     "TechnicalFinding",
     "Tenant",
+    "TestLabConfig",
+    "TestLabResult",
+    "TestLabRun",
     "TruthSource",
     "User",
     "VerificationReview",

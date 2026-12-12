@@ -160,7 +160,7 @@ export default function TruthSourcesPage() {
                 type="url"
                 value={sourceUrl}
                 onChange={(e) => setSourceUrl(e.target.value)}
-                placeholder="https://example.com"
+                placeholder="https://your-business-domain"
                 className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2"
               />
             </div>

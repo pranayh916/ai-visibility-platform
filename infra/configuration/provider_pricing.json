@@ -17,6 +17,11 @@
       }
     },
     "gemini": {
+      "gemini-3.8-flash": {
+        "input_per_1m_tokens_minor": 750000,
+        "output_per_1m_tokens_minor": 3750000,
+        "web_search_per_call_minor": 14000
+      },
       "gemini-2.0-flash": {
         "input_per_1m_tokens_minor": 100000,
         "output_per_1m_tokens_minor": 400000,

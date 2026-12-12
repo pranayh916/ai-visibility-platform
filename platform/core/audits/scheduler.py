@@ -28,9 +28,7 @@ from core.connectors.base import (
     RateLimitError,
     TokenUsage,
 )
-from core.connectors.gemini_adapter import GeminiConnector
-from core.connectors.openai_adapter import OpenAIConnector
-from core.connectors.perplexity_adapter import PerplexityConnector
+from core.connectors.factory import build_provider_connector
 from core.evidence.models import EvidenceObject, EvidenceRecord
 from core.evidence.storage import create_object_storage
 from core.logging import get_logger
@@ -150,28 +148,10 @@ def create_probe_schedule(
 
 
 def _build_connector(provider: str, settings: Settings, pricing: PricingCatalog) -> AIProviderConnector:
-    if provider == "openai":
-        return OpenAIConnector(
-            api_key=settings.openai_api_key.get_secret_value(),
-            default_model=settings.openai_default_model,
-            timeout_seconds=settings.ai_request_timeout_seconds,
-            pricing_catalog=pricing,
-        )
-    if provider == "gemini":
-        return GeminiConnector(
-            api_key=settings.gemini_api_key.get_secret_value(),
-            default_model=settings.gemini_default_model,
-            timeout_seconds=settings.ai_request_timeout_seconds,
-            pricing_catalog=pricing,
-        )
-    if provider == "perplexity":
-        return PerplexityConnector(
-            api_key=settings.perplexity_api_key.get_secret_value(),
-            default_model=settings.perplexity_default_model,
-            timeout_seconds=settings.ai_request_timeout_seconds,
-            pricing_catalog=pricing,
-        )
-    raise SchedulerError(f"Unsupported provider '{provider}'.")
+    try:
+        return build_provider_connector(provider, settings, pricing)
+    except ValueError as exc:
+        raise SchedulerError(f"Unsupported provider '{provider}'.") from exc
 
 
 def _mock_provider_response(provider: str, model: str, prompt: str) -> ProviderResponse:

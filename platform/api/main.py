@@ -13,6 +13,7 @@ from api.routers import (
     integrations,
     jobs,
     tenants,
+    v1_agent_read,
     v1_audits,
     v1_claims_calibration,
     v1_facts_vault,
@@ -20,6 +21,7 @@ from api.routers import (
     v1_integrations,
     v1_scorecards_sharing_costs,
     v1_technical_soa,
+    v1_test_lab,
     v1_truth_sync,
 )
 from core.config import get_settings
@@ -61,6 +63,8 @@ def create_app() -> FastAPI:
     app.include_router(v1_facts_vault.router)
     app.include_router(v1_facts_workflow.router)
     app.include_router(v1_truth_sync.router)
+    app.include_router(v1_agent_read.router)
+    app.include_router(v1_test_lab.router)
     return app
 
 

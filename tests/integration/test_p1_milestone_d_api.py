@@ -29,6 +29,7 @@ def _setup_tenant_and_business(
             "primary_website_url": "https://example-hvac.com",
             "city": "Dayton",
             "state": "OH",
+            "services": ["Furnace Repair"],
         },
     )
     assert b_resp.status_code == 201

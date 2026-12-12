@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 import uuid
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
 
 import httpx
 from fastapi.testclient import TestClient
 
 from core.config import get_settings
 from core.integrations.crypto import decrypt_credentials, encrypt_credentials
-from core.integrations.gsc import exchange_gsc_code, sync_gsc_90_days
+from core.integrations.gsc import exchange_gsc_code, select_gsc_property, sync_gsc_90_days
+from core.integrations.models import IntegrationConnection
 
 
 def _login_and_create_business(
@@ -30,13 +30,22 @@ def _login_and_create_business(
     b_resp = client.post(
         "/api/businesses",
         headers={"X-Tenant-ID": tenant_id},
-        json={"name": biz_name, "trade_category": "hvac", "city": "Dayton", "state": "OH"},
+        json={
+            "name": biz_name,
+            "trade_category": "hvac",
+            "primary_website_url": "https://dayton-hvac.example.com",
+            "city": "Dayton",
+            "state": "OH",
+            "services": ["Furnace Repair"],
+        },
     )
     assert b_resp.status_code == 201
     return tenant_id, b_resp.json()["id"]
 
 
-def test_p1_01_gsc_mock_connect_sync_and_totals_match(client: TestClient) -> None:
+def test_p1_01_gsc_mock_connect_sync_and_totals_match(
+    client: TestClient, db_session
+) -> None:
     tenant_id, biz_id = _login_and_create_business(
         client, email="gsc@example.com", tenant_name="GSC Tenant", biz_name="Dayton HVAC"
     )
@@ -50,6 +59,7 @@ def test_p1_01_gsc_mock_connect_sync_and_totals_match(client: TestClient) -> Non
     assert conn_resp.status_code == 200
     conn = conn_resp.json()["connection"]
     assert conn["status"] == "mock_connected"
+    assert conn["selected_property_uri"] == "https://dayton-hvac.example.com/"
     conn_id = conn["id"]
 
     sync_resp = client.post(f"/v1/integrations/gsc/{conn_id}/sync", headers=headers)
@@ -60,12 +70,58 @@ def test_p1_01_gsc_mock_connect_sync_and_totals_match(client: TestClient) -> Non
     assert metrics_resp.status_code == 200
     metrics = metrics_resp.json()
 
-    fixture = json.loads(Path("fixtures/gsc/gsc_sample_90d.json").read_text(encoding="utf-8"))
-    expected_clicks = sum(r["clicks"] for r in fixture["rows"])
-    expected_impressions = sum(r["impressions"] for r in fixture["rows"])
-    assert metrics["total_clicks"] == expected_clicks
-    assert metrics["total_impressions"] == expected_impressions
-    assert metrics["row_count"] == len(fixture["rows"])
+    assert metrics["auth_mode"] == "mock"
+    assert metrics["source_label"] == "MOCK DATA"
+    assert metrics["row_count"] == 5
+    assert all(
+        "furnace repair" in row["query"].lower()
+        or "dayton hvac" in row["query"].lower()
+        or "hvac" in row["query"].lower()
+        for row in metrics["rows"]
+    )
+    assert all(row["landing_page"] == "https://dayton-hvac.example.com/" for row in metrics["rows"])
+
+    connection = db_session.get(IntegrationConnection, uuid.UUID(conn_id))
+    assert connection is not None
+    connection.sync_cursor = {}
+    db_session.commit()
+    stale_metrics = client.get(
+        f"/v1/integrations/gsc/{conn_id}/metrics",
+        headers=headers,
+    ).json()
+    assert stale_metrics["row_count"] == 0
+    assert "stale" in stale_metrics["empty_state_message"].lower()
+
+
+def test_p1_01_gsc_auto_does_not_silently_fall_back_to_mock(
+    client: TestClient, monkeypatch
+) -> None:
+    monkeypatch.setenv("GOOGLE_OAUTH_CLIENT_ID", "")
+    monkeypatch.setenv("GOOGLE_OAUTH_CLIENT_SECRET", "")
+    get_settings.cache_clear()
+    tenant_id, biz_id = _login_and_create_business(
+        client,
+        email="gsc-no-oauth@example.com",
+        tenant_name="GSC No OAuth Tenant",
+        biz_name="No OAuth Bakery",
+    )
+    headers = {"X-Tenant-ID": tenant_id}
+
+    auto_resp = client.post(
+        "/v1/integrations/gsc/connect",
+        headers=headers,
+        json={"business_id": biz_id, "mode": "auto"},
+    )
+    oauth_resp = client.post(
+        "/v1/integrations/gsc/connect",
+        headers=headers,
+        json={"business_id": biz_id, "mode": "oauth"},
+    )
+
+    assert auto_resp.status_code == 400
+    assert "Explicitly select mock mode" in auto_resp.json()["detail"]
+    assert oauth_resp.status_code == 400
+    assert "Select mock mode explicitly" in oauth_resp.json()["detail"]
 
 
 def test_p1_01_gsc_oauth_encryption_refresh_and_pagination(db_session) -> None:
@@ -81,7 +137,12 @@ def test_p1_01_gsc_oauth_encryption_refresh_and_pagination(db_session) -> None:
     )
     tenant = create_tenant(db_session, name="GSC OAuth Tenant", owner=user)
     biz = create_business(
-        db_session, tenant_id=tenant.id, actor_user_id=user.id, name="OAuth HVAC", trade_category="hvac"
+        db_session,
+        tenant_id=tenant.id,
+        actor_user_id=user.id,
+        name="OAuth HVAC",
+        trade_category="hvac",
+        primary_website_url="https://oauth-hvac.com",
     )
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -127,6 +188,11 @@ def test_p1_01_gsc_oauth_encryption_refresh_and_pagination(db_session) -> None:
         assert "acc-123" not in conn.encrypted_credentials
         decrypted = decrypt_credentials(conn.encrypted_credentials, settings)
         assert decrypted["refresh_token"] == "ref-456"
+        select_gsc_property(
+            db_session,
+            conn=conn,
+            property_uri="sc-domain:oauth-hvac.com",
+        )
 
         # Force token expiry to verify refresh path
         decrypted["expires_at"] = (datetime.now(UTC) - timedelta(minutes=5)).isoformat()

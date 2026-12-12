@@ -174,7 +174,7 @@ export default function BusinessEvidencePage() {
                   required
                   value={sourceName}
                   onChange={(e) => setSourceName(e.target.value)}
-                  placeholder="Ohio HVAC License"
+                  placeholder="e.g. Official Website or Registration Document"
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
                 />
               </div>
@@ -187,7 +187,7 @@ export default function BusinessEvidencePage() {
                   type="url"
                   value={sourceUrl}
                   onChange={(e) => setSourceUrl(e.target.value)}
-                  placeholder="https://example.com/license"
+                  placeholder="https://your-business-domain/document"
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
                 />
               </div>

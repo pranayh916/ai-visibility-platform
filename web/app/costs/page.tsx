@@ -58,8 +58,12 @@ export default function CostsDashboardPage() {
           </div>
         )}
 
-        {loading || !costs ? (
+        {loading ? (
           <div className="text-sm text-slate-500">Loading cost telemetry...</div>
+        ) : !costs ? (
+          <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-500">
+            Cost telemetry is unavailable until a successful API response is received.
+          </div>
         ) : (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">

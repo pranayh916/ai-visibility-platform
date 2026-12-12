@@ -48,9 +48,11 @@ const API_BASE =
 
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  fieldErrors: Record<string, string>;
+  constructor(status: number, message: string, fieldErrors: Record<string, string> = {}) {
     super(message);
     this.status = status;
+    this.fieldErrors = fieldErrors;
   }
 }
 
@@ -75,15 +77,26 @@ async function request<T>(
 
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
+    let fieldErrors: Record<string, string> = {};
     try {
       const body = await res.json();
       if (typeof body?.detail === "string") {
         detail = body.detail;
+      } else if (Array.isArray(body?.detail)) {
+        fieldErrors = Object.fromEntries(
+          body.detail
+            .filter((item: unknown) => typeof item === "object" && item !== null)
+            .map((item: { loc?: unknown[]; msg?: unknown }) => {
+              const loc = Array.isArray(item.loc) ? item.loc.filter((part) => part !== "body") : [];
+              return [loc.join(".") || "request", typeof item.msg === "string" ? item.msg : "Invalid value"];
+            })
+        );
+        detail = Object.entries(fieldErrors).map(([field, message]) => `${field}: ${message}`).join("; ") || detail;
       }
     } catch {
       // ignore non-JSON error body
     }
-    throw new ApiError(res.status, detail);
+    throw new ApiError(res.status, detail, fieldErrors);
   }
 
   if (res.status === 204) {
@@ -147,6 +160,11 @@ export const apiClient = {
     }),
   syncGsc: (tenantId: string, connectionId: string) =>
     request<GscConnection>(`/v1/integrations/gsc/${connectionId}/sync`, {
+      method: "POST",
+      tenantId,
+    }),
+  disconnectGsc: (tenantId: string, connectionId: string) =>
+    request<GscConnection>(`/v1/integrations/gsc/${connectionId}/disconnect`, {
       method: "POST",
       tenantId,
     }),
@@ -233,6 +251,11 @@ export const apiClient = {
     }),
   freezePromptPanel: (tenantId: string, panelId: string) =>
     request<PromptPanel>(`/v1/prompt-panels/${panelId}/freeze`, {
+      method: "POST",
+      tenantId,
+    }),
+  rejectPromptPanel: (tenantId: string, panelId: string) =>
+    request<PromptPanel>(`/v1/prompt-panels/${panelId}/reject`, {
       method: "POST",
       tenantId,
     }),
@@ -385,15 +408,30 @@ export const apiClient = {
     }),
   computeShareOfAnswers: (
     tenantId: string,
-    payload: { business_id: string; audit_run_id?: string | null; reporting_period?: string | null }
+    payload: {
+      business_id: string;
+      audit_run_id?: string | null;
+      reporting_period?: string | null;
+      execution_mode?: "live" | "mock";
+      provider?: string | null;
+    }
   ) =>
     request<ShareOfAnswersReport>("/v1/share-of-answers", {
       method: "POST",
       tenantId,
       body: JSON.stringify(payload),
     }),
-  listShareOfAnswers: (tenantId: string, businessId?: string) => {
-    const qs = businessId ? `?business_id=${encodeURIComponent(businessId)}` : "";
+  listShareOfAnswers: (
+    tenantId: string,
+    businessId?: string,
+    executionMode?: "live" | "mock",
+    reportingPeriod?: string
+  ) => {
+    const params = new URLSearchParams();
+    if (businessId) params.set("business_id", businessId);
+    if (executionMode) params.set("execution_mode", executionMode);
+    if (reportingPeriod) params.set("reporting_period", reportingPeriod);
+    const qs = params.toString() ? `?${params.toString()}` : "";
     return request<ShareOfAnswersReport[]>(`/v1/share-of-answers${qs}`, { tenantId });
   },
 
@@ -721,4 +759,76 @@ export const apiClient = {
     const qs = decision ? `?decision=${encodeURIComponent(decision)}` : "";
     return request<ReconciliationItem[]>(`/v1/reconciliation${qs}`, { tenantId });
   },
+
+  // Phase 4: Agent Read Layer & Test Lab
+  listAgentCredentials: (tenantId: string) =>
+    request<import("@/types/api").AgentCredentialItem[]>("/v1/agent-credentials", { tenantId }),
+  createAgentCredential: (
+    tenantId: string,
+    payload: {
+      name: string;
+      business_id?: string | null;
+      rate_limit_per_minute?: number;
+      expires_in_days?: number;
+    }
+  ) =>
+    request<import("@/types/api").AgentCredentialCreateResult>("/v1/agent-credentials", {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify(payload),
+    }),
+  revokeAgentCredential: (tenantId: string, credentialId: string) =>
+    request<import("@/types/api").AgentCredentialItem>(
+      `/v1/agent-credentials/${credentialId}/revoke`,
+      { method: "POST", tenantId }
+    ),
+  listAgentAccessLogs: (tenantId: string) =>
+    request<import("@/types/api").AgentAccessLogItem[]>("/v1/agent-access-logs", { tenantId }),
+
+  listTestLabConfigs: (tenantId: string, businessId: string) =>
+    request<import("@/types/api").TestLabConfigItem[]>(
+      `/v1/businesses/${businessId}/test-lab/configs`,
+      { tenantId }
+    ),
+  generateTestLabQuestions: (tenantId: string, businessId: string) =>
+    request<import("@/types/api").TestLabGeneratedQuestionsResponse>(
+      `/v1/businesses/${businessId}/test-lab/generate-questions`,
+      { method: "POST", tenantId }
+    ),
+  createTestLabConfig: (
+    tenantId: string,
+    businessId: string,
+    payload: {
+      name: string;
+      description?: string;
+      fact_categories: string[];
+      questions: Array<{ id?: string; question_text: string; expected_fact_keys: string[] }>;
+      provider: "openai" | "gemini" | "perplexity" | "mock";
+      execution_mode: "live" | "mock";
+    }
+  ) =>
+    request<import("@/types/api").TestLabConfigItem>(
+      `/v1/businesses/${businessId}/test-lab/configs`,
+      { method: "POST", tenantId, body: JSON.stringify(payload) }
+    ),
+  startTestLabRun: (tenantId: string, configId: string, executeAsync = false) =>
+    request<import("@/types/api").TestLabRunItem>(`/v1/test-lab/configs/${configId}/runs`, {
+      method: "POST",
+      tenantId,
+      body: JSON.stringify({ execute_async: executeAsync }),
+    }),
+  listTestLabRuns: (tenantId: string, businessId: string) =>
+    request<import("@/types/api").TestLabRunItem[]>(
+      `/v1/businesses/${businessId}/test-lab/runs`,
+      { tenantId }
+    ),
+  getTestLabRunDetail: (tenantId: string, runId: string) =>
+    request<import("@/types/api").TestLabRunDetailResponse>(`/v1/test-lab/runs/${runId}`, {
+      tenantId,
+    }),
+  compareTestLabRuns: (tenantId: string, runAId: string, runBId: string) =>
+    request<import("@/types/api").TestLabCompareResponse>(
+      `/v1/test-lab/runs/compare?run_a=${encodeURIComponent(runAId)}&run_b=${encodeURIComponent(runBId)}`,
+      { tenantId }
+    ),
 };

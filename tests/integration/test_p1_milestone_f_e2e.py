@@ -34,6 +34,7 @@ def test_f3_complete_phase1_e2e_workflow(client: TestClient, db_session) -> None
             "primary_website_url": "https://f3-hvac.example.com",
             "city": "Dayton",
             "state": "OH",
+            "services": ["Furnace Repair"],
         },
     )
     assert b_resp.status_code == 201

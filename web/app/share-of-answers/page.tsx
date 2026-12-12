@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { apiClient } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
@@ -22,35 +22,76 @@ export default function ShareOfAnswersPage() {
 
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [selectedBusinessId, setSelectedBusinessId] = useState("");
+  const [executionMode, setExecutionMode] = useState<"live" | "mock">("live");
+  const [reportingPeriod, setReportingPeriod] = useState("");
+  const [providerFilter, setProviderFilter] = useState("");
   const [reports, setReports] = useState<ShareOfAnswersReport[]>([]);
   const [activeReport, setActiveReport] = useState<ShareOfAnswersReport | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const loadSequence = useRef(0);
 
-  const loadReports = useCallback(async (tenantId: string, businessId: string) => {
-    if (!businessId) return;
-    const list = await apiClient.listShareOfAnswers(tenantId, businessId);
-    setReports(list);
-    setActiveReport(list[0] || null);
-  }, []);
+  const loadReports = useCallback(
+    async (tenantId: string, businessId: string, mode: "live" | "mock", period?: string) => {
+      const sequence = ++loadSequence.current;
+      if (!businessId) return;
+      const list = await apiClient.listShareOfAnswers(
+        tenantId,
+        businessId,
+        mode,
+        period?.trim() || undefined
+      );
+      if (sequence !== loadSequence.current) return;
+      setReports(list);
+      setActiveReport(list[0] || null);
+    },
+    []
+  );
 
   useEffect(() => {
     if (!activeTenant) return;
+    loadSequence.current += 1;
+    setBusinesses([]);
+    setSelectedBusinessId("");
+    setReports([]);
+    setActiveReport(null);
     setLoading(true);
+    setError(null);
+    const sequence = ++loadSequence.current;
     apiClient
       .listBusinesses(activeTenant.id)
-      .then(async (list) => {
+      .then((list) => {
+        if (sequence !== loadSequence.current) return;
         setBusinesses(list);
         if (list.length > 0) {
-          setSelectedBusinessId(list[0].id);
-          await loadReports(activeTenant.id, list[0].id);
+          setSelectedBusinessId((current) => list.some((business) => business.id === current) ? current : list[0].id);
+        } else {
+          setSelectedBusinessId("");
+          setReports([]);
+          setActiveReport(null);
+          setLoading(false);
         }
       })
+      .catch((err) => {
+        if (sequence === loadSequence.current) {
+          setError(err instanceof Error ? err.message : "Failed to load SoA reports.");
+          setLoading(false);
+        }
+      });
+  }, [activeTenant]);
+
+  useEffect(() => {
+    if (!activeTenant || !selectedBusinessId) return;
+    setReports([]);
+    setActiveReport(null);
+    setLoading(true);
+    setError(null);
+    loadReports(activeTenant.id, selectedBusinessId, executionMode, reportingPeriod)
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load SoA reports."))
       .finally(() => setLoading(false));
-  }, [activeTenant, loadReports]);
+  }, [activeTenant, selectedBusinessId, executionMode, reportingPeriod, loadReports]);
 
   const handleComputeSoa = async () => {
     if (!activeTenant || !selectedBusinessId) return;
@@ -59,9 +100,12 @@ export default function ShareOfAnswersPage() {
     try {
       const rep = await apiClient.computeShareOfAnswers(activeTenant.id, {
         business_id: selectedBusinessId,
+        reporting_period: reportingPeriod.trim() || null,
+        execution_mode: executionMode,
+        provider: providerFilter || null,
       });
       setActiveReport(rep);
-      await loadReports(activeTenant.id, selectedBusinessId);
+      await loadReports(activeTenant.id, selectedBusinessId, executionMode, reportingPeriod);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to compute Share of Answers.");
     } finally {
@@ -82,22 +126,48 @@ export default function ShareOfAnswersPage() {
               intervals and explicit exclusions.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <select
               aria-label="Select business"
               value={selectedBusinessId}
-              onChange={async (e) => {
-                setSelectedBusinessId(e.target.value);
-                if (activeTenant) await loadReports(activeTenant.id, e.target.value);
-              }}
+              disabled={businesses.length === 0}
+              onChange={(e) => setSelectedBusinessId(e.target.value)}
               className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
             >
+              {businesses.length === 0 && <option value="">No businesses available</option>}
               {businesses.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
                 </option>
               ))}
             </select>
+            <select
+              aria-label="Execution mode"
+              value={executionMode}
+              onChange={(e) => setExecutionMode(e.target.value as "live" | "mock")}
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+            >
+              <option value="live">Live Observations Only</option>
+              <option value="mock">Mock Testing View</option>
+            </select>
+            <select
+              aria-label="AI Provider"
+              value={providerFilter}
+              onChange={(e) => setProviderFilter(e.target.value)}
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+            >
+              <option value="">All Providers</option>
+              <option value="gemini">Gemini</option>
+              <option value="openai">OpenAI</option>
+              <option value="perplexity">Perplexity</option>
+            </select>
+            <input
+              aria-label="Reporting period"
+              value={reportingPeriod}
+              onChange={(e) => setReportingPeriod(e.target.value)}
+              placeholder="Period (e.g. 2026-12)"
+              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs w-36"
+            />
             {canWrite && (
               <button
                 type="button"
@@ -111,6 +181,12 @@ export default function ShareOfAnswersPage() {
           </div>
         </div>
 
+        {(executionMode === "mock" || activeReport?.execution_mode === "mock") && (
+          <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs font-medium text-amber-900">
+            MOCK TESTING VIEW — These metrics are derived from simulated mock probes and are isolated from live customer reporting.
+          </div>
+        )}
+
         {error && (
           <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             {error}
@@ -119,9 +195,25 @@ export default function ShareOfAnswersPage() {
 
         {loading ? (
           <div className="text-sm text-slate-500">Loading Share-of-Answers reports...</div>
-        ) : !activeReport ? (
+        ) : businesses.length === 0 ? (
           <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-500">
-            No Share-of-Answers reports computed yet for this business.
+            Add a business before computing Share of Answers.
+          </div>
+        ) : !activeReport || (executionMode === "live" && activeReport.eligible_observations === 0) ? (
+          <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-600 space-y-2">
+            <div>
+              {executionMode === "mock"
+                ? "No mock observations are available for this business and reporting period. Run a mock audit to generate a test report."
+                : "No live AI observations are available for this business and reporting period. Run a live audit to generate this report."}
+            </div>
+            {activeReport && activeReport.total_observations > 0 && (
+              <div className="text-xs text-slate-500">
+                Recorded exclusions: failed={activeReport.exclusions_json.failed ?? 0}, not_configured=
+                {activeReport.exclusions_json.not_configured ?? 0}, budget_skipped=
+                {activeReport.exclusions_json.budget_skipped ?? 0}, skipped_empty=
+                {activeReport.exclusions_json.skipped_empty ?? 0}
+              </div>
+            )}
           </div>
         ) : (
           <div className="space-y-6">

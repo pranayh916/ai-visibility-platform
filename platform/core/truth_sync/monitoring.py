@@ -22,9 +22,10 @@ from sqlalchemy.orm import Session
 from browser.fetcher import SecureWebsiteFetcher
 from browser.policies import FetcherPolicyError, SSRFBlockedError
 from core.db import set_tenant_rls_context
+from core.entities.context import load_business_context
 from core.evidence.models import EvidenceRecord
 from core.evidence.service import create_evidence_record
-from core.facts.ai_intelligence import _extract_candidates_from_html_jsonld
+from core.facts.ai_intelligence import extract_candidates_from_html
 from core.facts.models import Fact, FactSource
 from core.truth_sync.models import (
     DriftEvidence,
@@ -136,6 +137,9 @@ def _record_drift_with_score(
             idempotency_key=f"drift-notify:{drift.id}:high",
             payload={"drift_id": str(drift.id), "business_id": str(business_id), "fact_key": fact_key},
         )
+    from core.agent_layer.read_service import invalidate_agent_read_cache
+
+    invalidate_agent_read_cache(tenant_id, business_id)
     return drift
 
 
@@ -169,6 +173,7 @@ def check_truth_source(
     db.flush()
 
     sched = get_or_create_monitoring_schedule(db, tenant_id=tenant_id, business_id=src.business_id)
+    biz_ctx = load_business_context(db, tenant_id=tenant_id, business_id=src.business_id)
     safe_fetcher = fetcher or SecureWebsiteFetcher()
 
     try:
@@ -263,7 +268,13 @@ def check_truth_source(
             source_type="truth_monitor_snapshot",
             source_ref=fetch_ev.final_url,
             content_sha256=norm_hash,
-            metadata_json={"source_id": str(src.id), "http_status": fetch_ev.status_code},
+            metadata_json={
+                "source_id": str(src.id),
+                "http_status": fetch_ev.status_code,
+                "business_name": biz_ctx.name,
+                "trade_category": biz_ctx.trade_category,
+                "country": biz_ctx.country,
+            },
             evidence_type="official_website",
             source_name=f"Truth Monitor Snapshot: {src.source_name}",
             verification_status="unverified",
@@ -281,7 +292,7 @@ def check_truth_source(
         .limit(1)
     )
 
-    candidates = _extract_candidates_from_html_jsonld(raw_html)
+    candidates = extract_candidates_from_html(raw_html)
     snapshot = SourceSnapshot(
         tenant_id=tenant_id,
         truth_source_id=src.id,
@@ -339,7 +350,11 @@ def check_truth_source(
             fact_key=cand.fact_key,
             observed_value=cand.fact_value,
             observation_type=obs_type,
-            extraction_method="deterministic_jsonld",
+            extraction_method=(
+                "deterministic_jsonld"
+                if (cand.source_excerpt or "").startswith("JSON-LD")
+                else "deterministic_html"
+            ),
             confidence_score=cand.confidence,
             review_status="unreviewed",
         )

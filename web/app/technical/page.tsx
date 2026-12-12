@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { apiClient } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
@@ -21,21 +21,38 @@ export default function TechnicalAuditPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const loadSequence = useRef(0);
 
   const loadBusinessTechnical = useCallback(
     async (tenantId: string, businessId: string) => {
+      const sequence = ++loadSequence.current;
+      setAudits([]);
+      setFindings([]);
+      setActiveAudit(null);
+      setError(null);
+      setLoading(Boolean(businessId));
       if (!businessId) return;
-      const [auditList, openFindings] = await Promise.all([
-        apiClient.listTechnicalAudits(tenantId, businessId),
-        apiClient.listFindings(tenantId, { state: "open", businessId }),
-      ]);
-      setAudits(auditList);
-      setFindings(openFindings);
-      if (auditList.length > 0) {
-        const detail = await apiClient.getTechnicalAudit(tenantId, auditList[0].id);
-        setActiveAudit(detail);
-      } else {
+      try {
+        const [auditList, openFindings] = await Promise.all([
+          apiClient.listTechnicalAudits(tenantId, businessId),
+          apiClient.listFindings(tenantId, { state: "open", businessId }),
+        ]);
+        if (sequence !== loadSequence.current) return;
+        setAudits(auditList);
+        setFindings(openFindings);
+        if (auditList.length > 0) {
+          const detail = await apiClient.getTechnicalAudit(tenantId, auditList[0].id);
+          if (sequence !== loadSequence.current) return;
+          setActiveAudit(detail);
+        } else {
         setActiveAudit(null);
+        }
+      } catch (err) {
+        if (sequence === loadSequence.current) {
+          setError(err instanceof Error ? err.message : "Failed to load technical audits.");
+        }
+      } finally {
+        if (sequence === loadSequence.current) setLoading(false);
       }
     },
     []
@@ -43,18 +60,34 @@ export default function TechnicalAuditPage() {
 
   useEffect(() => {
     if (!activeTenant) return;
+    loadSequence.current += 1;
+    setBusinesses([]);
+    setSelectedBusinessId("");
+    setWebsiteUrl("");
+    setAudits([]);
+    setFindings([]);
+    setActiveAudit(null);
     setLoading(true);
+    setError(null);
+    const sequence = ++loadSequence.current;
     apiClient
       .listBusinesses(activeTenant.id)
       .then(async (list) => {
+        if (sequence !== loadSequence.current) return;
         setBusinesses(list);
         if (list.length > 0) {
-          setSelectedBusinessId(list[0].id);
-          setWebsiteUrl(list[0].primary_website_url || "");
-          await loadBusinessTechnical(activeTenant.id, list[0].id);
+          const selected = list[0];
+          setSelectedBusinessId(selected.id);
+          setWebsiteUrl(selected.primary_website_url || "");
+          await loadBusinessTechnical(activeTenant.id, selected.id);
+        } else {
+          setSelectedBusinessId("");
+          setWebsiteUrl("");
         }
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load technical audits."))
+      .catch((err) => {
+        if (sequence === loadSequence.current) setError(err instanceof Error ? err.message : "Failed to load technical audits.");
+      })
       .finally(() => setLoading(false));
   }, [activeTenant, loadBusinessTechnical]);
 
@@ -136,6 +169,7 @@ export default function TechnicalAuditPage() {
                   }}
                   className="rounded-lg border border-slate-300 px-3 py-2"
                 >
+                  {businesses.length === 0 && <option value="">No businesses available</option>}
                   {businesses.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.name}
@@ -215,6 +249,12 @@ export default function TechnicalAuditPage() {
                     ))}
                   </div>
                 </div>
+              </div>
+            )}
+
+            {businesses.length === 0 && (
+              <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500">
+                Add a business profile before running a technical audit.
               </div>
             )}
 

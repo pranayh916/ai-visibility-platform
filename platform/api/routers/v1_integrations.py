@@ -5,8 +5,10 @@ from __future__ import annotations
 import uuid
 from datetime import date, datetime
 from typing import Any, Literal
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -29,7 +31,9 @@ from core.integrations.gsc import (
     GscQuotaError,
     build_gsc_auth_url,
     connect_gsc_mock,
+    disconnect_gsc,
     exchange_gsc_code,
+    mock_context_is_current,
     select_gsc_property,
     sync_gsc_90_days,
     verify_gsc_oauth_state,
@@ -100,10 +104,13 @@ class GscMetricRowResponse(BaseModel):
 class GscMetricsSummaryResponse(BaseModel):
     connection_id: uuid.UUID
     property_uri: str | None
+    auth_mode: str
+    source_label: str
     data_completeness: str
     total_clicks: int
     total_impressions: int
     row_count: int
+    empty_state_message: str | None = None
     rows: list[GscMetricRowResponse]
 
 
@@ -207,8 +214,18 @@ def connect_integration(
         )
     _require_business(db, ctx.tenant_id, body.business_id)
 
-    use_oauth = body.mode == "oauth" or (body.mode == "auto" and settings.has_google_oauth_config())
+    use_oauth = body.mode == "oauth" or body.mode == "auto"
+    if body.mode == "auto" and not settings.has_google_oauth_config():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Google OAuth is not configured. Explicitly select mock mode for synthetic test data.",
+        )
     if use_oauth:
+        if not settings.has_google_oauth_config():
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Google OAuth is not configured. Select mock mode explicitly.",
+            )
         try:
             auth_url, _state = build_gsc_auth_url(
                 tenant_id=ctx.tenant_id,
@@ -237,18 +254,28 @@ def connect_integration(
     )
 
 
-@router.get("/integrations/gsc/callback", response_model=IntegrationConnectionResponse)
+@router.get("/integrations/gsc/callback", response_model=None)
 def gsc_oauth_callback(
-    code: str = Query(..., min_length=1),
+    code: str | None = Query(default=None, min_length=1),
     state: str = Query(..., min_length=1),
+    error: str | None = Query(default=None),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
-) -> IntegrationConnectionResponse:
+) -> RedirectResponse:
     try:
         state_data = verify_gsc_oauth_state(state, settings)
         tid = uuid.UUID(state_data["tenant_id"])
         bid = uuid.UUID(state_data["business_id"])
         uid = uuid.UUID(state_data["user_id"])
+        frontend = settings.frontend_base_url.rstrip("/")
+        if error:
+            callback_status = "cancelled" if error == "access_denied" else "error"
+            return RedirectResponse(
+                f"{frontend}/integrations?{urlencode({'gsc_status': callback_status, 'business_id': bid})}",
+                status_code=status.HTTP_303_SEE_OTHER,
+            )
+        if not code:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Google callback did not include an authorization code.")
         set_tenant_rls_context(db, tid)
         conn = exchange_gsc_code(
             db,
@@ -266,8 +293,17 @@ def gsc_oauth_callback(
             resource_id=str(conn.id),
         )
         db.commit()
-        return _to_conn_response(conn)
+        return RedirectResponse(
+            f"{frontend}/integrations?{urlencode({'gsc_status': 'connected', 'business_id': bid})}",
+            status_code=status.HTTP_303_SEE_OTHER,
+        )
     except GscIntegrationError as exc:
+        if "state_data" in locals():
+            return RedirectResponse(
+                f"{settings.frontend_base_url.rstrip('/')}/integrations?"
+                f"{urlencode({'gsc_status': 'error', 'business_id': state_data.get('business_id', ''), 'gsc_error': str(exc)})}",
+                status_code=status.HTTP_303_SEE_OTHER,
+            )
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
 
@@ -285,6 +321,34 @@ def list_gsc_connections(
         stmt = stmt.where(IntegrationConnection.business_id == business_id)
     conns = list(db.scalars(stmt.order_by(IntegrationConnection.created_at.desc())).all())
     return [_to_conn_response(c) for c in conns]
+
+
+@router.post("/integrations/gsc/{connection_id}/disconnect", response_model=IntegrationConnectionResponse)
+def disconnect_gsc_connection(
+    connection_id: uuid.UUID,
+    ctx: TenantContext = Depends(require_permission(PermissionCode.INTEGRATION_WRITE)),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> IntegrationConnectionResponse:
+    conn = db.scalar(
+        select(IntegrationConnection).where(
+            IntegrationConnection.tenant_id == ctx.tenant_id,
+            IntegrationConnection.id == connection_id,
+        )
+    )
+    if conn is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="GSC connection not found.")
+    disconnect_gsc(db, conn=conn, settings=settings)
+    record_audit_event(
+        db,
+        tenant_id=ctx.tenant_id,
+        actor_user_id=ctx.user.id,
+        event_type="integration.gsc_disconnected",
+        resource_type="integration_connection",
+        resource_id=str(conn.id),
+    )
+    db.commit()
+    return _to_conn_response(conn)
 
 
 @router.post("/integrations/gsc/{connection_id}/property", response_model=IntegrationConnectionResponse)
@@ -367,24 +431,36 @@ def get_gsc_metrics(
     if conn is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="GSC connection not found.")
 
-    rows = list(
-        db.scalars(
-            select(GscSearchMetric)
-            .where(
-                GscSearchMetric.tenant_id == ctx.tenant_id,
-                GscSearchMetric.connection_id == conn.id,
-            )
-            .order_by(GscSearchMetric.clicks.desc(), GscSearchMetric.impressions.desc())
-            .limit(limit)
-        ).all()
+    stale_mock = conn.auth_mode == "mock" and not mock_context_is_current(db, conn=conn)
+    rows = (
+        []
+        if stale_mock
+        else list(
+            db.scalars(
+                select(GscSearchMetric)
+                .where(
+                    GscSearchMetric.tenant_id == ctx.tenant_id,
+                    GscSearchMetric.connection_id == conn.id,
+                )
+                .order_by(GscSearchMetric.clicks.desc(), GscSearchMetric.impressions.desc())
+                .limit(limit)
+            ).all()
+        )
     )
     return GscMetricsSummaryResponse(
         connection_id=conn.id,
         property_uri=conn.selected_property_uri,
+        auth_mode=conn.auth_mode,
+        source_label="MOCK DATA" if conn.auth_mode == "mock" else "LIVE DATA",
         data_completeness=conn.data_completeness,
         total_clicks=sum(r.clicks for r in rows),
         total_impressions=sum(r.impressions for r in rows),
         row_count=len(rows),
+        empty_state_message=(
+            "Stored mock data is stale for the current business profile. Run a fresh mock sync."
+            if stale_mock
+            else None
+        ),
         rows=[
             GscMetricRowResponse(
                 id=r.id,

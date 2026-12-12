@@ -12,6 +12,7 @@ from core.connectors.base import (
     InvalidProviderResponseError,
     MissingCredentialsError,
     PricingCatalog,
+    ProviderHTTPError,
     ProviderRequest,
     ProviderTimeoutError,
     RateLimitError,
@@ -48,18 +49,88 @@ def test_openai_connector_fixture_and_cost() -> None:
 def test_gemini_connector_fixture_and_cost() -> None:
     connector = GeminiConnector(
         api_key="test-gemini-key",
-        default_model="gemini-2.0-flash",
+        default_model="gemini-3.8-flash",
         timeout_seconds=10.0,
         pricing_catalog=PRICING,
         transport=_fixture_transport("fixtures/ai_responses/gemini_sample.json"),
     )
     resp = connector.query(ProviderRequest(prompt="Best HVAC in Dayton, OH?", web_search_enabled=True))
     assert resp.provider == "gemini"
+    assert resp.model == "gemini-3.8-flash"
     assert "Gem City Mechanical" in resp.answer_text
     assert len(resp.citations) == 1
     assert resp.usage.output_tokens == 52
     assert resp.cost.cost_basis == "estimated"
     assert resp.cost.amount_minor is not None and resp.cost.amount_minor > 0
+
+
+def test_gemini_connector_sends_configured_model_and_structured_request() -> None:
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [{"content": {"parts": [{"text": '{"questions":[]}'}]}}],
+                "usageMetadata": {"promptTokenCount": 2, "candidatesTokenCount": 3, "totalTokenCount": 5},
+            },
+        )
+
+    connector = GeminiConnector(
+        api_key="fixture-gemini-key",
+        default_model="gemini-3.8-flash",
+        timeout_seconds=10.0,
+        pricing_catalog=PRICING,
+        transport=httpx.MockTransport(handler),
+    )
+    response = connector.query(
+        ProviderRequest(
+            prompt="Return a JSON object.",
+            response_schema={"type": "OBJECT", "properties": {"questions": {"type": "ARRAY"}}},
+        )
+    )
+
+    assert response.model == "gemini-3.8-flash"
+    assert requests[0].url.path.endswith("/models/gemini-3.8-flash:generateContent")
+    assert requests[0].headers["x-goog-api-key"] == "fixture-gemini-key"
+    assert "key=" not in str(requests[0].url)
+
+
+def test_gemini_404_preserves_safe_provider_message_and_correlation(caplog) -> None:
+    from core.logging import correlation_id_var
+
+    correlation = correlation_id_var.set("corr-gemini-404")
+    connector = GeminiConnector(
+        api_key="fixture-gemini-key",
+        default_model="retired-model",
+        timeout_seconds=10.0,
+        pricing_catalog=PRICING,
+        transport=httpx.MockTransport(
+            lambda _request: httpx.Response(
+                404,
+                json={
+                    "error": {
+                        "code": 404,
+                        "message": "models/retired-model not found; key=fixture-gemini-key",
+                    }
+                },
+            )
+        ),
+    )
+    try:
+        with pytest.raises(ProviderHTTPError, match="unavailable for generateContent") as error:
+            connector.query(ProviderRequest(prompt="Return JSON."))
+    finally:
+        correlation_id_var.reset(correlation)
+
+    assert error.value.status_code == 404
+    assert error.value.provider_message == "models/retired-model not found; key=[REDACTED]"
+    assert "fixture-gemini-key" not in error.value.provider_message
+    record = next(record for record in caplog.records if record.getMessage() == "Gemini provider request failed")
+    assert record.extra_data["http_status"] == 404
+    assert record.extra_data["correlation_id"] == "corr-gemini-404"
+    assert "fixture-gemini-key" not in str(record.extra_data)
 
 
 def test_perplexity_connector_fixture_and_cost() -> None:
@@ -106,7 +177,7 @@ def test_connector_error_handling() -> None:
 
     timed_out = GeminiConnector(
         api_key="test-key",
-        default_model="gemini-2.0-flash",
+        default_model="gemini-3.8-flash",
         timeout_seconds=1.0,
         pricing_catalog=PRICING,
         transport=httpx.MockTransport(_raise_timeout),

@@ -148,6 +148,9 @@ def _decide_verification(
             "reason": reason.strip(),
         },
     )
+    from core.agent_layer.read_service import invalidate_agent_read_cache
+
+    invalidate_agent_read_cache(tenant_id, fact.business_id)
     return review
 
 
@@ -259,6 +262,10 @@ def check_and_flag_expirations(db: Session, *, tenant_id: uuid.UUID) -> dict[str
         expired_facts += 1
 
     db.flush()
+    if expired_facts or facts_needing_review:
+        from core.agent_layer.read_service import invalidate_agent_read_cache
+
+        invalidate_agent_read_cache(tenant_id)
     return {
         "expired_evidence": expired_evidence,
         "expired_facts": expired_facts,

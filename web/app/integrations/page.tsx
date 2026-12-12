@@ -20,10 +20,10 @@ const STATUS_BADGE: Record<IntegrationStatusItem["status"], string> = {
   unavailable: "bg-red-100 text-red-800",
 };
 
-const SAMPLE_CSV = `query_group,provider,metric_date,ai_clicks,impressions
-hvac_questions,gemini,2026-12-01,18,240
-ac_repair_pricing,openai,2026-12-01,suppressed,110
-emergency_heating,perplexity,2026-12-01,,95`;
+const FORMAT_EXAMPLE_CSV = `query_group,provider,metric_date,ai_clicks,impressions
+brand_questions,gemini,2026-12-01,18,240
+service_pricing,openai,2026-12-01,suppressed,110
+local_queries,perplexity,2026-12-01,,95`;
 
 export default function IntegrationsPage() {
   const { activeTenant } = useAuth();
@@ -35,11 +35,9 @@ export default function IntegrationsPage() {
   const [classifications, setClassifications] = useState<QueryClassification[]>([]);
   const [aiImports, setAiImports] = useState<AiClickImport[]>([]);
 
-  const [queryInput, setQueryInput] = useState(
-    "why is my furnace blowing cold air\nbest hvac company near me\nexample hvac phone number"
-  );
-  const [excludingRegex, setExcludingRegex] = useState("(?i)\\bexample\\s+hvac\\b");
-  const [csvText, setCsvText] = useState(SAMPLE_CSV);
+  const [queryInput, setQueryInput] = useState("");
+  const [excludingRegex, setExcludingRegex] = useState("");
+  const [csvText, setCsvText] = useState("");
   const [importVersion, setImportVersion] = useState("v1");
 
   const [loading, setLoading] = useState(true);
@@ -80,10 +78,25 @@ export default function IntegrationsPage() {
       .then(async ([statusResp, bizList]) => {
         setItems(statusResp.items);
         setBusinesses(bizList);
-        if (bizList.length > 0) {
-          const firstId = bizList[0].id;
-          setSelectedBusinessId(firstId);
-          await loadBusinessData(activeTenant.id, firstId);
+        const callbackParams = new URLSearchParams(window.location.search);
+        const callbackStatus = callbackParams.get("gsc_status");
+        const callbackBusinessId = callbackParams.get("business_id");
+        const callbackBusiness = bizList.find((business) => business.id === callbackBusinessId);
+        const selectedId = callbackBusiness?.id || bizList[0]?.id;
+        if (callbackStatus) {
+          const callbackError = callbackParams.get("gsc_error");
+          if (callbackStatus === "connected") {
+            setNotice("Google Search Console authorization succeeded. Select a verified property to sync data.");
+          } else if (callbackStatus === "cancelled") {
+            setError("Google Search Console authorization was cancelled.");
+          } else {
+            setError(callbackError || "Google Search Console authorization failed. Please try again.");
+          }
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+        if (selectedId) {
+          setSelectedBusinessId(selectedId);
+          await loadBusinessData(activeTenant.id, selectedId);
         }
       })
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to fetch status."))
@@ -101,7 +114,7 @@ export default function IntegrationsPage() {
     }
   };
 
-  const handleConnectGsc = async (mode: "auto" | "mock") => {
+  const handleConnectGsc = async (mode: "oauth" | "mock") => {
     if (!activeTenant || !selectedBusinessId) return;
     setBusyAction("gsc_connect");
     setError(null);
@@ -112,7 +125,7 @@ export default function IntegrationsPage() {
         window.location.href = resp.auth_url;
         return;
       }
-      setNotice("Connected Google Search Console in fixture/mock mode.");
+      setNotice("Connected synthetic mock Search Console data for this business.");
       await loadBusinessData(activeTenant.id, selectedBusinessId);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to connect GSC.");
@@ -120,6 +133,20 @@ export default function IntegrationsPage() {
       setBusyAction(null);
     }
   };
+
+  const selectedBusiness = businesses.find((business) => business.id === selectedBusinessId);
+  const gscState =
+    busyAction === "gsc_sync"
+      ? "SYNC IN PROGRESS"
+      : gscConn?.status === "mock_connected"
+        ? "MOCK DATA"
+        : gscConn?.status === "connected"
+          ? "LIVE DATA"
+          : gscConn?.status === "error"
+            ? "SYNC FAILED"
+            : gscConn?.status === "expired"
+              ? "CONNECTION FAILED"
+              : "NOT CONNECTED";
 
   const handleSelectProperty = async (propertyUri: string) => {
     if (!activeTenant || !gscConn) return;
@@ -147,6 +174,25 @@ export default function IntegrationsPage() {
       setNotice("90-day Google Search Console sync completed.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to sync GSC.");
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleDisconnectGsc = async () => {
+    if (!activeTenant || !gscConn) return;
+    setBusyAction("gsc_disconnect");
+    setError(null);
+    setNotice(null);
+    try {
+      const disconnected = await apiClient.disconnectGsc(activeTenant.id, gscConn.id);
+      setGscConn(disconnected);
+      setGscMetrics(null);
+      setNotice(
+        disconnected.last_error || "Google Search Console was disconnected and local credentials were removed."
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to disconnect Google Search Console.");
     } finally {
       setBusyAction(null);
     }
@@ -302,10 +348,10 @@ export default function IntegrationsPage() {
                       <button
                         type="button"
                         disabled={busyAction !== null}
-                        onClick={() => handleConnectGsc("auto")}
+                        onClick={() => handleConnectGsc("oauth")}
                         className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
                       >
-                        Connect GSC (OAuth / Auto)
+                        Connect GSC (OAuth)
                       </button>
                       <button
                         type="button"
@@ -313,13 +359,36 @@ export default function IntegrationsPage() {
                         onClick={() => handleConnectGsc("mock")}
                         className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
                       >
-                        Use Recorded Fixture
+                        Use Explicit Mock Data
                       </button>
                     </div>
                   </div>
 
                   {gscConn ? (
                     <div className="space-y-4 border-t border-slate-100 pt-4">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="rounded-full bg-slate-900 px-2.5 py-1 font-semibold text-white">
+                          {gscState}
+                        </span>
+                        <span className="text-slate-600">
+                          {selectedBusiness?.name || "Selected business"}
+                        </span>
+                      </div>
+                      {gscConn.selected_property_uri && (
+                        <div className="text-xs text-slate-600">
+                          Connected property: <span className="font-medium">{gscConn.selected_property_uri}</span>
+                        </div>
+                      )}
+                      <div>
+                        <button
+                          type="button"
+                          disabled={busyAction !== null || gscConn.status === "disconnected"}
+                          onClick={handleDisconnectGsc}
+                          className="rounded-md border border-red-200 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
+                        >
+                          Disconnect GSC
+                        </button>
+                      </div>
                       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
                         <div className="rounded-lg bg-slate-50 p-3">
                           <div className="text-slate-500">Status</div>
@@ -350,7 +419,7 @@ export default function IntegrationsPage() {
                           </div>
                           <button
                             type="button"
-                            disabled={busyAction !== null}
+                            disabled={busyAction !== null || !gscConn.selected_property_uri}
                             onClick={handleSyncGsc}
                             className="rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-500"
                           >
@@ -379,6 +448,10 @@ export default function IntegrationsPage() {
 
                       {gscMetrics && gscMetrics.rows.length > 0 && (
                         <div className="overflow-x-auto">
+                          <div className="mb-2 text-xs font-semibold text-slate-700">
+                            {gscMetrics.source_label} — displayed rows are{" "}
+                            {gscMetrics.auth_mode === "mock" ? "synthetic" : "retrieved from Google"}.
+                          </div>
                           <table className="w-full text-left text-xs">
                             <thead className="border-b border-slate-200 text-slate-500">
                               <tr>
@@ -387,6 +460,7 @@ export default function IntegrationsPage() {
                                 <th className="py-2 pr-3">Landing Page</th>
                                 <th className="py-2 pr-3">Clicks</th>
                                 <th className="py-2 pr-3">Impr.</th>
+                                <th className="py-2 pr-3">CTR</th>
                                 <th className="py-2">Pos.</th>
                               </tr>
                             </thead>
@@ -400,6 +474,7 @@ export default function IntegrationsPage() {
                                   </td>
                                   <td className="py-2 pr-3">{row.clicks}</td>
                                   <td className="py-2 pr-3">{row.impressions}</td>
+                                  <td className="py-2 pr-3">{(row.ctr * 100).toFixed(1)}%</td>
                                   <td className="py-2">{row.position.toFixed(1)}</td>
                                 </tr>
                               ))}
@@ -407,10 +482,19 @@ export default function IntegrationsPage() {
                           </table>
                         </div>
                       )}
+                      {gscMetrics && gscMetrics.rows.length === 0 && (
+                        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                          NO DATA AVAILABLE.{" "}
+                          {gscMetrics.empty_state_message ||
+                            gscConn.last_error ||
+                            "Add the business website and at least one product or service, then sync again."}
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <p className="text-xs text-slate-500">
-                      No Search Console connection for this business yet.
+                      NOT CONNECTED. Choose OAuth for a verified Google property or explicit mock
+                      data for testing.
                     </p>
                   )}
                 </section>
@@ -523,15 +607,25 @@ export default function IntegrationsPage() {
                       rows={4}
                       value={csvText}
                       onChange={(e) => setCsvText(e.target.value)}
+                      placeholder="Paste CSV rows: query_group,provider,metric_date,ai_clicks,impressions"
                       className="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono"
                     />
-                    <button
-                      type="submit"
-                      disabled={busyAction !== null}
-                      className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
-                    >
-                      Import CSV
-                    </button>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="submit"
+                        disabled={busyAction !== null}
+                        className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+                      >
+                        Import CSV
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCsvText(FORMAT_EXAMPLE_CSV)}
+                        className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      >
+                        Insert CSV Format Example
+                      </button>
+                    </div>
                   </form>
 
                   {aiImports.length > 0 && (

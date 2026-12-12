@@ -12,9 +12,8 @@ from __future__ import annotations
 import json
 import uuid
 from datetime import UTC, datetime
-from typing import Literal
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -23,22 +22,16 @@ from browser.fetcher import SecureWebsiteFetcher
 from core.audits.models import ExtractedClaim
 from core.connectors.base import AIProviderConnector, ProviderError, ProviderRequest
 from core.db import set_tenant_rls_context
+from core.entities.context import load_business_context
 from core.evidence.service import create_evidence_record
 from core.facts.claims_findings import create_finding
 from core.facts.models import BusinessFinding, Fact
-from core.facts.vault import VALID_FACT_CATEGORIES, create_fact
+from core.facts.vault import create_fact, normalize_fact_category
 from core.metering.models import CostRecord
 
 
 class ExtractedFactCandidate(BaseModel):
-    category: Literal[
-        "identity",
-        "contact",
-        "location",
-        "products_services",
-        "policies",
-        "additional",
-    ]
+    category: str = Field(min_length=2, max_length=64)
     fact_key: str = Field(min_length=2, max_length=128)
     fact_value: str = Field(min_length=1, max_length=2000)
     confidence: float = Field(ge=0.0, le=1.0)
@@ -152,6 +145,102 @@ def _extract_candidates_from_html_jsonld(html: str) -> list[ExtractedFactCandida
     return candidates
 
 
+def extract_candidates_from_html(html: str) -> list[ExtractedFactCandidate]:
+    """Extract business fact candidates from JSON-LD first, then high-signal visible HTML tags."""
+    candidates = _extract_candidates_from_html_jsonld(html)
+    seen_keys = {c.fact_key.lower() for c in candidates}
+
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(["script", "style", "noscript", "template"]):
+        tag.decompose()
+
+    if "primary_phone" not in seen_keys:
+        tel_link = soup.find("a", href=lambda h: isinstance(h, str) and h.strip().lower().startswith("tel:"))
+        if isinstance(tel_link, Tag):
+            href = str(tel_link.get("href", ""))
+            phone = href.split(":", 1)[1].split("?", 1)[0].strip()
+            if 5 <= len(phone) <= 64:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="contact",
+                        fact_key="primary_phone",
+                        fact_value=phone,
+                        confidence=0.75,
+                        source_excerpt=f"HTML tel: link ({phone})",
+                    )
+                )
+                seen_keys.add("primary_phone")
+
+    if "primary_email" not in seen_keys:
+        mail_link = soup.find(
+            "a", href=lambda h: isinstance(h, str) and h.strip().lower().startswith("mailto:")
+        )
+        if isinstance(mail_link, Tag):
+            href = str(mail_link.get("href", ""))
+            email = href.split(":", 1)[1].split("?", 1)[0].strip()
+            if "@" in email and 5 <= len(email) <= 128:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="contact",
+                        fact_key="primary_email",
+                        fact_value=email,
+                        confidence=0.75,
+                        source_excerpt=f"HTML mailto: link ({email})",
+                    )
+                )
+                seen_keys.add("primary_email")
+
+    if "street_address" not in seen_keys:
+        addr_tag = soup.find("address")
+        if isinstance(addr_tag, Tag):
+            addr_text = " ".join(addr_tag.get_text(" ", strip=True).split())
+            if 8 <= len(addr_text) <= 300:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="location",
+                        fact_key="street_address",
+                        fact_value=addr_text,
+                        confidence=0.72,
+                        source_excerpt=f"HTML <address>: {addr_text[:120]}",
+                    )
+                )
+                seen_keys.add("street_address")
+
+    if "website" not in seen_keys:
+        canonical = soup.find("link", rel=lambda r: r is not None and "canonical" in [str(x).lower() for x in (r if isinstance(r, list) else [r])])
+        if isinstance(canonical, Tag):
+            href = str(canonical.get("href", "")).strip()
+            if href.startswith(("http://", "https://")) and len(href) <= 500:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="identity",
+                        fact_key="website",
+                        fact_value=href,
+                        confidence=0.70,
+                        source_excerpt=f"HTML canonical link ({href})",
+                    )
+                )
+                seen_keys.add("website")
+
+    if "brand_name" not in seen_keys:
+        h1 = soup.find("h1")
+        if isinstance(h1, Tag):
+            h1_text = " ".join(h1.get_text(" ", strip=True).split())
+            if 2 <= len(h1_text) <= 120:
+                candidates.append(
+                    ExtractedFactCandidate(
+                        category="identity",
+                        fact_key="brand_name",
+                        fact_value=h1_text,
+                        confidence=0.68,
+                        source_excerpt=f"HTML <h1>: {h1_text}",
+                    )
+                )
+                seen_keys.add("brand_name")
+
+    return candidates
+
+
 def extract_facts_assisted(
     db: Session,
     *,
@@ -205,10 +294,13 @@ def extract_facts_assisted(
     cost_minor: int | None = None
     cost_basis = "unavailable"
 
+    biz_ctx = load_business_context(db, tenant_id=tenant_id, business_id=business_id)
     if connector is not None and connector.is_configured:
         prompt = (
-            "Extract factual business attributes as a JSON array of objects with keys: "
-            "category (identity|contact|location|products_services|policies|additional), "
+            f"Extract factual business attributes for '{biz_ctx.name}' "
+            f"(industry: {biz_ctx.trade_category}, location: {biz_ctx.location_display or 'unspecified'}) "
+            "as a JSON array of objects with keys: "
+            "category (identity|contact|location|products|services|opening_hours|pricing|service_areas|policies|credentials|additional), "
             "fact_key, fact_value, confidence (0.0-1.0), source_excerpt. "
             "Do NOT invent any facts not explicitly present in the source text.\n\n"
             f"SOURCE:\n{raw_content[:6000]}"
@@ -238,13 +330,14 @@ def extract_facts_assisted(
             parsed = json.loads(resp.answer_text)
             raw_list = parsed if isinstance(parsed, list) else parsed.get("facts", [])
             for item in raw_list:
-                if isinstance(item, dict) and item.get("category") in VALID_FACT_CATEGORIES:
+                if isinstance(item, dict) and item.get("category"):
+                    item["category"] = normalize_fact_category(str(item["category"]))
                     candidates.append(ExtractedFactCandidate.model_validate(item))
         except (ProviderError, json.JSONDecodeError, ValueError):
-            # Fall back safely to deterministic JSON-LD parser without fabricating facts
-            candidates = _extract_candidates_from_html_jsonld(raw_content)
+            # Fall back safely to deterministic JSON-LD + visible HTML parser without fabricating facts
+            candidates = extract_candidates_from_html(raw_content)
     else:
-        candidates = _extract_candidates_from_html_jsonld(raw_content)
+        candidates = extract_candidates_from_html(raw_content)
 
     created_ids: list[uuid.UUID] = []
     if persist_as_drafts:
@@ -312,6 +405,37 @@ def compare_vault_and_generate_findings(
                     recommended_action=recommendation,
                 )
             )
+
+    # 1b. Business-profile-driven missing offerings check (only when configured on profile)
+    biz_ctx = load_business_context(db, tenant_id=tenant_id, business_id=business_id)
+    if biz_ctx.products and not any(f.category in {"products", "products_services"} for f in facts):
+        created_findings.append(
+            create_finding(
+                db,
+                tenant_id=tenant_id,
+                business_id=business_id,
+                actor_user_id=actor_user_id,
+                finding_type="missing_products_fact",
+                description=f"Profile lists products ({', '.join(biz_ctx.products[:3])}) with no verified Fact Vault record.",
+                severity="medium",
+                detection_source="business_profile_completeness_check",
+                recommended_action="Add and verify a products fact backed by official menu/catalog evidence.",
+            )
+        )
+    if biz_ctx.services and not any(f.category in {"services", "products_services"} for f in facts):
+        created_findings.append(
+            create_finding(
+                db,
+                tenant_id=tenant_id,
+                business_id=business_id,
+                actor_user_id=actor_user_id,
+                finding_type="missing_services_fact",
+                description=f"Profile lists services ({', '.join(biz_ctx.services[:3])}) with no verified Fact Vault record.",
+                severity="medium",
+                detection_source="business_profile_completeness_check",
+                recommended_action="Add and verify a services fact backed by official website/document evidence.",
+            )
+        )
 
     # 2. Expired or needs_review facts
     for fact in facts:

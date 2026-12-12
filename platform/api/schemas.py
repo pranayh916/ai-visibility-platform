@@ -69,17 +69,31 @@ class TenantMemberResponse(BaseModel):
 class BusinessCreateRequest(BaseModel):
     name: str = Field(min_length=2, max_length=255)
     trade_category: str = Field(min_length=2, max_length=100)
+    description: str | None = Field(default=None, max_length=4000)
     primary_website_url: str | None = Field(default=None, max_length=2048)
     city: str | None = Field(default=None, max_length=120)
     state: str | None = Field(default=None, max_length=64)
+    country: str | None = Field(default=None, max_length=100)
+    branches: list[str] = Field(default_factory=list)
+    products: list[str] = Field(default_factory=list)
+    services: list[str] = Field(default_factory=list)
+    target_audience: str | None = Field(default=None, max_length=255)
+    service_areas: list[str] = Field(default_factory=list)
 
 
 class BusinessUpdateRequest(BaseModel):
     name: str | None = Field(default=None, min_length=2, max_length=255)
     trade_category: str | None = Field(default=None, min_length=2, max_length=100)
+    description: str | None = Field(default=None, max_length=4000)
     primary_website_url: str | None = Field(default=None, max_length=2048)
     city: str | None = Field(default=None, max_length=120)
     state: str | None = Field(default=None, max_length=64)
+    country: str | None = Field(default=None, max_length=100)
+    branches: list[str] | None = None
+    products: list[str] | None = None
+    services: list[str] | None = None
+    target_audience: str | None = Field(default=None, max_length=255)
+    service_areas: list[str] | None = None
     status: Literal["active", "archived"] | None = None
 
 
@@ -88,9 +102,17 @@ class BusinessResponse(BaseModel):
     tenant_id: uuid.UUID
     name: str
     trade_category: str
+    description: str | None = None
     primary_website_url: str | None
     city: str | None
     state: str | None
+    country: str | None = None
+    branches: list[str] = Field(default_factory=list)
+    products: list[str] = Field(default_factory=list)
+    services: list[str] = Field(default_factory=list)
+    target_audience: str | None = None
+    service_areas: list[str] = Field(default_factory=list)
+    profile_version: int = 1
     status: str
     created_at: datetime
     updated_at: datetime

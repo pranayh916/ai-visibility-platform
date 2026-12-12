@@ -18,6 +18,8 @@ from browser.fetcher import SecureWebsiteFetcher
 from browser.policies import FetcherPolicyError, SSRFBlockedError
 from core.audits.models import TechnicalAuditRun, TechnicalFinding
 from core.config import Settings
+from core.entities.context import build_business_context
+from core.entities.models import Business
 from core.evidence.models import EvidenceObject, EvidenceRecord
 from core.evidence.storage import create_object_storage
 
@@ -29,7 +31,19 @@ AI_BOT_USER_AGENTS = (
     "Googlebot",
 )
 
-IMPORTANT_PAGE_KEYWORDS = ("faq", "service", "pricing", "about", "contact", "hvac", "plumbing")
+IMPORTANT_PAGE_KEYWORDS = (
+    "faq",
+    "service",
+    "pricing",
+    "about",
+    "contact",
+    "product",
+    "menu",
+    "admissions",
+    "program",
+    "branch",
+    "location",
+)
 
 
 def parse_robots_bot_policies(robots_txt: str | None, *, base_url: str) -> dict[str, str]:
@@ -205,6 +219,19 @@ def run_technical_website_audit(
         max_redirects=settings.fetcher_max_redirects,
         user_agent=settings.fetcher_user_agent,
     )
+
+    biz_row = db.scalar(
+        select(Business).where(Business.tenant_id == tenant_id, Business.id == business_id)
+    )
+    dynamic_keywords = set(IMPORTANT_PAGE_KEYWORDS)
+    if biz_row is not None:
+        ctx = build_business_context(biz_row)
+        if ctx.trade_category:
+            dynamic_keywords.add(ctx.trade_category.lower())
+        for phrase in [*ctx.services, *ctx.products]:
+            for word in phrase.lower().split():
+                if len(word) >= 3:
+                    dynamic_keywords.add(word)
 
     parsed = urlparse(website_url)
     base_origin = f"{parsed.scheme}://{parsed.netloc}"
@@ -433,7 +460,7 @@ def run_technical_website_audit(
             )
 
         for link in signals["internal_links"]:
-            if any(kw in link.lower() for kw in IMPORTANT_PAGE_KEYWORDS) and link not in important_pages:
+            if any(kw in link.lower() for kw in dynamic_keywords) and link not in important_pages:
                 important_pages.append(link)
             if link not in visited and link not in queue:
                 queue.append(link)

@@ -13,6 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.audits.models import AiObservation, ExtractedClaim
+from core.entities.context import build_business_context
 from core.entities.models import Business
 
 PARSER_VERSION = "claim_v1"
@@ -44,10 +45,17 @@ _KNOWN_SERVICES = (
     "plumbing repair",
 )
 
-_PRICE_PATTERN = re2.compile(r"\$[0-9][0-9,]*(?:\.[0-9]{2})?(?:\s*[-–]\s*\$[0-9][0-9,]*)?", options=_RE2_OPTS)
+_PRICE_PATTERN = re2.compile(
+    r"(?:[$₹€£]\s*[0-9][0-9,]*(?:\.[0-9]{2})?(?:\s*[-–]\s*[$₹€£]?\s*[0-9][0-9,]*)?)",
+    options=_RE2_OPTS,
+)
 _URL_PATTERN = re2.compile(r"https?://[^\s\)\]>\"']+", options=_RE2_OPTS)
 _COMPETITOR_CANDIDATE = re2.compile(
-    r"\b([A-Z][A-Za-z0-9&']+(?:\s+[A-Z][A-Za-z0-9&']+){1,3}\s+(?:HVAC|Heating|Cooling|Mechanical|Plumbing|Air|Services|Pros|Contractors|Co\.?))\b",
+    r"\b([A-Z][A-Za-z0-9&']+(?:\s+[A-Z][A-Za-z0-9&']+){0,3}\s+(?:Bakery|Patisserie|Cafe|Boulangerie|School|Academy|Institute|University|College|Hospital|Clinic|Dental|Law|LLP|Studio|Agency|Restaurant|Kitchen|Bistro|Store|Shop|HVAC|Heating|Cooling|Mechanical|Plumbing|Air|Services|Pros|Contractors|Co\.?|Inc\.?|LLC|Ltd\.?))\b",
+    options=_RE2_OPTS,
+)
+_LIST_ITEM_BRAND = re2.compile(
+    r"(?m)^\s*(?:\d+[\.\)]|[-*])\s+\*{0,2}([A-Z][A-Za-z0-9&']+(?:\s+[A-Z][A-Za-z0-9&']+){0,3})(?:\*{0,2})\s*(?:[-–:(]|$)",
     options=_RE2_OPTS,
 )
 _RECOMMENDED_CUE = re2.compile(
@@ -108,6 +116,9 @@ def extract_claims_deterministic(
     answer_text: str,
     target_business_name: str,
     citations: list[dict[str, str | None]] | None = None,
+    business_services: list[str] | None = None,
+    business_products: list[str] | None = None,
+    industry: str | None = None,
 ) -> ExtractedClaimPayload:
     """Extract structured claims and exact source spans from an AI answer."""
     cleaned = answer_text.strip()
@@ -145,19 +156,29 @@ def extract_claims_deterministic(
 
     # Extract competitor mentions (excluding target business name)
     competitors: list[str] = []
-    for match in _COMPETITOR_CANDIDATE.finditer(cleaned):
-        cand = match.group(1).strip()
-        if cand.lower() == brand_lower or brand_lower in cand.lower():
-            continue
-        if cand not in competitors:
-            competitors.append(cand)
-            sp = _find_span(cleaned, cand, "competitor")
-            if sp:
-                spans.append(sp)
+    for pattern in (_COMPETITOR_CANDIDATE, _LIST_ITEM_BRAND):
+        for match in pattern.finditer(cleaned):
+            cand = match.group(1).strip()
+            if not cand or cand.lower() == brand_lower or brand_lower in cand.lower():
+                continue
+            if cand not in competitors:
+                competitors.append(cand)
+                sp = _find_span(cleaned, cand, "competitor")
+                if sp:
+                    spans.append(sp)
 
-    # Extract services claimed
+    # Extract services & products claimed (business profile offerings first)
     services: list[str] = []
-    for svc in _KNOWN_SERVICES:
+    dynamic_terms: list[str] = []
+    for term in [*(business_services or []), *(business_products or [])]:
+        t = term.strip().lower()
+        if t and t not in dynamic_terms:
+            dynamic_terms.append(t)
+    if industry is None or industry.lower() in {"hvac", "plumbing"}:
+        for svc in _KNOWN_SERVICES:
+            if svc not in dynamic_terms:
+                dynamic_terms.append(svc)
+    for svc in dynamic_terms:
         if svc in lowered:
             services.append(svc)
             sp = _find_span(cleaned, svc, "service")
@@ -168,19 +189,43 @@ def extract_claims_deterministic(
     commercial: list[str] = []
     for sent in sentences:
         if _PRICE_PATTERN.search(sent) or any(
-            kw in sent.lower() for kw in ("free estimate", "warranty", "financing", "starting at", "flat rate")
+            kw in sent.lower()
+            for kw in (
+                "free estimate",
+                "warranty",
+                "financing",
+                "starting at",
+                "flat rate",
+                "tuition",
+                "fee structure",
+                "menu price",
+                "delivery",
+            )
         ):
             commercial.append(sent)
             sp = _find_span(cleaned, sent, "commercial_claim")
             if sp:
                 spans.append(sp)
 
-    # Extract factual claims (licensed, 24/7, NATE, years in business, etc.)
+    # Extract factual claims
     factual: list[str] = []
     for sent in sentences:
         if any(
             kw in sent.lower()
-            for kw in ("licensed", "insured", "24/7", "certified", "nate", "years", "established", "located in")
+            for kw in (
+                "licensed",
+                "insured",
+                "24/7",
+                "certified",
+                "accredited",
+                "affiliated",
+                "years",
+                "established",
+                "founded",
+                "located in",
+                "campus",
+                "branches",
+            )
         ):
             factual.append(sent)
             sp = _find_span(cleaned, sent, "factual_claim")
@@ -284,10 +329,14 @@ def extract_claims_for_audit(
             results.append(claim)
             continue
 
+        biz_ctx = build_business_context(biz) if biz else None
         payload = extract_claims_deterministic(
             answer_text=obs.answer_text or "",
             target_business_name=biz_name,
             citations=list(obs.citations),
+            business_services=biz_ctx.services if biz_ctx else None,
+            business_products=biz_ctx.products if biz_ctx else None,
+            industry=biz_ctx.trade_category if biz_ctx else None,
         )
         claim = ExtractedClaim(
             tenant_id=tenant_id,

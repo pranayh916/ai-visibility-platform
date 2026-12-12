@@ -316,4 +316,7 @@ def apply_change(
             "related_finding_id": str(change.related_finding_id) if change.related_finding_id else None,
         },
     )
+    from core.agent_layer.read_service import invalidate_agent_read_cache
+
+    invalidate_agent_read_cache(tenant_id, fact.business_id)
     return change, fact, version

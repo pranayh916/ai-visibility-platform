@@ -66,6 +66,9 @@ def _record_decision(
             idempotency_key=f"drift-resolved:{drift.id}:{new_status}",
             payload={"drift_id": str(drift.id), "status": new_status},
         )
+    from core.agent_layer.read_service import invalidate_agent_read_cache
+
+    invalidate_agent_read_cache(tenant_id, drift.business_id)
     return drift, rec
 
 
@@ -179,4 +182,7 @@ def propose_fix_from_drift(
         resource_id=str(drift.id),
         details={"fact_change_id": str(change.id), "reconciliation_id": str(rec.id)},
     )
+    from core.agent_layer.read_service import invalidate_agent_read_cache
+
+    invalidate_agent_read_cache(tenant_id, drift.business_id)
     return drift, rec, change

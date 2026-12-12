@@ -97,6 +97,8 @@ def compute_and_store_share_of_answers(
     business_id: uuid.UUID,
     audit_run_id: uuid.UUID | None = None,
     reporting_period: str | None = None,
+    execution_mode: str | None = None,
+    provider: str | None = None,
 ) -> ShareOfAnswersReport:
     """Calculate Share-of-Answers (mention, recommendation, competitor, provider breakdown) & persist."""
     biz = db.scalar(
@@ -105,28 +107,36 @@ def compute_and_store_share_of_answers(
     if biz is None:
         raise ValueError("Business not found.")
 
-    # Ensure claims exist for targeted audit(s)
+    # Separate live vs mock observations: default production reporting to live only
+    effective_mode = execution_mode
     audit_stmt = select(AuditRun).where(
         AuditRun.tenant_id == tenant_id, AuditRun.business_id == business_id
     )
     if audit_run_id is not None:
         audit_stmt = audit_stmt.where(AuditRun.id == audit_run_id)
-    elif reporting_period:
-        panel_ids = list(
-            db.scalars(
-                select(PromptPanel.id).where(
-                    PromptPanel.tenant_id == tenant_id,
-                    PromptPanel.business_id == business_id,
-                    PromptPanel.reporting_period == reporting_period,
-                )
-            ).all()
-        )
-        if panel_ids:
-            audit_stmt = audit_stmt.where(AuditRun.panel_id.in_(panel_ids))
-        else:
-            audit_stmt = audit_stmt.where(AuditRun.id == uuid.UUID(int=0))
+        if execution_mode is not None:
+            audit_stmt = audit_stmt.where(AuditRun.execution_mode == execution_mode)
+    else:
+        effective_mode = execution_mode or "live"
+        audit_stmt = audit_stmt.where(AuditRun.execution_mode == effective_mode)
+        if reporting_period:
+            panel_ids = list(
+                db.scalars(
+                    select(PromptPanel.id).where(
+                        PromptPanel.tenant_id == tenant_id,
+                        PromptPanel.business_id == business_id,
+                        PromptPanel.reporting_period == reporting_period,
+                    )
+                ).all()
+            )
+            if panel_ids:
+                audit_stmt = audit_stmt.where(AuditRun.panel_id.in_(panel_ids))
+            else:
+                audit_stmt = audit_stmt.where(AuditRun.id == uuid.UUID(int=0))
 
     audits = list(db.scalars(audit_stmt).all())
+    if effective_mode is None:
+        effective_mode = audits[0].execution_mode if audits else "live"
     for a in audits:
         extract_claims_for_audit(db, tenant_id=tenant_id, audit_run_id=a.id)
 
@@ -134,14 +144,13 @@ def compute_and_store_share_of_answers(
     observations: list[AiObservation] = []
     claims_by_obs: dict[uuid.UUID, ExtractedClaim] = {}
     if audit_ids:
-        observations = list(
-            db.scalars(
-                select(AiObservation).where(
-                    AiObservation.tenant_id == tenant_id,
-                    AiObservation.audit_run_id.in_(audit_ids),
-                )
-            ).all()
+        obs_stmt = select(AiObservation).where(
+            AiObservation.tenant_id == tenant_id,
+            AiObservation.audit_run_id.in_(audit_ids),
         )
+        if provider:
+            obs_stmt = obs_stmt.where(AiObservation.provider == provider)
+        observations = list(db.scalars(obs_stmt).all())
         claims = list(
             db.scalars(
                 select(ExtractedClaim).where(
@@ -209,6 +218,8 @@ def compute_and_store_share_of_answers(
             "recommendation_share": compute_clustered_metric(list(sp_r.values())),
         }
 
+    mode_tag = f"[MODE: {effective_mode.upper()}]"
+    provider_tag = f" [PROVIDER: {provider}]" if provider else ""
     report = ShareOfAnswersReport(
         tenant_id=tenant_id,
         business_id=business_id,
@@ -224,7 +235,7 @@ def compute_and_store_share_of_answers(
         recommendation_share=recommendation_share,
         competitor_shares=competitor_shares,
         provider_breakdown=provider_breakdown,
-        methodology=SOA_METHODOLOGY,
+        methodology=f"{mode_tag}{provider_tag} {SOA_METHODOLOGY}",
     )
     db.add(report)
     db.flush()
